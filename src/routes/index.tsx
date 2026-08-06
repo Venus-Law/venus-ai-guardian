@@ -131,17 +131,23 @@ function Index() {
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {practiceAreas.map((area) => (
-              <div
+              <Link
                 key={area.title}
-                className="group rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
+                to={area.to}
+                className="group flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/5 text-primary">
                   <area.icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-6 font-display text-xl font-semibold text-card-foreground">{area.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{area.description}</p>
-              </div>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  Learn more
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
             ))}
+
           </div>
         </div>
       </section>
