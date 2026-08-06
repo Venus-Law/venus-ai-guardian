@@ -31,22 +31,26 @@ const practiceAreas = [
   {
     icon: FileText,
     title: "Intellectual Property",
+    to: "/intellectual-property",
     description:
       "Patent and trademark strategy, trade-secret protection, licensing, portfolio management, and enforcement counsel for technology and life-sciences clients.",
   },
   {
     icon: Shield,
     title: "Data Privacy & Protection",
+    to: "/data-privacy",
     description:
       "Privacy-program design, GDPR and CCPA compliance, incident response, data-processing agreements, and cross-border data-transfer advice.",
   },
   {
     icon: Brain,
     title: "AI Operations & Governance",
+    to: "/ai-governance",
     description:
       "AI governance frameworks, risk assessments, vendor diligence, regulatory compliance, and strategic counsel on deploying AI responsibly.",
   },
-];
+] as const;
+
 
 const approachPoints = [
   {

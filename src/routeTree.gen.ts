@@ -10,11 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
+import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiGovernanceRoute = AiGovernanceRouteImport.update({
+  id: '/ai-governance',
+  path: '/ai-governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataPrivacyRoute = DataPrivacyRouteImport.update({
+  id: '/data-privacy',
+  path: '/data-privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
@@ -25,27 +37,40 @@ const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-governance': typeof AiGovernanceRoute
+  '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-governance': typeof AiGovernanceRoute
+  '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-governance': typeof AiGovernanceRoute
+  '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/intellectual-property'
+  fullPaths: '/' | '/ai-governance' | '/data-privacy' | '/intellectual-property'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/intellectual-property'
-  id: '__root__' | '/' | '/intellectual-property'
+  to: '/' | '/ai-governance' | '/data-privacy' | '/intellectual-property'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-governance'
+    | '/data-privacy'
+    | '/intellectual-property'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiGovernanceRoute: typeof AiGovernanceRoute
+  DataPrivacyRoute: typeof DataPrivacyRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
 }
 
@@ -56,6 +81,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-governance': {
+      id: '/ai-governance'
+      path: '/ai-governance'
+      fullPath: '/ai-governance'
+      preLoaderRoute: typeof AiGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-privacy': {
+      id: '/data-privacy'
+      path: '/data-privacy'
+      fullPath: '/data-privacy'
+      preLoaderRoute: typeof DataPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intellectual-property': {
@@ -70,6 +109,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiGovernanceRoute: AiGovernanceRoute,
+  DataPrivacyRoute: DataPrivacyRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
 }
 export const routeTree = rootRouteImport
