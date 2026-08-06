@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
+import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -46,6 +47,11 @@ const AuthRoute = AuthRouteImport.update({
 const DataPrivacyRoute = DataPrivacyRouteImport.update({
   id: '/data-privacy',
   path: '/data-privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeesRoute = FeesRouteImport.update({
+  id: '/fees',
+  path: '/fees',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/ai-governance': typeof AiGovernanceRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/ai-governance': typeof AiGovernanceRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/ai-governance': typeof AiGovernanceRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/ai-governance'
     | '/auth'
     | '/data-privacy'
+    | '/fees'
     | '/intellectual-property'
     | '/mcp'
     | '/.mcp/list-tools'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/ai-governance'
     | '/auth'
     | '/data-privacy'
+    | '/fees'
     | '/intellectual-property'
     | '/mcp'
     | '/.mcp/list-tools'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/ai-governance'
     | '/auth'
     | '/data-privacy'
+    | '/fees'
     | '/intellectual-property'
     | '/mcp'
     | '/.mcp/list-tools'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   AiGovernanceRoute: typeof AiGovernanceRoute
   AuthRoute: typeof AuthRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
+  FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   McpRoute: typeof McpRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       path: '/data-privacy'
       fullPath: '/data-privacy'
       preLoaderRoute: typeof DataPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fees': {
+      id: '/fees'
+      path: '/fees'
+      fullPath: '/fees'
+      preLoaderRoute: typeof FeesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intellectual-property': {
@@ -329,6 +349,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiGovernanceRoute: AiGovernanceRoute,
   AuthRoute: AuthRoute,
   DataPrivacyRoute: DataPrivacyRoute,
+  FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   McpRoute: McpRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
