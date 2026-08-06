@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
+import logo from "@/assets/venus-law-logo.png.asset.json";
 
 export function Footer() {
   return (
