@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import logoMark from "@/assets/venus-law-mark.png.asset.json";
+import logoMark from "@/assets/venus-law-mark.webp.asset.json";
 
 const navLinks = [
   { label: "Intellectual Property", to: "/intellectual-property" as const, hash: undefined },
@@ -20,7 +20,15 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-primary/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logoMark.url} alt="Venus Law logo" className="h-10 w-auto" />
+          <img
+            src={logoMark.url}
+            alt="Venus Law logo"
+            width={69}
+            height={120}
+            decoding="async"
+            fetchPriority="high"
+            className="h-10 w-auto"
+          />
           <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
             Venus Law
           </span>

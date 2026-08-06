@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/venus-law-logo.png.asset.json";
+import logo from "@/assets/venus-law-logo.webp.asset.json";
 
 export function Footer() {
   return (
@@ -9,7 +9,15 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-3">
           <div>
             <Link to="/" className="inline-block">
-              <img src={logo.url} alt="Venus Law" className="h-32 w-auto" />
+              <img
+                src={logo.url}
+                alt="Venus Law"
+                width={182}
+                height={384}
+                loading="lazy"
+                decoding="async"
+                className="h-32 w-auto"
+              />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.
