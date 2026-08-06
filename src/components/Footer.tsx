@@ -20,10 +20,23 @@ export function Footer() {
               Practice Areas
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              <li>Intellectual Property</li>
-              <li>Data Privacy & Protection</li>
-              <li>AI Operations & Governance</li>
+              <li>
+                <Link to="/intellectual-property" className="hover:text-foreground">
+                  Intellectual Property
+                </Link>
+              </li>
+              <li>
+                <Link to="/data-privacy" className="hover:text-foreground">
+                  Data Privacy &amp; Protection
+                </Link>
+              </li>
+              <li>
+                <Link to="/ai-governance" className="hover:text-foreground">
+                  AI Operations &amp; Governance
+                </Link>
+              </li>
             </ul>
+
           </div>
 
           <div>

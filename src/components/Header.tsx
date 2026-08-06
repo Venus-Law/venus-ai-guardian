@@ -3,10 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Practice Areas", to: "/#practice-areas" },
-  { label: "Approach", to: "/#approach" },
-  { label: "Contact", to: "/#contact" },
+  { label: "Intellectual Property", to: "/intellectual-property" as const, hash: undefined },
+  { label: "Data Privacy", to: "/data-privacy" as const, hash: undefined },
+  { label: "AI Governance", to: "/ai-governance" as const, hash: undefined },
+  { label: "Contact", to: "/" as const, hash: "contact" },
 ];
+
+
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,13 +26,15 @@ export function Header() {
             <Link
               key={link.label}
               to={link.to}
+              {...(link.hash ? { hash: link.hash } : {})}
+
               className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
             >
               {link.label}
             </Link>
           ))}
           <Link
-            to="/#contact"
+            to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
           >
             Schedule a call
@@ -53,6 +58,8 @@ export function Header() {
               <Link
                 key={link.label}
                 to={link.to}
+                {...(link.hash ? { hash: link.hash } : {})}
+
                 onClick={() => setMobileOpen(false)}
                 className="text-base font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
               >
@@ -60,7 +67,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              to="/#contact"
+              to="/" hash="contact"
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
             >
