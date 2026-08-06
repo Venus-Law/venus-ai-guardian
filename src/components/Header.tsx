@@ -57,8 +57,8 @@ export function Header() {
               <Link
                 key={link.label}
                 to={link.to}
-                hash={link.hash}
-              hash={link.hash}
+                {...(link.hash ? { hash: link.hash } : {})}
+
                 onClick={() => setMobileOpen(false)}
                 className="text-base font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
               >
