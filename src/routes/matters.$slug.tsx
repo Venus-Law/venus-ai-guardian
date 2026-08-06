@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import { getMatter, matters } from "@/lib/matters";
+import { getMatter, matters, type Matter } from "@/lib/matters";
 
 export const Route = createFileRoute("/matters/$slug")({
   loader: ({ params }) => {
@@ -50,7 +50,7 @@ function MatterNotFound() {
 }
 
 function MatterDetail() {
-  const { matter } = Route.useLoaderData();
+  const { matter } = Route.useLoaderData() as { matter: Matter };
   const related = matters.filter((item) => item.slug !== matter.slug && item.category === matter.category).slice(0, 2);
 
   return (
