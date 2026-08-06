@@ -7,8 +7,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <Link to="/" className="font-display text-xl font-semibold tracking-tight text-foreground">
-              Venus Law
+            <Link to="/" className="inline-block">
+              <img src={logo.url} alt="Venus Law" className="h-32 w-auto" />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.
