@@ -10,9 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 
@@ -21,9 +24,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AiGovernanceRoute = AiGovernanceRouteImport.update({
   id: '/ai-governance',
   path: '/ai-governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataPrivacyRoute = DataPrivacyRouteImport.update({
@@ -35,6 +47,11 @@ const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
   id: '/intellectual-property',
   path: '/intellectual-property',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
   id: '/matters/',
@@ -50,25 +67,32 @@ const MattersSlugRoute = MattersSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-governance': typeof AiGovernanceRoute
+  '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/matters/': typeof MattersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-governance': typeof AiGovernanceRoute
+  '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/matters': typeof MattersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/ai-governance': typeof AiGovernanceRoute
+  '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/matters/': typeof MattersIndexRoute
 }
@@ -77,31 +101,40 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-governance'
+    | '/auth'
     | '/data-privacy'
     | '/intellectual-property'
+    | '/admin'
     | '/matters/$slug'
     | '/matters/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ai-governance'
+    | '/auth'
     | '/data-privacy'
     | '/intellectual-property'
+    | '/admin'
     | '/matters/$slug'
     | '/matters'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/ai-governance'
+    | '/auth'
     | '/data-privacy'
     | '/intellectual-property'
+    | '/_authenticated/admin'
     | '/matters/$slug'
     | '/matters/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AiGovernanceRoute: typeof AiGovernanceRoute
+  AuthRoute: typeof AuthRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   MattersSlugRoute: typeof MattersSlugRoute
@@ -117,11 +150,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ai-governance': {
       id: '/ai-governance'
       path: '/ai-governance'
       fullPath: '/ai-governance'
       preLoaderRoute: typeof AiGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data-privacy': {
@@ -137,6 +184,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/intellectual-property'
       preLoaderRoute: typeof IntellectualPropertyRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/matters/': {
       id: '/matters/'
@@ -155,9 +209,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AiGovernanceRoute: AiGovernanceRoute,
+  AuthRoute: AuthRoute,
   DataPrivacyRoute: DataPrivacyRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   MattersSlugRoute: MattersSlugRoute,
@@ -166,3 +233,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
