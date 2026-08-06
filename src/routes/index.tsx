@@ -1,24 +1,209 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Shield, Brain, FileText } from "lucide-react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import heroAbstract from "@/assets/hero-abstract.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Venus Law | IP, Data Privacy & AI Governance" },
+      {
+        name: "description",
+        content:
+          "Venus Law is a boutique firm advising on intellectual property, data privacy and protection, and artificial intelligence operations, governance, and strategy.",
+      },
+      { property: "og:title", content: "Venus Law | IP, Data Privacy & AI Governance" },
+      {
+        property: "og:description",
+        content:
+          "Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const practiceAreas = [
+  {
+    icon: FileText,
+    title: "Intellectual Property",
+    description:
+      "Patent and trademark strategy, trade-secret protection, licensing, portfolio management, and enforcement counsel for technology and life-sciences clients.",
+  },
+  {
+    icon: Shield,
+    title: "Data Privacy & Protection",
+    description:
+      "Privacy-program design, GDPR and CCPA compliance, incident response, data-processing agreements, and cross-border data-transfer advice.",
+  },
+  {
+    icon: Brain,
+    title: "AI Operations & Governance",
+    description:
+      "AI governance frameworks, risk assessments, vendor diligence, regulatory compliance, and strategic counsel on deploying AI responsibly.",
+  },
+];
+
+const approachPoints = [
+  {
+    title: "Business-first perspective",
+    description: "Legal advice shaped by your product roadmap, revenue model, and risk tolerance.",
+  },
+  {
+    title: "Regulatory fluency",
+    description: "Clear guidance across evolving IP, privacy, and AI regulatory landscapes.",
+  },
+  {
+    title: "Operational pragmatism",
+    description: "Policies and contracts your teams can actually implement and maintain.",
+  },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-primary pt-16">
+        <div className="absolute inset-0 opacity-40">
+          <img
+            src={heroAbstract}
+            alt=""
+            className="h-full w-full object-cover"
+            width={1920}
+            height={1080}
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/60" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8 lg:pb-40 lg:pt-40">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
+              Boutique legal counsel
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl">
+              Counsel at the intersection of ideas, data, and intelligent systems.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">
+              Venus Law advises founders, enterprises, and investors on intellectual property, data privacy and
+              protection, and the governance and strategy of artificial intelligence.
+            </p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link
+                to="/#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+              >
+                Schedule a consultation
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/#practice-areas"
+                className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/10"
+              >
+                Explore practice areas
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Practice Areas */}
+      <section id="practice-areas" className="py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Practice Areas
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Where technology meets legal judgment.
+            </h2>
+          </div>
+
+          <div className="mt-16 grid gap-8 md:grid-cols-3">
+            {practiceAreas.map((area) => (
+              <div
+                key={area.title}
+                className="group rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/5 text-primary">
+                  <area.icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-6 font-display text-xl font-semibold text-card-foreground">{area.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{area.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Approach */}
+      <section id="approach" className="border-t border-border bg-secondary/50 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-16 lg:grid-cols-2">
+            <div>
+              <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Our Approach
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Clear thinking. Practical guidance.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                We translate complex legal and regulatory questions into actionable strategy. Whether you are
+                protecting a breakthrough invention, building a privacy program, or operationalizing AI, we work as an
+                extension of your team.
+              </p>
+            </div>
+
+            <div className="space-y-10">
+              {approachPoints.map((point, index) => (
+                <div key={point.title} className="flex gap-6">
+                  <span className="font-display text-3xl font-semibold text-muted-foreground/50">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-foreground">{point.title}</h3>
+                    <p className="mt-2 text-muted-foreground">{point.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA */}
+      <section id="contact" className="bg-primary py-24 sm:py-32">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
+            Start the conversation.
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+            Tell us what you are building. We will help you protect it, govern it, and move forward with confidence.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              href="mailto:hello@venuslaw.example"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+            >
+              Email Venus Law
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="tel:+14155550199"
+              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+            >
+              Call +1 (415) 555-0199
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

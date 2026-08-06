@@ -1,0 +1,66 @@
+import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone } from "lucide-react";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-foreground/10 bg-background">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <Link to="/" className="font-display text-xl font-semibold tracking-tight text-foreground">
+              Venus Law
+            </Link>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+              Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
+              Practice Areas
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <li>Intellectual Property</li>
+              <li>Data Privacy & Protection</li>
+              <li>AI Operations & Governance</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">Contact</h3>
+            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0" />
+                <a href="mailto:hello@venuslaw.example" className="hover:text-foreground">
+                  hello@venuslaw.example
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0" />
+                <a href="tel:+14155550199" className="hover:text-foreground">
+                  +1 (415) 555-0199
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>San Francisco, California</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} Venus Law. All rights reserved.</p>
+          <div className="flex gap-6">
+            <Link to="/" className="hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <Link to="/" className="hover:text-foreground">
+              Terms of Use
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
