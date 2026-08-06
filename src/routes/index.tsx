@@ -152,6 +152,47 @@ function Index() {
         </div>
       </section>
 
+      {/* Representative Matters */}
+      <section id="matters" className="border-t border-border py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Representative Matters
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Selected work, described plainly.
+              </h2>
+            </div>
+            <Link to="/matters" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              View all matters
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-16 grid gap-8 md:grid-cols-3">
+            {matters.slice(0, 3).map((matter) => (
+              <Link
+                key={matter.slug}
+                to="/matters/$slug"
+                params={{ slug: matter.slug }}
+                className="group flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {matter.category}
+                </p>
+                <h3 className="mt-4 font-display text-xl font-semibold text-card-foreground">{matter.title}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{matter.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  View matter
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Approach */}
       <section id="approach" className="border-t border-border bg-secondary/50 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
