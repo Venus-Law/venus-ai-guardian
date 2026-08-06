@@ -30,7 +30,7 @@ export function Header() {
             height={120}
             decoding="async"
             fetchPriority="high"
-            className="h-12 w-auto"
+            className="h-14 w-auto"
           />
           {!isHome && (
             <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
