@@ -100,14 +100,14 @@ function Index() {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                to="/#contact"
+                to="/" hash="contact"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
               >
                 Schedule a consultation
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/#practice-areas"
+                to="/" hash="practice-areas"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/10"
               >
                 Explore practice areas
