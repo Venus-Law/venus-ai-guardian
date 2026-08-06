@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import logoMark from "@/assets/venus-law-mark.webp.asset.json";
 
@@ -16,23 +16,27 @@ const navLinks = [
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-primary/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/" className="flex items-center gap-3">
           <img
             src={logoMark.url}
-            alt="Venus Law logo"
+            alt="Venus Law"
             width={69}
             height={120}
             decoding="async"
             fetchPriority="high"
-            className="h-10 w-auto"
+            className="h-14 w-auto"
           />
-          <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
-            Venus Law
-          </span>
+          {!isHome && (
+            <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
+              Venus Law
+            </span>
+          )}
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
