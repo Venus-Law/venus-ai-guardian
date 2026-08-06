@@ -178,30 +178,31 @@ function Index() {
 
       {/* Contact CTA */}
       <section id="contact" className="bg-primary py-24 sm:py-32">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-            Start the conversation.
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-            Tell us what you are building. We will help you protect it, govern it, and move forward with confidence.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="mailto:hello@venuslaw.example"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
-            >
-              Email Venus Law
-              <ArrowRight className="h-4 w-4" />
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
+              Start the conversation.
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+              Tell us what you are building. We will help you protect it, govern it, and move forward with confidence.
+            </p>
+          </div>
+
+          <div className="mt-12">
+            <ContactForm />
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
+            <a href="mailto:mthorner@venuslaw.com" className="hover:text-primary-foreground">
+              mthorner@venuslaw.com
             </a>
-            <a
-              href="tel:+14155550199"
-              className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-            >
-              Call +1 (415) 555-0199
+            <a href="tel:+14155550199" className="hover:text-primary-foreground">
+              +1 (415) 555-0199
             </a>
           </div>
         </div>
       </section>
+
 
       <Footer />
     </div>
