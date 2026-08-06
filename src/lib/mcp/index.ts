@@ -16,7 +16,10 @@ export default defineMcp({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
   }),
-  tools: [listInquiriesTool, getInquiryTool, listMattersTool, getPracticeAreaTool] as Parameters<
-    typeof defineMcp
-  >[0]["tools"],
+  tools: [
+    listInquiriesTool,
+    getInquiryTool,
+    listMattersTool,
+    getPracticeAreaTool,
+  ] as unknown as Parameters<typeof defineMcp>[0]["tools"],
 });
