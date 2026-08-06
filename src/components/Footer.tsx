@@ -49,6 +49,11 @@ export function Footer() {
                   Representative Matters
                 </Link>
               </li>
+              <li>
+                <Link to="/fees" className="hover:text-foreground">
+                  Fee Structures
+                </Link>
+              </li>
             </ul>
 
           </div>

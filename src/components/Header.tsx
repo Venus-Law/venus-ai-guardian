@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Data Privacy", to: "/data-privacy" as const, hash: undefined },
   { label: "AI Governance", to: "/ai-governance" as const, hash: undefined },
   { label: "Matters", to: "/matters" as const, hash: undefined },
+  { label: "Fees", to: "/fees" as const, hash: undefined },
   { label: "Contact", to: "/" as const, hash: "contact" },
 ];
 
