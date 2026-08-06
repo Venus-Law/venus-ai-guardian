@@ -1,0 +1,192 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { contactFormSchema, practiceAreaOptions, type ContactFormValues } from "@/lib/contact-schema";
+import { submitInquiry } from "@/lib/contact.functions";
+
+export function ContactForm() {
+  const send = useServerFn(submitInquiry);
+  const [submitted, setSubmitted] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: { name: "", email: "", company: "", message: "" },
+  });
+
+  const practiceArea = watch("practiceArea");
+
+  const onSubmit = async (values: ContactFormValues) => {
+    try {
+      await send({ data: values });
+      setSubmitted(true);
+      reset();
+      toast.success("Inquiry sent. We'll be in touch shortly.");
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        error instanceof Error ? error.message : "Something went wrong. Please try again.",
+      );
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 p-10 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-primary-foreground" />
+        <h3 className="mt-4 font-display text-xl font-semibold text-primary-foreground">
+          Thank you for reaching out.
+        </h3>
+        <p className="mt-2 text-primary-foreground/80">
+          We have received your inquiry and will respond within one business day.
+        </p>
+        <Button
+          variant="outline"
+          className="mt-6 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+          onClick={() => setSubmitted(false)}
+        >
+          Send another inquiry
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 text-left sm:p-8"
+      noValidate
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="name" className="text-primary-foreground/90">
+            Name
+          </Label>
+          <Input
+            id="name"
+            autoComplete="name"
+            placeholder="Jane Mitchell"
+            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            {...register("name")}
+          />
+          {errors.name && <p className="text-sm text-destructive-foreground">{errors.name.message}</p>}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="email" className="text-primary-foreground/90">
+            Email
+          </Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="jane@company.com"
+            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            {...register("email")}
+          />
+          {errors.email && (
+            <p className="text-sm text-destructive-foreground">{errors.email.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="company" className="text-primary-foreground/90">
+            Company <span className="text-primary-foreground/50">(optional)</span>
+          </Label>
+          <Input
+            id="company"
+            autoComplete="organization"
+            placeholder="Company name"
+            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            {...register("company")}
+          />
+          {errors.company && (
+            <p className="text-sm text-destructive-foreground">{errors.company.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="practiceArea" className="text-primary-foreground/90">
+            Practice area
+          </Label>
+          <Select
+            value={practiceArea}
+            onValueChange={(value) =>
+              setValue("practiceArea", value as ContactFormValues["practiceArea"], {
+                shouldValidate: true,
+              })
+            }
+          >
+            <SelectTrigger
+              id="practiceArea"
+              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
+            >
+              <SelectValue placeholder="Select a practice area" />
+            </SelectTrigger>
+            <SelectContent>
+              {practiceAreaOptions.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.practiceArea && (
+            <p className="text-sm text-destructive-foreground">{errors.practiceArea.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="message" className="text-primary-foreground/90">
+            How can we help?
+          </Label>
+          <Textarea
+            id="message"
+            rows={5}
+            placeholder="Tell us briefly about your matter."
+            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            {...register("message")}
+          />
+          {errors.message && (
+            <p className="text-sm text-destructive-foreground">{errors.message.message}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-primary-foreground/60">
+          Submitting an inquiry does not create an attorney-client relationship.
+        </p>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto"
+        >
+          {isSubmitting ? "Sending..." : "Send inquiry"}
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </div>
+    </form>
+  );
+}
