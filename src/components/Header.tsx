@@ -3,11 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Intellectual Property", to: "/intellectual-property" },
-  { label: "Data Privacy", to: "/data-privacy" },
-  { label: "AI Governance", to: "/ai-governance" },
-  { label: "Contact", to: "/#contact" },
-] as const;
+  { label: "Intellectual Property", to: "/intellectual-property" as const, hash: undefined },
+  { label: "Data Privacy", to: "/data-privacy" as const, hash: undefined },
+  { label: "AI Governance", to: "/ai-governance" as const, hash: undefined },
+  { label: "Contact", to: "/" as const, hash: "contact" },
+];
+
 
 
 export function Header() {
