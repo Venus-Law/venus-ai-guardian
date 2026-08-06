@@ -92,11 +92,16 @@ function Index() {
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
               Boutique legal counsel
             </p>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl">
-              Counsel at the intersection of ideas, data, and intelligent systems.
+            <h1 className="mt-6 font-display tracking-tight text-primary-foreground">
+              <span className="block text-5xl font-semibold sm:text-7xl lg:text-8xl">
+                Venus Law
+              </span>
+              <span className="mt-4 block text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+                Counsel at the intersection of ideas, data, and intelligent systems.
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">
-              Venus Law advises founders, enterprises, and investors on intellectual property, data privacy and
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">
+              We advise founders, enterprises, and investors on intellectual property, data privacy and
               protection, and the governance and strategy of artificial intelligence.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
