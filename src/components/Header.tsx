@@ -3,10 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Practice Areas", to: "/#practice-areas" },
-  { label: "Approach", to: "/#approach" },
+  { label: "Intellectual Property", to: "/intellectual-property" },
+  { label: "Data Privacy", to: "/data-privacy" },
+  { label: "AI Governance", to: "/ai-governance" },
   { label: "Contact", to: "/#contact" },
-];
+] as const;
+
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
