@@ -8,6 +8,9 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  validateSearch: (search: Record<string, unknown>) => ({
+    next: typeof search["next"] === "string" && search["next"].startsWith("/") ? search["next"] : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Staff Sign In | Venus Law" },
@@ -24,6 +27,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,15 +40,23 @@ function AuthPage() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        if (next) {
+          window.location.href = next;
+          return;
+        }
         await navigate({ to: "/admin" });
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/admin` },
+          options: { emailRedirectTo: `${window.location.origin}${next ?? "/admin"}` },
         });
         if (error) throw error;
         if (data.session) {
+          if (next) {
+            window.location.href = next;
+            return;
+          }
           await navigate({ to: "/admin" });
         } else {
           toast.success("Check your email to confirm your account, then sign in.");
