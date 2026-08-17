@@ -167,55 +167,17 @@ function AiToolsPage() {
         </div>
       </section>
 
-      <ToolSection
-        eyebrow="Playbook"
-        name={negotiationPlaybook.name}
-        summary={negotiationPlaybook.summary}
-        href={negotiationPlaybook.href}
-        items={negotiationPlaybook.modules}
-      />
-      <ToolSection
-        eyebrow="Monitoring"
-        name={legalDevNotifier.name}
-        summary={legalDevNotifier.summary}
-        href={legalDevNotifier.href}
-        items={legalDevNotifier.features}
-      />
-      <ToolSection
-        eyebrow="Review"
-        name={marketingContentReviewer.name}
-        summary={marketingContentReviewer.summary}
-        href={marketingContentReviewer.href}
-        items={marketingContentReviewer.checks}
-      />
-      <ToolSection
-        eyebrow="Prompting Suite"
-        name={promptingSuite.name}
-        summary={promptingSuite.summary}
-        href={promptingSuite.href}
-        items={promptingSuite.areas}
-      />
-      <ToolSection
-        eyebrow="Analyzer"
-        name={ndaRiskAnalyzer.name}
-        summary={ndaRiskAnalyzer.summary}
-        href={ndaRiskAnalyzer.href}
-        items={ndaRiskAnalyzer.checks}
-      />
-      <ToolSection
-        eyebrow="Escalation"
-        name={legalEscalationTracker.name}
-        summary={legalEscalationTracker.summary}
-        href={legalEscalationTracker.href}
-        items={legalEscalationTracker.stages}
-      />
-      <ToolSection
-        eyebrow="Thought Leadership"
-        name={thoughtLeadershipWorkflow.name}
-        summary={thoughtLeadershipWorkflow.summary}
-        href={thoughtLeadershipWorkflow.href}
-        items={thoughtLeadershipWorkflow.stages}
-      />
+      {toolSections.map((tool) => (
+        <ToolSection
+          key={tool.name}
+          eyebrow={tool.eyebrow}
+          name={tool.name}
+          summary={tool.summary}
+          href={tool.href}
+          items={tool.items}
+        />
+      ))}
+
 
       <section className="border-t border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
