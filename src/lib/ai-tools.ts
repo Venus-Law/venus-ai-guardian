@@ -126,3 +126,78 @@ export const aiToolPrinciples = [
       "We apply to ourselves the same inventory, risk assessment, and disclosure discipline we counsel clients to adopt.",
   },
 ];
+
+export type PlaybookModule = {
+  title: string;
+  description: string;
+  href: string;
+};
+
+export const negotiationPlaybook = {
+  name: "AI Contract Negotiation Playbook",
+  summary:
+    "A structured playbook for negotiating AI vendor and deployment agreements — phased methodology, pre-approved positions, and velocity tactics that keep deals moving without eroding risk posture.",
+  href: "https://negotiatorplaybook.base44.app/",
+  modules: [
+    {
+      title: "Overview",
+      description: "Executive summary of the playbook's purpose and scope.",
+      href: "https://negotiatorplaybook.base44.app/",
+    },
+    {
+      title: "How to Use This Playbook",
+      description: "Step-by-step guide for navigating the material during a live negotiation.",
+      href: "https://negotiatorplaybook.base44.app/how-to-use",
+    },
+    {
+      title: "7 Phases of Negotiation",
+      description: "The complete seven-phase methodology from intake through signature.",
+      href: "https://negotiatorplaybook.base44.app/phases",
+    },
+    {
+      title: "Core Positions",
+      description: "Seven key term positions, each with a defined flexibility level.",
+      href: "https://negotiatorplaybook.base44.app/core-positions",
+    },
+    {
+      title: "Strategic Alignment",
+      description: "Five business objectives that drive contract strategy and trade-offs.",
+      href: "https://negotiatorplaybook.base44.app/strategic-alignment",
+    },
+    {
+      title: "Redline Friction Guide",
+      description: "Six common friction scenarios paired with deal-velocity tactics.",
+      href: "https://negotiatorplaybook.base44.app/friction-guide",
+    },
+    {
+      title: "Deal Velocity Checklist",
+      description: "A twelve-point readiness checklist to run before papering a deal.",
+      href: "https://negotiatorplaybook.base44.app/checklist",
+    },
+    {
+      title: "Middle Ground Positions",
+      description: "Five pre-approved compromise positions for faster convergence.",
+      href: "https://negotiatorplaybook.base44.app/middle-ground",
+    },
+    {
+      title: "Co-Pilot vs. Agent",
+      description: "How co-pilot and agentic AI deployments change the contracting analysis.",
+      href: "https://negotiatorplaybook.base44.app/copilot-agent",
+    },
+    {
+      title: "Universal Framework",
+      description: "Deep dive on the UMSA, data processing exhibit, and security exhibit.",
+      href: "https://negotiatorplaybook.base44.app/framework",
+    },
+    {
+      title: "ROI & Time Savings",
+      description: "Quantified time and cost savings from standardized AI contracting.",
+      href: "https://negotiatorplaybook.base44.app/roi",
+    },
+    {
+      title: "Glossary",
+      description: "Eleven key AI contract terms defined in plain language.",
+      href: "https://negotiatorplaybook.base44.app/glossary",
+    },
+  ] satisfies PlaybookModule[],
+};
