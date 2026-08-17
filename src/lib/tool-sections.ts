@@ -91,4 +91,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: teamHandbook.href,
     items: teamHandbook.sections,
   },
+  {
+    eyebrow: "Policy Review",
+    name: policyReviewBrief.name,
+    summary: policyReviewBrief.summary,
+    href: policyReviewBrief.href,
+    items: policyReviewBrief.checks,
+  },
 ];
