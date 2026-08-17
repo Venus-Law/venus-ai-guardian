@@ -245,3 +245,47 @@ export const legalDevNotifier = {
     },
   ] satisfies DevNotifierFeature[],
 };
+
+export type MCRCheck = {
+  title: string;
+  description: string;
+};
+
+export const marketingContentReviewer = {
+  name: "Marketing Content Review Tool",
+  summary:
+    "An AI review tool that screens client-facing marketing and product copy for legal risk before publication — flagging IP, advertising, privacy, and AI-disclosure exposure so communications go out counsel-reviewed, not counsel-blind.",
+  href: "https://www.perplexity.ai/computer/a/462d2663-ed83-527e-bd2b-cf8ae6be2fc8",
+  checks: [
+    {
+      title: "Trademark & IP scan",
+      description:
+        "Flags unapproved third-party trademarks, logos, and copyrighted assets before they reach a campaign.",
+    },
+    {
+      title: "Advertising claim review",
+      description:
+        "Surfaces unsubstantiated comparative, superlative, and performance claims that draw regulator attention.",
+    },
+    {
+      title: "Privacy & data promises",
+      description:
+        "Checks for implicit data collection, tracking disclosures, and privacy promises that bind the product.",
+    },
+    {
+      title: "AI disclosure compliance",
+      description:
+        "Verifies AI-generated content and synthetic media are disclosed where state and sector rules require it.",
+    },
+    {
+      title: "Clearance & rights chain",
+      description:
+        "Confirms talent, image, and music clearances are documented against the planned channels and regions.",
+    },
+    {
+      title: "Attorney sign-off capture",
+      description:
+        "Routes flagged copy to the responsible attorney and records approval before any asset ships.",
+    },
+  ] satisfies MCRCheck[],
+};
