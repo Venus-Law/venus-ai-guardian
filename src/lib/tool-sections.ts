@@ -6,6 +6,7 @@ import {
   ndaRiskAnalyzer,
   legalEscalationTracker,
   thoughtLeadershipWorkflow,
+  roiTool,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
