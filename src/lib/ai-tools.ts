@@ -334,6 +334,50 @@ export const promptingSuite = {
   ] satisfies PromptingSuiteArea[],
 };
 
+export type EscalationStage = {
+  title: string;
+  description: string;
+};
+
+export const legalEscalationTracker = {
+  name: "Legal Escalation Tracker",
+  summary:
+    "A tracking and routing tool that captures legal escalations as they arise across the business — from inbound incident reports to regulator inquiries and contract disputes — and routes each one to the right owner with a scoped severity, response deadline, and audit trail so nothing material slips through the cracks.",
+  href: "",
+  stages: [
+    {
+      title: "Intake & capture",
+      description:
+        "Structured intake from incident reports, support tickets, sales escalations, and regulator correspondence, normalized into a single legal queue.",
+    },
+    {
+      title: "Severity & SLA routing",
+      description:
+        "Classifies each escalation by legal severity and jurisdiction, assigns a response deadline, and routes it to the responsible practice area and attorney.",
+    },
+    {
+      title: "Matter linkage",
+      description:
+        "Connects each escalation to an open matter or conflict check so the team sees related history and prior advice before responding.",
+    },
+    {
+      title: "Deadline & disclosure tracking",
+      description:
+        "Tracks regulatory response windows, preservation obligations, and disclosure deadlines, and surfaces them before they lapse.",
+    },
+    {
+      title: "Stakeholder visibility",
+      description:
+        "Gives business owners a real-time view of open escalations, ownership, and status without exposing privileged content.",
+    },
+    {
+      title: "Audit-ready record",
+      description:
+        "Keeps a timestamped log of every escalation, decision, and communication so the firm can show regulators and boards that oversight was in place.",
+    },
+  ] satisfies EscalationStage[],
+};
+
 export type NdaCheck = {
   title: string;
   description: string;
