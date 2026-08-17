@@ -597,3 +597,47 @@ export const teamHandbook = {
     },
   ] satisfies HandbookSection[],
 };
+
+export type PolicyBriefCheck = {
+  title: string;
+  description: string;
+};
+
+export const policyReviewBrief = {
+  name: "Public Statement & Policy Review Brief",
+  summary:
+    "An AI-assisted brief generator that screens public statements, press releases, and policy positions for legal and reputational risk before they go out — flagging regulatory exposure, unsupported claims, and disclosure obligations so communications are reviewed for liability, not just tone, before publication.",
+  href: "",
+  checks: [
+    {
+      title: "Regulatory exposure scan",
+      description:
+        "Identifies language that could trigger regulatory scrutiny — unverified product claims, forward-looking statements, and references to regulated conduct — and flags the applicable regimes (FTC, SEC, privacy authorities).",
+    },
+    {
+      title: "Claim substantiation check",
+      description:
+        "Surfaces factual and comparative claims that require underlying evidence on file, and marks any assertion the firm cannot point to a source for before it reaches the public.",
+    },
+    {
+      title: "Forward-looking statement review",
+      description:
+        "Flags projections, guidance, and forward-looking language that may need safe-harbor framing, disclaimer language, or disclosure under securities or advertising rules.",
+    },
+    {
+      title: "Disclosure obligation check",
+      description:
+        "Checks whether the statement interacts with pending litigation, regulatory matters, or material events that carry separate disclosure obligations the comms draft could inadvertently waive or complicate.",
+    },
+    {
+      title: "Reputational & conflict lens",
+      description:
+        "Reviews the statement against the firm's and client's public positions and active matters so nothing contradicts a stance already on the record or creates a conflict.",
+    },
+    {
+      title: "Review & sign-off routing",
+      description:
+        "Routes the annotated brief to the responsible attorney and communications lead, records approval, and locks the cleared version so the published text is the reviewed text.",
+    },
+  ] satisfies PolicyBriefCheck[],
+};

@@ -9,6 +9,7 @@ import {
   roiTool,
   legalDraftingAssistant,
   teamHandbook,
+  policyReviewBrief,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -89,5 +90,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: teamHandbook.summary,
     href: teamHandbook.href,
     items: teamHandbook.sections,
+  },
+  {
+    eyebrow: "Policy Review",
+    name: policyReviewBrief.name,
+    summary: policyReviewBrief.summary,
+    href: policyReviewBrief.href,
+    items: policyReviewBrief.checks,
   },
 ];
