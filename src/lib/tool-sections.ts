@@ -8,6 +8,7 @@ import {
   thoughtLeadershipWorkflow,
   roiTool,
   legalDraftingAssistant,
+  teamHandbook,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -81,5 +82,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: legalDraftingAssistant.summary,
     href: legalDraftingAssistant.href,
     items: legalDraftingAssistant.steps,
+  },
+  {
+    eyebrow: "Handbook",
+    name: teamHandbook.name,
+    summary: teamHandbook.summary,
+    href: teamHandbook.href,
+    items: teamHandbook.sections,
   },
 ];
