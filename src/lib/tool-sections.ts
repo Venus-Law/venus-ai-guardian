@@ -1,0 +1,69 @@
+import {
+  negotiationPlaybook,
+  legalDevNotifier,
+  marketingContentReviewer,
+  promptingSuite,
+  ndaRiskAnalyzer,
+  legalEscalationTracker,
+  thoughtLeadershipWorkflow,
+} from "@/lib/ai-tools";
+
+export type ToolSectionEntry = {
+  eyebrow: string;
+  name: string;
+  summary: string;
+  href: string;
+  items: { title: string; description: string }[];
+};
+
+export const toolSections: ToolSectionEntry[] = [
+  {
+    eyebrow: "Playbook",
+    name: negotiationPlaybook.name,
+    summary: negotiationPlaybook.summary,
+    href: negotiationPlaybook.href,
+    items: negotiationPlaybook.modules,
+  },
+  {
+    eyebrow: "Monitoring",
+    name: legalDevNotifier.name,
+    summary: legalDevNotifier.summary,
+    href: legalDevNotifier.href,
+    items: legalDevNotifier.features,
+  },
+  {
+    eyebrow: "Review",
+    name: marketingContentReviewer.name,
+    summary: marketingContentReviewer.summary,
+    href: marketingContentReviewer.href,
+    items: marketingContentReviewer.checks,
+  },
+  {
+    eyebrow: "Prompting Suite",
+    name: promptingSuite.name,
+    summary: promptingSuite.summary,
+    href: promptingSuite.href,
+    items: promptingSuite.areas,
+  },
+  {
+    eyebrow: "Analyzer",
+    name: ndaRiskAnalyzer.name,
+    summary: ndaRiskAnalyzer.summary,
+    href: ndaRiskAnalyzer.href,
+    items: ndaRiskAnalyzer.checks,
+  },
+  {
+    eyebrow: "Escalation",
+    name: legalEscalationTracker.name,
+    summary: legalEscalationTracker.summary,
+    href: legalEscalationTracker.href,
+    items: legalEscalationTracker.stages,
+  },
+  {
+    eyebrow: "Thought Leadership",
+    name: thoughtLeadershipWorkflow.name,
+    summary: thoughtLeadershipWorkflow.summary,
+    href: thoughtLeadershipWorkflow.href,
+    items: thoughtLeadershipWorkflow.stages,
+  },
+];
