@@ -99,4 +99,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: policyReviewBrief.href,
     items: policyReviewBrief.checks,
   },
+  {
+    eyebrow: "Training",
+    name: trainingModules.name,
+    summary: trainingModules.summary,
+    href: trainingModules.href,
+    items: trainingModules.modules,
+  },
 ];
