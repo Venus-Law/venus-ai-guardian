@@ -334,6 +334,50 @@ export const promptingSuite = {
   ] satisfies PromptingSuiteArea[],
 };
 
+export type ThoughtLeadershipStage = {
+  title: string;
+  description: string;
+};
+
+export const thoughtLeadershipWorkflow = {
+  name: "Thought Leadership Workflow",
+  summary:
+    "An end-to-end workflow that turns the firm's legal work and analysis into cleared thought-leadership content — blog posts, social threads, and practice-area briefs — drafted, risk-screened, and routed for attorney sign-off before anything publishes, so the firm builds authority without exposing client confidences or leaking privileged analysis.",
+  href: "",
+  stages: [
+    {
+      title: "Topic intake",
+      description:
+        "Captures practice-area developments, matter lessons, and internal analysis, and proposes them as thought-leadership topics with an audience and angle.",
+    },
+    {
+      title: "Conflict & confidentiality screen",
+      description:
+        "Flags any topic that overlaps with an active matter, client relationship, or pending issue before drafting begins — no work product leaks into public copy.",
+    },
+    {
+      title: "Draft & source-ground",
+      description:
+        "Produces a first draft grounded in primary authority and the firm's own published positions, with citations the author can verify.",
+    },
+    {
+      title: "Claims & risk review",
+      description:
+        "Surfaces unsupported assertions, regulatory references, and anything that could be read as legal advice or an attorney-client communication.",
+    },
+    {
+      title: "Attorney sign-off",
+      description:
+        "Routes the cleared draft to the responsible attorney for approval, and records sign-off with a timestamp before publication.",
+    },
+    {
+      title: "Publish & distribute",
+      description:
+        "Publishes to the blog and syndicates approved excerpts to social channels on a schedule, with each post traceable to its reviewing attorney.",
+    },
+  ] satisfies ThoughtLeadershipStage[],
+};
+
 export type EscalationStage = {
   title: string;
   description: string;
