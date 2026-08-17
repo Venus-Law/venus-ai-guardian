@@ -67,4 +67,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: thoughtLeadershipWorkflow.href,
     items: thoughtLeadershipWorkflow.stages,
   },
+  {
+    eyebrow: "ROI",
+    name: roiTool.name,
+    summary: roiTool.summary,
+    href: roiTool.href,
+    items: roiTool.metrics,
+  },
 ];
