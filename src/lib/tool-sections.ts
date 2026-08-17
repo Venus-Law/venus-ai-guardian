@@ -10,6 +10,7 @@ import {
   legalDraftingAssistant,
   teamHandbook,
   policyReviewBrief,
+  trainingModules,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
