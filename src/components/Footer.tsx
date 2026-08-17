@@ -45,6 +45,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/ai-tools" className="hover:text-foreground">
+                  AI Tools
+                </Link>
+              </li>
+              <li>
                 <Link to="/matters" className="hover:text-foreground">
                   Representative Matters
                 </Link>
