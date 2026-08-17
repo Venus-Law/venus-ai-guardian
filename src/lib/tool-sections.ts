@@ -123,4 +123,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: legalAiToolComparison.href,
     items: legalAiToolComparison.axes,
   },
+  {
+    eyebrow: "Automation",
+    name: dailyTaskAutomations.name,
+    summary: dailyTaskAutomations.summary,
+    href: dailyTaskAutomations.href,
+    items: dailyTaskAutomations.tasks,
+  },
 ];
