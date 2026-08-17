@@ -13,6 +13,7 @@ import {
   trainingModules,
   aiProgramAssessment,
   legalAiToolComparison,
+  dailyTaskAutomations,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
