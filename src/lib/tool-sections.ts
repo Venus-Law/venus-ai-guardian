@@ -14,6 +14,7 @@ import {
   aiProgramAssessment,
   legalAiToolComparison,
   dailyTaskAutomations,
+  vendorAssessment,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -129,5 +130,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: dailyTaskAutomations.summary,
     href: dailyTaskAutomations.href,
     items: dailyTaskAutomations.tasks,
+  },
+  {
+    eyebrow: "Vendor Assessment",
+    name: vendorAssessment.name,
+    summary: vendorAssessment.summary,
+    href: vendorAssessment.href,
+    items: vendorAssessment.dimensions,
   },
 ];
