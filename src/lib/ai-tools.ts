@@ -333,3 +333,47 @@ export const promptingSuite = {
     },
   ] satisfies PromptingSuiteArea[],
 };
+
+export type NdaCheck = {
+  title: string;
+  description: string;
+};
+
+export const ndaRiskAnalyzer = {
+  name: "NDA Risk Analyzer",
+  summary:
+    "An AI-assisted analyzer that screens non-disclosure and confidentiality agreements for legal risk before signature — flagging one-sided obligations, scope creep, and survival and residual-knowledge exposure so NDAs get a counsel review pass, not a rubber stamp.",
+  href: "https://nexustech-vogknbwr.manus.space/nda-analyzer",
+  checks: [
+    {
+      title: "Scope & definition review",
+      description:
+        "Checks whether confidential information and permitted-use scopes are narrowly drawn or drafted to capture everything a party touches.",
+    },
+    {
+      title: "Obligation balance check",
+      description:
+        "Surfaces one-sided duties — asymmetric marking requirements, unequal return obligations, and missing carve-outs for independent development.",
+    },
+    {
+      title: "Term & survival analysis",
+      description:
+        "Flags indefinite survival periods and obligations that outlive the commercial relationship well beyond industry norms.",
+    },
+    {
+      title: "Residual knowledge risk",
+      description:
+        "Identifies residual-knowledge clauses that let a party retain unmarked learning — a common but overlooked exposure in tech NDAs.",
+    },
+    {
+      title: "Remedy & liability scan",
+      description:
+        "Reviews injunctive relief, equitable relief waivers, and indemnity or liquidated-damage provisions for hidden cost and enforcement risk.",
+    },
+    {
+      title: "Attorney sign-off capture",
+      description:
+        "Routes flagged terms to the responsible attorney and records approval before the NDA is countersigned.",
+    },
+  ] satisfies NdaCheck[],
+};
