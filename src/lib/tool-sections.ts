@@ -12,6 +12,7 @@ import {
   policyReviewBrief,
   trainingModules,
   aiProgramAssessment,
+  legalAiToolComparison,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
