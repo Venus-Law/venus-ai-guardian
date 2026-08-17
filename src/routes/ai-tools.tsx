@@ -236,6 +236,60 @@ function AiToolsPage() {
         </div>
       </section>
 
+      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Prompting Suite
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {promptingSuite.name}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{promptingSuite.summary}</p>
+            <a
+              href={promptingSuite.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Open the suite
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {promptingSuite.areas.map((area, index) => (
+              <div
+                key={area.title}
+                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
+              >
+                <span className="font-display text-sm font-semibold text-muted-foreground/60">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="font-display font-semibold text-card-foreground">{area.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                    {area.description}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-14 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <iframe
+              src={promptingSuite.href}
+              title="Providentia AI Intelligence Suite"
+              className="h-[640px] w-full"
+              style={{ border: 0 }}
+              loading="lazy"
+              allow="clipboard-write"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
