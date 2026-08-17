@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { aiTools, aiToolCategories, aiToolPrinciples, negotiationPlaybook, legalDevNotifier, marketingContentReviewer, promptingSuite, ndaRiskAnalyzer, legalEscalationTracker } from "@/lib/ai-tools";
+import { aiTools, aiToolCategories, aiToolPrinciples, negotiationPlaybook, legalDevNotifier, marketingContentReviewer, promptingSuite, ndaRiskAnalyzer, legalEscalationTracker, thoughtLeadershipWorkflow } from "@/lib/ai-tools";
 
 export const Route = createFileRoute("/ai-tools")({
   head: () => ({
