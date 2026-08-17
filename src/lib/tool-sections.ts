@@ -75,4 +75,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: roiTool.href,
     items: roiTool.metrics,
   },
+  {
+    eyebrow: "Drafting",
+    name: legalDraftingAssistant.name,
+    summary: legalDraftingAssistant.summary,
+    href: legalDraftingAssistant.href,
+    items: legalDraftingAssistant.steps,
+  },
 ];
