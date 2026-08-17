@@ -641,3 +641,47 @@ export const policyReviewBrief = {
     },
   ] satisfies PolicyBriefCheck[],
 };
+
+export type TrainingModule = {
+  title: string;
+  description: string;
+};
+
+export const trainingModules = {
+  name: "In-House Counsel Training Modules",
+  summary:
+    "A modular training suite that gives in-house lawyers practical, scenario-based instruction on AI tools, privacy, IP, and governance — turning policy and playbooks into working knowledge through short, role-targeted modules with comprehension checks and completion records legal can point to as evidence of a trained team.",
+  href: "",
+  modules: [
+    {
+      title: "AI tool fundamentals",
+      description:
+        "Introduces how generative models work, what they reliably can and cannot do, and where they fail — so attorneys use them with informed skepticism rather than blind trust or avoidance.",
+    },
+    {
+      title: "Prompting for legal work",
+      description:
+        "Covers structured prompting for research, drafting, and review: setting role, context, constraints, and output format, plus redacting confidential information before anything reaches a model.",
+    },
+    {
+      title: "Confidentiality & data handling",
+      description:
+        "Walks through what client information may never enter an AI tool, how to de-identify inputs, and the firm's escalation path when a model returns something it should not have.",
+    },
+    {
+      title: "Privacy & cross-border compliance",
+      description:
+        "Scenario modules on US state privacy laws, GDPR transfers, and retention — using the firm's data map and ROPA as the working example so training maps to the team's real systems.",
+    },
+    {
+      title: "IP & AI governance scenarios",
+      description:
+        "Case-based modules on protecting AI-generated work, ownership of model outputs, licensing exposure, and the governance checkpoints that should gate any AI deployment.",
+    },
+    {
+      title: "Comprehension check & records",
+      description:
+        "Each module ends with a short scenario assessment, records completion against the attorney's profile, and flags refresh modules when the underlying law or playbook changes.",
+    },
+  ] satisfies TrainingModule[],
+};

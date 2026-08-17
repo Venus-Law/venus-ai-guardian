@@ -10,6 +10,7 @@ import {
   legalDraftingAssistant,
   teamHandbook,
   policyReviewBrief,
+  trainingModules,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -97,5 +98,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: policyReviewBrief.summary,
     href: policyReviewBrief.href,
     items: policyReviewBrief.checks,
+  },
+  {
+    eyebrow: "Training",
+    name: trainingModules.name,
+    summary: trainingModules.summary,
+    href: trainingModules.href,
+    items: trainingModules.modules,
   },
 ];
