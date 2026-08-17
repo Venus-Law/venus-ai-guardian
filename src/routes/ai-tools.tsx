@@ -194,7 +194,7 @@ function AiToolsPage() {
         </div>
       </section>
 
-
+      <section className="border-t border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
