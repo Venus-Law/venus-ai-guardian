@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { aiTools, aiToolCategories, aiToolPrinciples, negotiationPlaybook, legalDevNotifier, marketingContentReviewer, promptingSuite, ndaRiskAnalyzer, legalEscalationTracker } from "@/lib/ai-tools";
+import { aiTools, aiToolCategories, aiToolPrinciples, negotiationPlaybook, legalDevNotifier, marketingContentReviewer, promptingSuite, ndaRiskAnalyzer, legalEscalationTracker, thoughtLeadershipWorkflow } from "@/lib/ai-tools";
 
 export const Route = createFileRoute("/ai-tools")({
   head: () => ({
@@ -361,6 +361,54 @@ function AiToolsPage() {
 
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {legalEscalationTracker.stages.map((stage, index) => (
+              <div
+                key={stage.title}
+                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
+              >
+                <span className="font-display text-sm font-semibold text-muted-foreground/60">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="font-display font-semibold text-card-foreground">{stage.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                    {stage.description}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Thought Leadership
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {thoughtLeadershipWorkflow.name}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{thoughtLeadershipWorkflow.summary}</p>
+            {thoughtLeadershipWorkflow.href ? (
+              <a
+                href={thoughtLeadershipWorkflow.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Open the workflow
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : (
+              <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-secondary/40 px-6 py-3 text-base font-medium text-muted-foreground">
+                Link pending — share the tool URL and we'll wire it up.
+              </p>
+            )}
+          </div>
+
+          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {thoughtLeadershipWorkflow.stages.map((stage, index) => (
               <div
                 key={stage.title}
                 className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
