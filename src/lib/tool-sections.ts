@@ -115,4 +115,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: aiProgramAssessment.href,
     items: aiProgramAssessment.dimensions,
   },
+  {
+    eyebrow: "Comparison",
+    name: legalAiToolComparison.name,
+    summary: legalAiToolComparison.summary,
+    href: legalAiToolComparison.href,
+    items: legalAiToolComparison.axes,
+  },
 ];
