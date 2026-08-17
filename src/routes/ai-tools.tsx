@@ -28,6 +28,69 @@ export const Route = createFileRoute("/ai-tools")({
   component: AiToolsPage,
 });
 
+function ToolSection({
+  eyebrow,
+  name,
+  summary,
+  href,
+  items,
+}: {
+  eyebrow: string;
+  name: string;
+  summary: string;
+  href: string;
+  items: { title: string; description: string }[];
+}) {
+  return (
+    <section className="border-t border-border bg-card/40 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            {eyebrow}
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            {name}
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{summary}</p>
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Open the tool
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          ) : (
+            <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-secondary/40 px-6 py-3 text-base font-medium text-muted-foreground">
+              Link pending — share the tool URL and we'll wire it up.
+            </p>
+          )}
+        </div>
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, index) => (
+            <div
+              key={item.title}
+              className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
+            >
+              <span className="font-display text-sm font-semibold text-muted-foreground/60">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <span className="font-display font-semibold text-card-foreground">{item.title}</span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AiToolsPage() {
   const [active, setActive] = useState<(typeof aiToolCategories)[number]>("All");
   const visible = active === "All" ? aiTools : aiTools.filter((tool) => tool.category === active);
@@ -104,329 +167,55 @@ function AiToolsPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Playbook
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {negotiationPlaybook.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{negotiationPlaybook.summary}</p>
-            <a
-              href={negotiationPlaybook.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Open the playbook
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {negotiationPlaybook.modules.map((module, index) => (
-              <a
-                key={module.title}
-                href={module.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="flex items-center gap-2 font-display font-semibold text-card-foreground">
-                    {module.title}
-                    <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {module.description}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Monitoring
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {legalDevNotifier.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{legalDevNotifier.summary}</p>
-            <a
-              href={legalDevNotifier.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Open the tool
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {legalDevNotifier.features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{feature.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {feature.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Review
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {marketingContentReviewer.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{marketingContentReviewer.summary}</p>
-            <a
-              href={marketingContentReviewer.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Open the tool
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {marketingContentReviewer.checks.map((check, index) => (
-              <div
-                key={check.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{check.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {check.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Prompting Suite
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {promptingSuite.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{promptingSuite.summary}</p>
-            <a
-              href={promptingSuite.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Open the suite
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {promptingSuite.areas.map((area, index) => (
-              <div
-                key={area.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{area.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {area.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-            <iframe
-              src={promptingSuite.href}
-              title="Providentia AI Intelligence Suite"
-              className="h-[640px] w-full"
-              style={{ border: 0 }}
-              loading="lazy"
-              allow="clipboard-write"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Analyzer
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {ndaRiskAnalyzer.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{ndaRiskAnalyzer.summary}</p>
-            <a
-              href={ndaRiskAnalyzer.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Open the analyzer
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {ndaRiskAnalyzer.checks.map((check, index) => (
-              <div
-                key={check.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{check.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {check.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Escalation
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {legalEscalationTracker.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{legalEscalationTracker.summary}</p>
-            {legalEscalationTracker.href ? (
-              <a
-                href={legalEscalationTracker.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Open the tracker
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            ) : (
-              <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-secondary/40 px-6 py-3 text-base font-medium text-muted-foreground">
-                Link pending — share the tool URL and we'll wire it up.
-              </p>
-            )}
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {legalEscalationTracker.stages.map((stage, index) => (
-              <div
-                key={stage.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{stage.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {stage.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Thought Leadership
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {thoughtLeadershipWorkflow.name}
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{thoughtLeadershipWorkflow.summary}</p>
-            {thoughtLeadershipWorkflow.href ? (
-              <a
-                href={thoughtLeadershipWorkflow.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Open the workflow
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            ) : (
-              <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-secondary/40 px-6 py-3 text-base font-medium text-muted-foreground">
-                Link pending — share the tool URL and we'll wire it up.
-              </p>
-            )}
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {thoughtLeadershipWorkflow.stages.map((stage, index) => (
-              <div
-                key={stage.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <span className="font-display text-sm font-semibold text-muted-foreground/60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="font-display font-semibold text-card-foreground">{stage.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
-                    {stage.description}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ToolSection
+        eyebrow="Playbook"
+        name={negotiationPlaybook.name}
+        summary={negotiationPlaybook.summary}
+        href={negotiationPlaybook.href}
+        items={negotiationPlaybook.modules}
+      />
+      <ToolSection
+        eyebrow="Monitoring"
+        name={legalDevNotifier.name}
+        summary={legalDevNotifier.summary}
+        href={legalDevNotifier.href}
+        items={legalDevNotifier.features}
+      />
+      <ToolSection
+        eyebrow="Review"
+        name={marketingContentReviewer.name}
+        summary={marketingContentReviewer.summary}
+        href={marketingContentReviewer.href}
+        items={marketingContentReviewer.checks}
+      />
+      <ToolSection
+        eyebrow="Prompting Suite"
+        name={promptingSuite.name}
+        summary={promptingSuite.summary}
+        href={promptingSuite.href}
+        items={promptingSuite.areas}
+      />
+      <ToolSection
+        eyebrow="Analyzer"
+        name={ndaRiskAnalyzer.name}
+        summary={ndaRiskAnalyzer.summary}
+        href={ndaRiskAnalyzer.href}
+        items={ndaRiskAnalyzer.checks}
+      />
+      <ToolSection
+        eyebrow="Escalation"
+        name={legalEscalationTracker.name}
+        summary={legalEscalationTracker.summary}
+        href={legalEscalationTracker.href}
+        items={legalEscalationTracker.stages}
+      />
+      <ToolSection
+        eyebrow="Thought Leadership"
+        name={thoughtLeadershipWorkflow.name}
+        summary={thoughtLeadershipWorkflow.summary}
+        href={thoughtLeadershipWorkflow.href}
+        items={thoughtLeadershipWorkflow.stages}
+      />
 
       <section className="border-t border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
