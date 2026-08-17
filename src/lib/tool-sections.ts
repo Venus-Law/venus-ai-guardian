@@ -7,6 +7,7 @@ import {
   legalEscalationTracker,
   thoughtLeadershipWorkflow,
   roiTool,
+  legalDraftingAssistant,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
