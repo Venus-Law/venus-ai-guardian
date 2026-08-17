@@ -289,3 +289,47 @@ export const marketingContentReviewer = {
     },
   ] satisfies MCRCheck[],
 };
+
+export type PromptingSuiteArea = {
+  title: string;
+  description: string;
+};
+
+export const promptingSuite = {
+  name: "Providentia AI Intelligence Suite",
+  summary:
+    "A practice-area prompting and use-case suite for in-house attorneys — ready-to-run prompts and workflows tuned to intellectual property, data privacy, and AI governance work, so legal teams get useful first drafts out of their existing AI assistants without starting from a blank page.",
+  href: "https://claude.site/public/artifacts/2b05548d-49a6-48b0-ac52-8f94895e0f99/embed",
+  areas: [
+    {
+      title: "Intellectual property",
+      description:
+        "Prompt sets for clearance searches, infringement triage, and licensing-risk review — scoped to trademarks, copyrights, and trade secrets.",
+    },
+    {
+      title: "Data privacy & protection",
+      description:
+        "Workflow templates for Records of Processing, DPIA drafting, cross-border transfer analysis, and breach-notification readiness.",
+    },
+    {
+      title: "AI governance & strategy",
+      description:
+        "Use-case libraries for model inventory, risk-tiering, acceptable-use policy drafting, and vendor diligence against the EU AI Act.",
+    },
+    {
+      title: "Contract & clause review",
+      description:
+        "Redline-first prompts that compare vendor paper to fallback positions and flag non-standard IP, indemnity, and data-processing language.",
+    },
+    {
+      title: "Legal research & drafting",
+      description:
+        "Structured research and issue-spotting prompts with citation-verification guardrails built into the workflow.",
+    },
+    {
+      title: "Practice operations",
+      description:
+        "Intake, triage, and status-update prompts that keep matter context inside your controlled environment.",
+    },
+  ] satisfies PromptingSuiteArea[],
+};
