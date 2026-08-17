@@ -553,3 +553,47 @@ export const legalDraftingAssistant = {
     },
   ] satisfies DraftingStep[],
 };
+
+export type HandbookSection = {
+  title: string;
+  description: string;
+};
+
+export const teamHandbook = {
+  name: "Legal Team Handbook",
+  summary:
+    "An AI-assisted handbook generator that builds a living operations manual for an in-house legal team — codifying intake paths, escalation rules, matter ownership, and approval thresholds so institutional knowledge survives staff turnover and new hires ramp in days, not months.",
+  href: "",
+  sections: [
+    {
+      title: "Team & ownership map",
+      description:
+        "Documents who owns what — practice areas, matter types, vendors, and regulators — so any request lands with the right owner on the first routing, not after a chain of forwards.",
+    },
+    {
+      title: "Intake & triage rules",
+      description:
+        "Codifies how requests enter legal, what information is required, severity tiers, and response SLAs so nothing arrives as an ambiguous Slack message and slips through the cracks.",
+    },
+    {
+      title: "Escalation & severity matrix",
+      description:
+        "Defines what constitutes an escalation, who is notified at each severity, and the decision rights for outside-counsel engagement, regulator response, and board reporting.",
+    },
+    {
+      title: "Approval & authority thresholds",
+      description:
+        "Spells out signature authority, spending limits, and escalation gates so business partners know what legal can approve inline versus what requires GC or leadership sign-off.",
+    },
+    {
+      title: "Playbook & precedent index",
+      description:
+        "Catalogs the team's approved playbooks, templates, and fallback positions by matter type so every attorney starts from the same baseline instead of reinventing it.",
+    },
+    {
+      title: "Onboarding & ramp path",
+      description:
+        "Gives new hires a guided path through the handbook, key contacts, systems access, and the first matters they should shadow — turning tribal knowledge into a repeatable ramp.",
+    },
+  ] satisfies HandbookSection[],
+};
