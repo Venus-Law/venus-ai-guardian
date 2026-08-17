@@ -11,6 +11,7 @@ import {
   teamHandbook,
   policyReviewBrief,
   trainingModules,
+  aiProgramAssessment,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -105,5 +106,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: trainingModules.summary,
     href: trainingModules.href,
     items: trainingModules.modules,
+  },
+  {
+    eyebrow: "Assessment",
+    name: aiProgramAssessment.name,
+    summary: aiProgramAssessment.summary,
+    href: aiProgramAssessment.href,
+    items: aiProgramAssessment.dimensions,
   },
 ];

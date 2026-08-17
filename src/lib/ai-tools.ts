@@ -685,3 +685,47 @@ export const trainingModules = {
     },
   ] satisfies TrainingModule[],
 };
+
+export type AssessmentDimension = {
+  title: string;
+  description: string;
+};
+
+export const aiProgramAssessment = {
+  name: "AI Program Needs Assessment",
+  summary:
+    "A guided questionnaire that benchmarks an in-house legal team's current AI maturity across adoption, governance, and risk — surfacing gaps, prioritizing investments, and producing a board-ready findings report that turns 'we should do something with AI' into a staged, funded plan with clear owners.",
+  href: "",
+  dimensions: [
+    {
+      title: "Adoption & usage baseline",
+      description:
+        "Asks which tools are in use, by whom, for which tasks, and under what oversight — distinguishing sanctioned use from shadow AI so the program starts from reality, not aspiration.",
+    },
+    {
+      title: "Governance & policy maturity",
+      description:
+        "Maps the existence and enforcement of acceptable-use, approval, and review policies, plus who owns them — flagging where AI use is governed by custom and where it is governed by written rule.",
+    },
+    {
+      title: "Risk & data-handling controls",
+      description:
+        "Assesses confidentiality protections, de-identification practices, vendor due diligence, and the escalation path when a model returns sensitive material it should not have.",
+    },
+    {
+      title: "Training & capability",
+      description:
+        "Measures whether the team has the prompting, review, and oversight skills to use AI safely — connecting results to the training modules so gaps close with targeted instruction, not generic courses.",
+    },
+    {
+      title: "Measurement & ROI",
+      description:
+        "Asks what the team tracks today — cycle time, cost, avoided matters, error rates — so the assessment can tie a future program to metrics leadership already reports rather than inventing new ones.",
+    },
+    {
+      title: "Findings report & roadmap",
+      description:
+        "Synthesizes responses into a prioritized roadmap: quick wins, governance gaps, training needs, and budgeted investments, each with an owner and a target state — a document legal can take to the GC and the board.",
+    },
+  ] satisfies AssessmentDimension[],
+};
