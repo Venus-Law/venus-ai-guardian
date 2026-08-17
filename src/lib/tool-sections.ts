@@ -8,6 +8,7 @@ import {
   thoughtLeadershipWorkflow,
   roiTool,
   legalDraftingAssistant,
+  teamHandbook,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
