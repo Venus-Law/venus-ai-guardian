@@ -18,6 +18,7 @@ import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -70,6 +71,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/tools': typeof ToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/tools': typeof ToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/tools': typeof ToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   McpRoute: typeof McpRoute
+  ToolsRoute: typeof ToolsRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   MattersSlugRoute: typeof MattersSlugRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -373,6 +393,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   McpRoute: McpRoute,
+  ToolsRoute: ToolsRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

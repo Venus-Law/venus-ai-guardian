@@ -1,0 +1,109 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { toolSections } from "@/lib/tool-sections";
+
+export const Route = createFileRoute("/tools")({
+  head: () => ({
+    meta: [
+      { title: "Tool Directory | Venus Law" },
+      {
+        name: "description",
+        content:
+          "Every Venus Law tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
+      },
+      { property: "og:title", content: "Tool Directory | Venus Law" },
+      {
+        property: "og:description",
+        content:
+          "A single directory of the Venus Law legal AI tools, with a short summary and an open link for each one.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ToolsDirectoryPage,
+});
+
+function ToolsDirectoryPage() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <section className="bg-primary pt-16">
+        <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
+              Tool Directory
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
+              Every tool, one page.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+              The playbooks, suites, analyzers, and workflows we build for in-house teams — each with what it covers and
+              a direct link to open it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {toolSections.map((tool) => (
+              <article
+                key={tool.name}
+                className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {tool.eyebrow}
+                </p>
+                <h2 className="mt-4 font-display text-xl font-semibold text-card-foreground">{tool.name}</h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{tool.summary}</p>
+                <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+                  {tool.items.slice(0, 3).map((item) => (
+                    <li key={item.title} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-1 items-end">
+                  {tool.href ? (
+                    <a
+                      href={tool.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                    >
+                      Open the tool
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <p className="inline-flex items-center rounded-md border border-dashed border-border bg-secondary/40 px-5 py-2.5 text-sm font-medium text-muted-foreground">
+                      Link pending
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-16">
+            <Link
+              to="/ai-tools"
+              className="inline-flex items-center gap-2 font-display text-sm font-semibold text-foreground hover:text-primary"
+            >
+              See the full detail on each tool
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
