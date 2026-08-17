@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
+import { Route as AiToolsRouteImport } from './routes/ai-tools'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as FeesRouteImport } from './routes/fees'
@@ -37,6 +38,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AiGovernanceRoute = AiGovernanceRouteImport.update({
   id: '/ai-governance',
   path: '/ai-governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiToolsRoute = AiToolsRouteImport.update({
+  id: '/ai-tools',
+  path: '/ai-tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -106,6 +112,7 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-governance': typeof AiGovernanceRoute
+  '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-governance': typeof AiGovernanceRoute
+  '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/ai-governance': typeof AiGovernanceRoute
+  '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-governance'
+    | '/ai-tools'
     | '/auth'
     | '/data-privacy'
     | '/fees'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ai-governance'
+    | '/ai-tools'
     | '/auth'
     | '/data-privacy'
     | '/fees'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/ai-governance'
+    | '/ai-tools'
     | '/auth'
     | '/data-privacy'
     | '/fees'
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AiGovernanceRoute: typeof AiGovernanceRoute
+  AiToolsRoute: typeof AiToolsRoute
   AuthRoute: typeof AuthRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
   FeesRoute: typeof FeesRoute
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-governance'
       fullPath: '/ai-governance'
       preLoaderRoute: typeof AiGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-tools': {
+      id: '/ai-tools'
+      path: '/ai-tools'
+      fullPath: '/ai-tools'
+      preLoaderRoute: typeof AiToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -347,6 +367,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AiGovernanceRoute: AiGovernanceRoute,
+  AiToolsRoute: AiToolsRoute,
   AuthRoute: AuthRoute,
   DataPrivacyRoute: DataPrivacyRoute,
   FeesRoute: FeesRoute,
