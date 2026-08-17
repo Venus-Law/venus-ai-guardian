@@ -201,3 +201,47 @@ export const negotiationPlaybook = {
     },
   ] satisfies PlaybookModule[],
 };
+
+export type DevNotifierFeature = {
+  title: string;
+  description: string;
+};
+
+export const legalDevNotifier = {
+  name: "Legal Development Notification Tool",
+  summary:
+    "A monitoring and alerting tool that tracks regulatory, statutory, and case-law developments across intellectual property, data privacy, and AI governance — and pushes curated, practice-area-specific notifications so nothing material slips past counsel.",
+  href: "https://sentry-5nenck97a-micah-s-playground.vercel.app/",
+  features: [
+    {
+      title: "Targeted monitoring",
+      description:
+        "Tracks US state privacy laws, EU AI Act milestones, copyright/AI rulings, and agency guidance on a configurable watchlist.",
+    },
+    {
+      title: "Practice-area routing",
+      description:
+        "Routes each development to IP, data privacy, or AI governance counsel based on its subject matter and jurisdiction.",
+    },
+    {
+      title: "Plain-language digests",
+      description:
+        "Summarizes each development into what changed, who it affects, and the action window — with a link to the primary source.",
+    },
+    {
+      title: "Matter-level alerts",
+      description:
+        "Flags developments that touch open client matters so the responsible attorney can assess exposure in days, not quarters.",
+    },
+    {
+      title: "Audit-ready log",
+      description:
+        "Keeps a timestamped record of every notification sent, so we can show clients and regulators that monitoring was in place.",
+    },
+    {
+      title: "Attorney review before action",
+      description:
+        "Alerts are advisory. A lawyer confirms scope and applicability before any client communication goes out.",
+    },
+  ] satisfies DevNotifierFeature[],
+};
