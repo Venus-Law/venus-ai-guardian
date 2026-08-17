@@ -773,3 +773,47 @@ export const legalAiToolComparison = {
     },
   ] satisfies ToolComparisonAxis[],
 };
+
+export type DailyWorkflowTask = {
+  title: string;
+  description: string;
+};
+
+export const dailyTaskAutomations = {
+  name: "Daily Task Automation Workflows",
+  summary:
+    "A suite of automated workflows that compress the legal team's daily overhead into a single morning brief — pulling status, surfacing new issues, and flagging deadlines so attorneys start the day briefed on what matters instead of assembling it by hand from email, the docket, and matter notes.",
+  href: "",
+  tasks: [
+    {
+      title: "Work-in-progress summary",
+      description:
+        "Assembles a roll-up of open matters and tasks — owners, status, blockers, and last activity — so each attorney sees their portfolio at a glance and leadership sees the team's load without pinging anyone for an update.",
+    },
+    {
+      title: "Latest-issues briefing",
+      description:
+        "Surfaces new developments affecting the team's docket: regulatory updates, breaking client news, vendor changes, and items routed to legal overnight — grouped by practice area with the source linked so nothing time-sensitive waits for someone to notice it.",
+    },
+    {
+      title: "Upcoming-deadlines digest",
+      description:
+        "Pulls filings, responses, renewals, and review windows due in the next 7-14 days from the docket and matter system, ranked by severity and owner, so no deadline arrives as a surprise and coverage gaps show up before the day they hit.",
+    },
+    {
+      title: "Intake & triage pipeline",
+      description:
+        "Collects overnight intake — new requests, escalations, and routed items — applies triage rules for severity and routing, and presents them as a prioritized queue so the first hour of the day clears intake instead of chasing it down.",
+    },
+    {
+      title: "Stakeholder notifications",
+      description:
+        "Generates tailored status notes for business owners and the GC — what closed, what's at risk, what needs a decision — so routine status communication is drafted, reviewed, and sent without a meeting.",
+    },
+    {
+      title: "Delivery & audit log",
+      description:
+        "Delivers the morning brief through the team's chosen channel (email, Slack, or a dashboard), records who received what and when, and archives each brief so there's a traceable history of what the team knew and acted on each day.",
+    },
+  ] satisfies DailyWorkflowTask[],
+};

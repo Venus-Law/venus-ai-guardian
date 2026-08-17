@@ -13,6 +13,7 @@ import {
   trainingModules,
   aiProgramAssessment,
   legalAiToolComparison,
+  dailyTaskAutomations,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -121,5 +122,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: legalAiToolComparison.summary,
     href: legalAiToolComparison.href,
     items: legalAiToolComparison.axes,
+  },
+  {
+    eyebrow: "Automation",
+    name: dailyTaskAutomations.name,
+    summary: dailyTaskAutomations.summary,
+    href: dailyTaskAutomations.href,
+    items: dailyTaskAutomations.tasks,
   },
 ];
