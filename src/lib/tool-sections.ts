@@ -14,6 +14,7 @@ import {
   aiProgramAssessment,
   legalAiToolComparison,
   dailyTaskAutomations,
+  vendorAssessment,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {

@@ -817,3 +817,47 @@ export const dailyTaskAutomations = {
     },
   ] satisfies DailyWorkflowTask[],
 };
+
+export type VendorAssessmentDimension = {
+  title: string;
+  description: string;
+};
+
+export const vendorAssessment = {
+  name: "Vendor AI Assessment",
+  summary:
+    "A structured assessment that screens third-party AI vendors before they touch client data — covering data handling, model governance, security, and contractual protections — so the team can clear or block a tool with a defensible, repeatable record instead of a rubber-stamp and a shrug.",
+  href: "",
+  dimensions: [
+    {
+      title: "Data handling & residency",
+      description:
+        "Asks where inputs are stored, whether they're used for training, how long they're retained, and which jurisdictions they transit — so the team knows what data the vendor may see and whether cross-border transfer rules apply before anything is sent.",
+    },
+    {
+      title: "Model & training governance",
+      description:
+        "Surfaces what model powers the tool, whether the vendor fine-tunes on customer data, whether outputs can be attributed, and how the vendor handles hallucination and drift — the governance questions that separate a real vendor from a wrapper.",
+    },
+    {
+      title: "Security & access controls",
+      description:
+        "Maps certifications (SOC 2, ISO 27001), encryption at rest and in transit, access logging, and tenant isolation — so the tool meets the firm's baseline before it's even considered for sensitive work.",
+    },
+    {
+      title: "Confidentiality & contractual terms",
+      description:
+        "Checks whether the vendor's terms grant training rights, limit liability, protect client confidences, and allow audit — flagging paper that gives the vendor more than the firm would give a counterparty.",
+    },
+    {
+      title: "Human-in-the-loop & output review",
+      description:
+        "Assesses whether the tool is designed for attorney review of outputs or to act autonomously, what logging exists, and how errors are surfaced — so the tool slots into the firm's review workflow instead of routing around it.",
+    },
+    {
+      title: "Decision record & re-assessment",
+      description:
+        "Records the assessment outcome — approved, approved with conditions, or blocked — with the rationale and owner, and schedules a re-assessment when the vendor's model, terms, or scope change so approvals don't age into silent risk.",
+    },
+  ] satisfies VendorAssessmentDimension[],
+};
