@@ -509,3 +509,47 @@ export const roiTool = {
     },
   ] satisfies RoiMetric[],
 };
+
+export type DraftingStep = {
+  title: string;
+  description: string;
+};
+
+export const legalDraftingAssistant = {
+  name: "Legal Document Drafting Assistant",
+  summary:
+    "An AI-assisted drafting assistant that turns an intake brief into a structured first draft of contracts, policies, and governance documents — pulling from the firm's precedent library, applying the right clause standards, and routing every draft to an attorney for review and finalization so the output is a defensible starting point, not a finished product.",
+  href: "",
+  steps: [
+    {
+      title: "Intake brief capture",
+      description:
+        "Structured intake captures parties, deal type, jurisdiction, risk tolerances, and the specific clauses needed — so the draft starts from the matter's facts, not a blank page.",
+    },
+    {
+      title: "Precedent selection",
+      description:
+        "Matches the intake to vetted precedent from the firm's library by document type and jurisdiction, surfacing the closest approved template as the working baseline.",
+    },
+    {
+      title: "Clause assembly",
+      description:
+        "Assembles standard and fallback clauses for each section — IP, data processing, liability, term — using pre-approved positions rather than free-form generation.",
+    },
+    {
+      title: "Risk-flag insertion",
+      description:
+        "Marks generated clauses with risk notes and open questions so the reviewing attorney knows exactly where judgment is required before any term is finalized.",
+    },
+    {
+      title: "Consistency & defined-term check",
+      description:
+        "Verifies defined terms, cross-references, and numbering stay consistent across the draft — the mechanical errors that slow review and erode credibility.",
+    },
+    {
+      title: "Attorney review routing",
+      description:
+        "Routes the flagged draft to the responsible attorney with the intake brief attached, records edits and sign-off, and locks the final version before it leaves the firm.",
+    },
+  ] satisfies DraftingStep[],
+};
