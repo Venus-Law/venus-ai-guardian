@@ -11,6 +11,7 @@ import {
   teamHandbook,
   policyReviewBrief,
   trainingModules,
+  aiProgramAssessment,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
