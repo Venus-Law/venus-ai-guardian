@@ -83,4 +83,11 @@ export const toolSections: ToolSectionEntry[] = [
     href: legalDraftingAssistant.href,
     items: legalDraftingAssistant.steps,
   },
+  {
+    eyebrow: "Handbook",
+    name: teamHandbook.name,
+    summary: teamHandbook.summary,
+    href: teamHandbook.href,
+    items: teamHandbook.sections,
+  },
 ];
