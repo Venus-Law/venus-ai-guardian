@@ -465,3 +465,47 @@ export const ndaRiskAnalyzer = {
     },
   ] satisfies NdaCheck[],
 };
+
+export type RoiMetric = {
+  title: string;
+  description: string;
+};
+
+export const roiTool = {
+  name: "Legal ROI Calculator",
+  summary:
+    "A return-on-investment tool that quantifies what structured legal work is actually worth — translating in-house cycle times, outside-counsel spend, and avoided incidents into a defensible ROI number so legal leaders can justify budgets and show where process change pays off.",
+  href: "",
+  metrics: [
+    {
+      title: "Spend baseline",
+      description:
+        "Pulls outside-counsel spend, tooling costs, and internal headcount into a single baseline so comparisons start from real numbers, not anecdotes.",
+    },
+    {
+      title: "Cycle-time impact",
+      description:
+        "Measures how review, intake, or escalation workflows change time-to-resolution before and after a process or tool is introduced.",
+    },
+    {
+      title: "Avoided-cost modeling",
+      description:
+        "Estimates the value of incidents, regulatory exposure, and contract leakage avoided through earlier intervention — the ROI piece legal teams struggle most to quantify.",
+    },
+    {
+      title: "Benchmark comparison",
+      description:
+        "Compares unit costs and cycle times against peer benchmarks for similar matters so leaders can see where they over- or under-perform.",
+    },
+    {
+      title: "Scenario planning",
+      description:
+        "Lets teams model the budget impact of adding headcount, adopting a tool, or shifting a matter type in-house before committing to the change.",
+    },
+    {
+      title: "Board-ready reporting",
+      description:
+        "Rolls the analysis into a one-page ROI summary with assumptions visible, so finance and leadership can stress-test the numbers rather than trust a black box.",
+    },
+  ] satisfies RoiMetric[],
+};

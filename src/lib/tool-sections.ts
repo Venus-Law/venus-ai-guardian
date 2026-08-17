@@ -6,6 +6,7 @@ import {
   ndaRiskAnalyzer,
   legalEscalationTracker,
   thoughtLeadershipWorkflow,
+  roiTool,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -65,5 +66,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: thoughtLeadershipWorkflow.summary,
     href: thoughtLeadershipWorkflow.href,
     items: thoughtLeadershipWorkflow.stages,
+  },
+  {
+    eyebrow: "ROI",
+    name: roiTool.name,
+    summary: roiTool.summary,
+    href: roiTool.href,
+    items: roiTool.metrics,
   },
 ];
