@@ -9,6 +9,7 @@ import {
   roiTool,
   legalDraftingAssistant,
   teamHandbook,
+  policyReviewBrief,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
