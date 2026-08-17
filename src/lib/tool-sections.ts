@@ -12,6 +12,7 @@ import {
   policyReviewBrief,
   trainingModules,
   aiProgramAssessment,
+  legalAiToolComparison,
 } from "@/lib/ai-tools";
 
 export type ToolSectionEntry = {
@@ -113,5 +114,12 @@ export const toolSections: ToolSectionEntry[] = [
     summary: aiProgramAssessment.summary,
     href: aiProgramAssessment.href,
     items: aiProgramAssessment.dimensions,
+  },
+  {
+    eyebrow: "Comparison",
+    name: legalAiToolComparison.name,
+    summary: legalAiToolComparison.summary,
+    href: legalAiToolComparison.href,
+    items: legalAiToolComparison.axes,
   },
 ];
