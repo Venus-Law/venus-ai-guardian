@@ -65,6 +65,21 @@ export function Footer() {
                   Fee Structures
                 </Link>
               </li>
+              <li>
+                <Link to="/policy-generator" className="hover:text-foreground">
+                  Policy Draft Generator
+                </Link>
+              </li>
+              <li>
+                <Link to="/risk-assessment" className="hover:text-foreground">
+                  AI Risk Assessment
+                </Link>
+              </li>
+              <li>
+                <Link to="/knowledge" className="hover:text-foreground">
+                  Knowledge Assistant
+                </Link>
+              </li>
             </ul>
 
           </div>

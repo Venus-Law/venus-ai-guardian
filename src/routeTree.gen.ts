@@ -17,10 +17,17 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
+import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
+import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
+import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
+import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
+import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -67,9 +74,24 @@ const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
   path: '/intellectual-property',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KnowledgeRoute = KnowledgeRouteImport.update({
+  id: '/knowledge',
+  path: '/knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
+  id: '/policy-generator',
+  path: '/policy-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
+  id: '/risk-assessment',
+  path: '/risk-assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -88,6 +110,27 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedKnowledgeBaseRoute =
+  AuthenticatedKnowledgeBaseRouteImport.update({
+    id: '/knowledge-base',
+    path: '/knowledge-base',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiKbAskRoute = ApiKbAskRouteImport.update({
+  id: '/api/kb-ask',
+  path: '/api/kb-ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
+  id: '/api/policy-draft',
+  path: '/api/policy-draft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
+  id: '/api/risk-report',
+  path: '/api/risk-report',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
   id: '/matters/',
@@ -129,10 +172,17 @@ export interface FileRoutesByFullPath {
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -148,10 +198,17 @@ export interface FileRoutesByTo {
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
@@ -169,10 +226,17 @@ export interface FileRoutesById {
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
+  '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -190,10 +254,17 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
+    | '/knowledge'
     | '/mcp'
+    | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/knowledge-base'
+    | '/api/kb-ask'
+    | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -209,10 +280,17 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
+    | '/knowledge'
     | '/mcp'
+    | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/knowledge-base'
+    | '/api/kb-ask'
+    | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters'
@@ -229,10 +307,17 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
+    | '/knowledge'
     | '/mcp'
+    | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
+    | '/_authenticated/knowledge-base'
+    | '/api/kb-ask'
+    | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -250,9 +335,15 @@ export interface RootRouteChildren {
   DataPrivacyRoute: typeof DataPrivacyRoute
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
+  KnowledgeRoute: typeof KnowledgeRoute
   McpRoute: typeof McpRoute
+  PolicyGeneratorRoute: typeof PolicyGeneratorRoute
+  RiskAssessmentRoute: typeof RiskAssessmentRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiKbAskRoute: typeof ApiKbAskRoute
+  ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
+  ApiRiskReportRoute: typeof ApiRiskReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
@@ -319,11 +410,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntellectualPropertyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/knowledge': {
+      id: '/knowledge'
+      path: '/knowledge'
+      fullPath: '/knowledge'
+      preLoaderRoute: typeof KnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mcp': {
       id: '/mcp'
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policy-generator': {
+      id: '/policy-generator'
+      path: '/policy-generator'
+      fullPath: '/policy-generator'
+      preLoaderRoute: typeof PolicyGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-assessment': {
+      id: '/risk-assessment'
+      path: '/risk-assessment'
+      fullPath: '/risk-assessment'
+      preLoaderRoute: typeof RiskAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -346,6 +458,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/knowledge-base': {
+      id: '/_authenticated/knowledge-base'
+      path: '/knowledge-base'
+      fullPath: '/knowledge-base'
+      preLoaderRoute: typeof AuthenticatedKnowledgeBaseRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/kb-ask': {
+      id: '/api/kb-ask'
+      path: '/api/kb-ask'
+      fullPath: '/api/kb-ask'
+      preLoaderRoute: typeof ApiKbAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/policy-draft': {
+      id: '/api/policy-draft'
+      path: '/api/policy-draft'
+      fullPath: '/api/policy-draft'
+      preLoaderRoute: typeof ApiPolicyDraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/risk-report': {
+      id: '/api/risk-report'
+      path: '/api/risk-report'
+      fullPath: '/api/risk-report'
+      preLoaderRoute: typeof ApiRiskReportRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/matters/': {
       id: '/matters/'
@@ -394,10 +534,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedKnowledgeBaseRoute: typeof AuthenticatedKnowledgeBaseRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedKnowledgeBaseRoute: AuthenticatedKnowledgeBaseRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -412,10 +554,16 @@ const rootRouteChildren: RootRouteChildren = {
   DataPrivacyRoute: DataPrivacyRoute,
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
+  KnowledgeRoute: KnowledgeRoute,
   McpRoute: McpRoute,
+  PolicyGeneratorRoute: PolicyGeneratorRoute,
+  RiskAssessmentRoute: RiskAssessmentRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiKbAskRoute: ApiKbAskRoute,
+  ApiPolicyDraftRoute: ApiPolicyDraftRoute,
+  ApiRiskReportRoute: ApiRiskReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,

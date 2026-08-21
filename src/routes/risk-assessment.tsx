@@ -1,0 +1,335 @@
+import { useMemo, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { MarkdownView } from "@/components/MarkdownView";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useAiStream } from "@/lib/use-ai-stream";
+import {
+  riskQuestions,
+  riskSections,
+  scoreAssessment,
+  type RiskAnswers,
+} from "@/lib/risk-assessment";
+
+export const Route = createFileRoute("/risk-assessment")({
+  head: () => ({
+    meta: [
+      { title: "AI Governance Risk Assessment | Venus Law" },
+      {
+        name: "description",
+        content:
+          "A guided 16-question AI governance assessment that scores your program by domain and returns a structured risk report with prioritized next steps.",
+      },
+      { property: "og:title", content: "AI Governance Risk Assessment | Venus Law" },
+      {
+        property: "og:description",
+        content:
+          "Answer a short questionnaire and get a scored risk profile plus a 0-30, 30-90, and 90-180 day remediation plan.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: RiskAssessmentPage,
+});
+
+const steps = [...riskSections];
+
+function RiskAssessmentPage() {
+  const [step, setStep] = useState(0);
+  const [organization, setOrganization] = useState("");
+  const [industry, setIndustry] = useState("");
+  const [jurisdictions, setJurisdictions] = useState("");
+  const [answers, setAnswers] = useState<RiskAnswers>({});
+
+  const { text, isStreaming, error, run } = useAiStream("/api/risk-report");
+
+  const isProfileStep = step === 0;
+  const sectionIndex = step - 1;
+  const currentSection = steps[sectionIndex];
+  const isReportStep = step === steps.length + 1;
+
+  const sectionQuestions = useMemo(
+    () => riskQuestions.filter((question) => question.section === currentSection),
+    [currentSection],
+  );
+
+  const answeredCount = Object.keys(answers).length;
+  const score = useMemo(() => scoreAssessment(answers), [answers]);
+  const sectionComplete = sectionQuestions.every((question) => answers[question.id]);
+
+  const submit = () => {
+    setStep(steps.length + 1);
+    void run({ organization, industry, jurisdictions, answers });
+  };
+
+  const download = () => {
+    const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ai-governance-risk-report.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <section className="bg-primary pt-16">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
+              AI Governance Risk Assessment
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
+              Find out where your AI program actually stands.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+              Sixteen questions across governance, inventory, data, vendors, testing, and people.
+              You get a scored risk profile by domain and a written report with sequenced next
+              steps.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-center gap-2 text-xs">
+            {["Your organization", ...steps, "Report"].map((label, index) => (
+              <span
+                key={label}
+                className={`rounded-full border px-3 py-1 ${
+                  index === step
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground"
+                }`}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+            {isProfileStep && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="font-display text-2xl font-semibold tracking-tight">
+                    A little context first
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Optional, but it makes the report meaningfully sharper.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="org">Organization</Label>
+                    <Input
+                      id="org"
+                      value={organization}
+                      onChange={(event) => setOrganization(event.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="ind">Industry</Label>
+                    <Input
+                      id="ind"
+                      value={industry}
+                      onChange={(event) => setIndustry(event.target.value)}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="jur">Jurisdictions</Label>
+                  <Input
+                    id="jur"
+                    value={jurisdictions}
+                    onChange={(event) => setJurisdictions(event.target.value)}
+                    placeholder="US (CA, CO), EU, UK"
+                  />
+                </div>
+              </div>
+            )}
+
+            {!isProfileStep && !isReportStep && (
+              <div className="space-y-8">
+                <div>
+                  <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                    Section {sectionIndex + 1} of {steps.length}
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight">
+                    {currentSection}
+                  </h2>
+                </div>
+
+                {sectionQuestions.map((question) => (
+                  <fieldset key={question.id} className="space-y-3">
+                    <legend className="font-medium">{question.question}</legend>
+                    {question.help && (
+                      <p className="text-sm text-muted-foreground">{question.help}</p>
+                    )}
+                    <div className="grid gap-2">
+                      {question.options.map((option) => {
+                        const checked = answers[question.id] === option.value;
+                        return (
+                          <label
+                            key={option.value}
+                            className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 text-sm transition-colors ${
+                              checked
+                                ? "border-primary bg-primary/5"
+                                : "border-border hover:border-primary/40"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name={question.id}
+                              className="mt-1 accent-[var(--primary)]"
+                              checked={checked}
+                              onChange={() =>
+                                setAnswers((current) => ({
+                                  ...current,
+                                  [question.id]: option.value,
+                                }))
+                              }
+                            />
+                            <span className="leading-snug">{option.label}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                ))}
+              </div>
+            )}
+
+            {isReportStep && (
+              <div className="space-y-8">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-md border border-border p-4">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                      Risk tier
+                    </p>
+                    <p className="mt-1 font-display text-2xl font-semibold">{score.tier}</p>
+                  </div>
+                  <div className="rounded-md border border-border p-4">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                      Risk score
+                    </p>
+                    <p className="mt-1 font-display text-2xl font-semibold">
+                      {score.percent}
+                      <span className="text-base text-muted-foreground">% of maximum</span>
+                    </p>
+                  </div>
+                  <div className="rounded-md border border-border p-4">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                      Questions answered
+                    </p>
+                    <p className="mt-1 font-display text-2xl font-semibold">
+                      {answeredCount}/{riskQuestions.length}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {score.sections.map((section) => (
+                    <div key={section.section}>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="font-medium">{section.section}</span>
+                        <span className="text-muted-foreground">{section.percent}% risk</span>
+                      </div>
+                      <div className="mt-1 h-2 rounded-full bg-muted">
+                        <div
+                          className="h-2 rounded-full bg-primary"
+                          style={{ width: `${section.percent}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {error && (
+                  <p className="rounded-md border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
+                    {error}
+                  </p>
+                )}
+
+                {isStreaming && !text && (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin" /> Writing your report…
+                  </p>
+                )}
+
+                {text && (
+                  <div>
+                    <div className="mb-6 flex flex-wrap gap-3">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          void navigator.clipboard.writeText(text);
+                          toast.success("Report copied to clipboard");
+                        }}
+                      >
+                        <Copy className="mr-2 h-4 w-4" /> Copy
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={download}>
+                        <Download className="mr-2 h-4 w-4" /> Download .md
+                      </Button>
+                    </div>
+                    <MarkdownView text={text} />
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="mt-10 flex items-center justify-between border-t border-border pt-6">
+              <Button
+                variant="ghost"
+                onClick={() => setStep((current) => Math.max(0, current - 1))}
+                disabled={step === 0 || isStreaming}
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back
+              </Button>
+
+              {step <= steps.length - 1 && (
+                <Button
+                  onClick={() => setStep((current) => current + 1)}
+                  disabled={!isProfileStep && !sectionComplete}
+                >
+                  Continue <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              )}
+
+              {step === steps.length && (
+                <Button onClick={submit} disabled={!sectionComplete}>
+                  <ClipboardCheck className="mr-2 h-4 w-4" /> Generate risk report
+                </Button>
+              )}
+
+              {isReportStep && !isStreaming && (
+                <Button variant="outline" onClick={submit}>
+                  Regenerate report
+                </Button>
+              )}
+            </div>
+          </div>
+
+          <p className="mt-6 text-xs text-muted-foreground">
+            This assessment produces general information for planning purposes and is not legal
+            advice. Nothing you enter creates an attorney-client relationship.
+          </p>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
