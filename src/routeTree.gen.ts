@@ -22,6 +22,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
+import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -95,6 +96,11 @@ const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
   path: '/api/policy-draft',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
+  id: '/api/risk-report',
+  path: '/api/risk-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
   id: '/matters/',
   path: '/matters/',
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/api/policy-draft'
+    | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
+  ApiRiskReportRoute: typeof ApiRiskReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
@@ -367,6 +380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPolicyDraftRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/risk-report': {
+      id: '/api/risk-report'
+      path: '/api/risk-report'
+      fullPath: '/api/risk-report'
+      preLoaderRoute: typeof ApiRiskReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/matters/': {
       id: '/matters/'
       path: '/matters'
@@ -437,6 +457,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
+  ApiRiskReportRoute: ApiRiskReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
