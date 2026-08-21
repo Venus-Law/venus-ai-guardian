@@ -95,13 +95,13 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0" />
-                <a href="tel:+14155550199" className="hover:text-foreground">
-                  +1 (415) 555-0199
+                <a href="tel:+12248303120" className="hover:text-foreground">
+                  +1 (224) 830-3120
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>San Francisco, California</span>
+                <span>Silicon Valley, CA</span>
               </li>
             </ul>
           </div>
