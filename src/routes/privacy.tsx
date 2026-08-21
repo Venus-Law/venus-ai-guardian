@@ -75,7 +75,7 @@ function PrivacyPage() {
         {
           heading: "5. Cookies and analytics",
           paragraphs: [
-            "This site uses only the cookies and local storage needed to make it work — for example, keeping an administrator signed in to internal pages. We do not use advertising cookies and we do not sell or share information for cross-context behavioral advertising.",
+            "This site uses only the cookies and local storage needed to make it work — for example, keeping an administrator signed in to internal pages. We do not use advertising cookies and we do not sell or share information for cross-context behavioral advertising. For full details, see our Cookie Policy.",
             "Your browser sends standard log data with every request, such as IP address, browser type, referring page, and time of visit. We use this to keep the site running and to detect abuse, and we do not use it to build marketing profiles about you.",
           ],
         },
