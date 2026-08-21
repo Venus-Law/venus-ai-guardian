@@ -1,5 +1,6 @@
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -28,6 +29,24 @@ export const Route = createFileRoute("/tools")({
 });
 
 function ToolsDirectoryPage() {
+  const [query, setQuery] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return toolSections;
+    return toolSections.filter((tool) => {
+      const haystack = [
+        tool.name,
+        tool.summary,
+        tool.eyebrow,
+        ...tool.items.map((item) => `${item.title} ${item.description}`),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query]);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -51,8 +70,25 @@ function ToolsDirectoryPage() {
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative mb-12 max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search tools by name or summary…"
+              aria-label="Search tools"
+              className="w-full rounded-md border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30"
+            />
+          </div>
+
+          {filtered.length === 0 ? (
+            <p className="py-12 text-center text-muted-foreground">
+              No tools match “{query}”. Try a different search.
+            </p>
+          ) : (
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {toolSections.map((tool) => (
+            {filtered.map((tool) => (
               <article
                 key={tool.name}
                 className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
@@ -90,6 +126,7 @@ function ToolsDirectoryPage() {
               </article>
             ))}
           </div>
+          )}
 
           <div className="mt-16">
             <Link
