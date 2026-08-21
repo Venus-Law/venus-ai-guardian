@@ -101,10 +101,9 @@ function AiToolsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="pt-16" />
       <AiToolsNav />
 
-      <section className="bg-primary pt-16">
+      <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
