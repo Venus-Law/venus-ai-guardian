@@ -15,6 +15,7 @@ import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
 import { Route as AiToolsRouteImport } from './routes/ai-tools'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConnectRouteImport } from './routes/connect'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
@@ -66,6 +67,11 @@ const AuthRoute = AuthRouteImport.update({
 const ConnectRoute = ConnectRouteImport.update({
   id: '/connect',
   path: '/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataPrivacyRoute = DataPrivacyRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/connect': typeof ConnectRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
@@ -224,6 +231,7 @@ export interface FileRoutesByTo {
   '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/connect': typeof ConnectRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/ai-tools': typeof AiToolsRoute
   '/auth': typeof AuthRoute
   '/connect': typeof ConnectRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/ai-tools'
     | '/auth'
     | '/connect'
+    | '/cookie-policy'
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/ai-tools'
     | '/auth'
     | '/connect'
+    | '/cookie-policy'
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/ai-tools'
     | '/auth'
     | '/connect'
+    | '/cookie-policy'
     | '/data-privacy'
     | '/fees'
     | '/intellectual-property'
@@ -381,6 +393,7 @@ export interface RootRouteChildren {
   AiToolsRoute: typeof AiToolsRoute
   AuthRoute: typeof AuthRoute
   ConnectRoute: typeof ConnectRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
@@ -446,6 +459,13 @@ declare module '@tanstack/react-router' {
       path: '/connect'
       fullPath: '/connect'
       preLoaderRoute: typeof ConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data-privacy': {
@@ -632,6 +652,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiToolsRoute: AiToolsRoute,
   AuthRoute: AuthRoute,
   ConnectRoute: ConnectRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
   DataPrivacyRoute: DataPrivacyRoute,
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
