@@ -87,6 +87,39 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LegalService",
+          "@id": "https://venus-ai-guardian.lovable.app/#organization",
+          name: "Venus Law",
+          description:
+            "Boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy.",
+          url: "https://venus-ai-guardian.lovable.app",
+          telephone: "+1-224-830-3120",
+          email: "mthorner@venuslaw.com",
+          image: "https://venus-ai-guardian.lovable.app/favicon.png",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Silicon Valley",
+            addressRegion: "CA",
+            addressCountry: "US",
+          },
+          areaServed: [
+            { "@type": "State", name: "California" },
+            { "@type": "Country", name: "United States" },
+          ],
+          knowsAbout: [
+            "Intellectual Property Law",
+            "Data Privacy and Protection",
+            "Artificial Intelligence Governance",
+          ],
+          sameAs: [],
+        }),
+      },
+    ],
     links: [
       {
         rel: "stylesheet",
