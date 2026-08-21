@@ -193,8 +193,8 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
             <a href="mailto:mthorner@venuslaw.com" className="hover:text-primary-foreground">
               mthorner@venuslaw.com
             </a>
-            <a href="tel:+14155550199" className="hover:text-primary-foreground">
-              +1 (415) 555-0199
+            <a href="tel:+12248303120" className="hover:text-primary-foreground">
+              +1 (224) 830-3120
             </a>
           </div>
         </div>
