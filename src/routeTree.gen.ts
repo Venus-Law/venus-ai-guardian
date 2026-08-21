@@ -21,6 +21,7 @@ import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -92,6 +93,11 @@ const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
 const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
   id: '/risk-assessment',
   path: '/risk-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/risk-assessment': typeof RiskAssessmentRoute
+  '/search': typeof SearchRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/risk-assessment': typeof RiskAssessmentRoute
+  '/search': typeof SearchRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -230,6 +238,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/risk-assessment': typeof RiskAssessmentRoute
+  '/search': typeof SearchRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/policy-generator'
     | '/risk-assessment'
+    | '/search'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/policy-generator'
     | '/risk-assessment'
+    | '/search'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/policy-generator'
     | '/risk-assessment'
+    | '/search'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -339,6 +351,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
+  SearchRoute: typeof SearchRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
@@ -436,6 +449,13 @@ declare module '@tanstack/react-router' {
       path: '/risk-assessment'
       fullPath: '/risk-assessment'
       preLoaderRoute: typeof RiskAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -558,6 +578,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
+  SearchRoute: SearchRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
