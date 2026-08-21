@@ -30,7 +30,9 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: LegalPag
               {title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{intro}</p>
-            <p className="mt-6 text-sm text-primary-foreground/60">Last updated: {updated}</p>
+            <p className="mt-8 inline-flex items-center rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-2 font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground">
+              Last updated: {updated}
+            </p>
           </div>
         </div>
       </section>
