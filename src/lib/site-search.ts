@@ -1,0 +1,135 @@
+import { toolSections } from "@/lib/tool-sections";
+import { practiceAreaPages } from "@/lib/practice-areas";
+import { matters } from "@/lib/matters";
+import { feeStructures } from "@/lib/fee-structures";
+
+export type SearchGroup =
+  | "Practice Areas"
+  | "AI Tools"
+  | "Representative Matters"
+  | "Fees"
+  | "Pages";
+
+export type SearchEntry = {
+  title: string;
+  path: string;
+  group: SearchGroup;
+  summary: string;
+  keywords: string;
+};
+
+const staticPages: SearchEntry[] = [
+  {
+    title: "AI Tools Overview",
+    path: "/ai-tools",
+    group: "Pages",
+    summary:
+      "The AI tools Venus Law uses and vets for contract review, research, privacy compliance, and AI governance.",
+    keywords: "ai tools overview legal ai safeguards confidentiality",
+  },
+  {
+    title: "Tool Directory",
+    path: "/tools",
+    group: "Pages",
+    summary: "Every Venus Law tool in one place, with a summary and a direct link for each.",
+    keywords: "directory index list of tools",
+  },
+  {
+    title: "Policy Draft Generator",
+    path: "/policy-generator",
+    group: "Pages",
+    summary:
+      "Generate a first-draft AI governance or data privacy policy aligned to NIST AI RMF, ISO 42001, the EU AI Act, GDPR, or CCPA.",
+    keywords: "policy generator draft nist iso 42001 eu ai act gdpr ccpa privacy policy template",
+  },
+  {
+    title: "AI Governance Risk Assessment",
+    path: "/risk-assessment",
+    group: "Pages",
+    summary:
+      "A guided questionnaire that scores your AI program by domain and returns a prioritized remediation plan.",
+    keywords: "risk assessment questionnaire scoring governance maturity remediation",
+  },
+  {
+    title: "Knowledge Assistant",
+    path: "/knowledge",
+    group: "Pages",
+    summary: "Ask questions across Venus Law pages and uploaded materials and get cited answers.",
+    keywords: "knowledge base q&a assistant search citations retrieval",
+  },
+  {
+    title: "Representative Matters",
+    path: "/matters",
+    group: "Pages",
+    summary: "Selected IP, data privacy, and AI governance engagements with approach and outcome.",
+    keywords: "case studies experience work engagements",
+  },
+  {
+    title: "Fee Structures",
+    path: "/fees",
+    group: "Pages",
+    summary: "Flat, subscription, phased, capped, portfolio, and success-based fee options.",
+    keywords: "pricing cost billing alternative fee arrangement afa",
+  },
+];
+
+export const searchIndex: SearchEntry[] = [
+  ...practiceAreaPages.map((area) => ({
+    title: area.title,
+    path: area.slug,
+    group: "Practice Areas" as const,
+    summary: area.intro,
+    keywords: [area.headline, ...area.services.map((s) => s.title)].join(" "),
+  })),
+  ...toolSections.map((tool) => ({
+    title: tool.name,
+    path: `/tools/${tool.slug}`,
+    group: "AI Tools" as const,
+    summary: tool.summary,
+    keywords: [tool.eyebrow, ...tool.items.map((item) => `${item.title} ${item.description}`)].join(" "),
+  })),
+  ...matters.map((matter) => ({
+    title: matter.title,
+    path: `/matters/${matter.slug}`,
+    group: "Representative Matters" as const,
+    summary: matter.summary,
+    keywords: [matter.category, matter.client, matter.challenge, ...matter.outcomes].join(" "),
+  })),
+  ...feeStructures.map((fee) => ({
+    title: fee.name,
+    path: "/fees",
+    group: "Fees" as const,
+    summary: fee.tagline,
+    keywords: [fee.bestFor, fee.howItWorks, ...fee.includes].join(" "),
+  })),
+  ...staticPages,
+];
+
+export const searchGroupOrder: SearchGroup[] = [
+  "Pages",
+  "Practice Areas",
+  "AI Tools",
+  "Representative Matters",
+  "Fees",
+];
+
+export function searchSite(query: string): SearchEntry[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return [];
+
+  return searchIndex
+    .map((entry) => {
+      const title = entry.title.toLowerCase();
+      const body = `${entry.summary} ${entry.keywords}`.toLowerCase();
+      let score = 0;
+      for (const term of terms) {
+        if (title.includes(term)) score += 3;
+        else if (body.includes(term)) score += 1;
+        else return { entry, score: -1 };
+      }
+      return { entry, score };
+    })
+    .filter((hit) => hit.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((hit) => hit.entry);
+}
