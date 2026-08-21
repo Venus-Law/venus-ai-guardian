@@ -17,6 +17,7 @@ import {
   scoreAssessment,
   type RiskAnswers,
 } from "@/lib/risk-assessment";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/risk-assessment")({
   head: () => ({
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/risk-assessment")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "AI Governance Risk Assessment", path: "/risk-assessment" }])],
   }),
   component: RiskAssessmentPage,
 });

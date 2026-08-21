@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { getMatter, matters, type Matter } from "@/lib/matters";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/matters/$slug")({
   loader: ({ params }) => {
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/matters/$slug")({
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      scripts: [breadcrumbScript([{ name: "Representative Matters", path: "/matters" }, { name: matter.title, path: `/matters/${matter.slug}` }])],
     };
   },
   notFoundComponent: MatterNotFound,

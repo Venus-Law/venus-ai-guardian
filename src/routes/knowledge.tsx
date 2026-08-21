@@ -8,6 +8,7 @@ import { AiToolsNav } from "@/components/AiToolsNav";
 import { MarkdownView } from "@/components/MarkdownView";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/knowledge")({
   head: () => ({
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/knowledge")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Knowledge Assistant", path: "/knowledge" }])],
   }),
   component: KnowledgePage,
 });

@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { AiToolsNav } from "@/components/AiToolsNav";
 import { getToolSection } from "@/lib/tool-sections";
 import { getToolDetail } from "@/lib/tool-details";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/tools/$slug")({
   loader: ({ params }) => {
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/tools/$slug")({
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Tool Directory", path: "/tools" }, { name: section.name, path: `/tools/${section.slug}` }])],
     };
   },
   notFoundComponent: ToolNotFound,

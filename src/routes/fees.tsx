@@ -11,6 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { feeStructures, feeFaqs } from "@/lib/fee-structures";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -40,7 +41,10 @@ export const Route = createFileRoute("/fees")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
+    scripts: [
+      breadcrumbScript([{ name: "Fee Structures", path: "/fees" }]),
+      { type: "application/ld+json", children: JSON.stringify(faqSchema) },
+    ],
   }),
   component: FeesPage,
 });

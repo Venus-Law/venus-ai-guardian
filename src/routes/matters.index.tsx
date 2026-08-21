@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { matters, matterCategories } from "@/lib/matters";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/matters/")({
   head: () => ({
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/matters/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "Representative Matters", path: "/matters" }])],
   }),
   component: MattersIndex,
 });
