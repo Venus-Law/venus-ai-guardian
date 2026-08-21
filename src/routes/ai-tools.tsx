@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { AiToolsNav } from "@/components/AiToolsNav";
 import { aiTools, aiToolCategories, aiToolPrinciples } from "@/lib/ai-tools";
 import { toolSections } from "@/lib/tool-sections";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 
 export const Route = createFileRoute("/ai-tools")({
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/ai-tools")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }])],
   }),
   component: AiToolsPage,
 });

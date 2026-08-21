@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AiToolsNav } from "@/components/AiToolsNav";
 import { toolSections } from "@/lib/tool-sections";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/tools/")({
   head: () => ({
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/tools/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Tool Directory", path: "/tools" }])],
   }),
   component: ToolsDirectoryPage,
 });

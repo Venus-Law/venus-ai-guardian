@@ -27,6 +27,7 @@ import {
   policyStandards,
   riskPostures,
 } from "@/lib/policy-drafter";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/policy-generator")({
   head: () => ({
@@ -46,6 +47,7 @@ export const Route = createFileRoute("/policy-generator")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Policy Draft Generator", path: "/policy-generator" }])],
   }),
   component: PolicyGeneratorPage,
 });

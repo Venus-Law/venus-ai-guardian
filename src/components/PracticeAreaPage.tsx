@@ -11,6 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { practiceAreaPages, type PracticeAreaContent } from "@/lib/practice-areas";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) {
   const others = practiceAreaPages.filter((page) => page.slug !== content.slug);
@@ -216,6 +217,7 @@ export function practiceAreaHead(content: PracticeAreaContent) {
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
+      breadcrumbScript([{ name: content.title, path: content.slug }]),
       {
         type: "application/ld+json",
         children: JSON.stringify({
