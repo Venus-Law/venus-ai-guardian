@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { AiToolsNav } from "@/components/AiToolsNav";
 import { aiTools, aiToolCategories, aiToolPrinciples } from "@/lib/ai-tools";
 import { toolSections } from "@/lib/tool-sections";
 
@@ -100,8 +101,9 @@ function AiToolsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      <AiToolsNav />
 
-      <section className="bg-primary pt-16">
+      <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
@@ -117,6 +119,56 @@ function AiToolsPage() {
           </div>
         </div>
       </section>
+
+      <section className="border-b border-border bg-card/40 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Start here
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Our interactive tools live inside this section. Each one is built on the same governance standards described below.
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                to: "/tools" as const,
+                name: "Tool Directory",
+                blurb: "Browse and search every Venus Law tool, with a direct link and detail page for each.",
+              },
+              {
+                to: "/policy-generator" as const,
+                name: "Policy Draft Generator",
+                blurb: "Generate AI governance and privacy policy drafts mapped to NIST, ISO, GDPR, or CCPA.",
+              },
+              {
+                to: "/risk-assessment" as const,
+                name: "AI Risk Assessment",
+                blurb: "A guided questionnaire that scores your program and returns a structured risk report.",
+              },
+              {
+                to: "/knowledge" as const,
+                name: "Knowledge Assistant",
+                blurb: "Ask questions and get answers cited to our published guidance and your materials.",
+              },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <h3 className="font-display text-lg font-semibold text-card-foreground">{item.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.blurb}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  Open
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
