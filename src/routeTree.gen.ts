@@ -18,6 +18,7 @@ import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -73,6 +74,11 @@ const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
+  id: '/policy-generator',
+  path: '/policy-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -194,6 +202,7 @@ export interface FileRoutesById {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
+  '/policy-generator': typeof PolicyGeneratorRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/policy-generator'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/policy-generator'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/mcp'
+    | '/policy-generator'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -287,6 +299,7 @@ export interface RootRouteChildren {
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   McpRoute: typeof McpRoute
+  PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policy-generator': {
+      id: '/policy-generator'
+      path: '/policy-generator'
+      fullPath: '/policy-generator'
+      preLoaderRoute: typeof PolicyGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -473,6 +493,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   McpRoute: McpRoute,
+  PolicyGeneratorRoute: PolicyGeneratorRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
