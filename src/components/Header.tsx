@@ -49,18 +49,36 @@ export function Header() {
           )}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              {...(link.hash ? { hash: link.hash } : {})}
-
-              className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-            >
-              {link.label}
-            </Link>
+        <nav className="hidden items-center gap-6 md:flex">
+          {navGroups.map((group) => (
+            <div key={group.label} className="group relative">
+              <button
+                type="button"
+                className="flex items-center gap-1 py-2 text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+              >
+                {group.label}
+                <ChevronDown className="h-4 w-4" />
+              </button>
+              <div className="invisible absolute left-0 top-full z-50 min-w-56 rounded-md border border-border bg-background py-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {group.links.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="block px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
+          <Link
+            to="/"
+            hash="contact"
+            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+          >
+            Contact
+          </Link>
           <Link
             to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
@@ -81,19 +99,35 @@ export function Header() {
 
       {mobileOpen && (
         <div className="border-t border-white/10 bg-primary px-4 py-6 md:hidden">
-          <nav className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                {...(link.hash ? { hash: link.hash } : {})}
-
-                onClick={() => setMobileOpen(false)}
-                className="text-base font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-              >
-                {link.label}
-              </Link>
+          <nav className="flex flex-col gap-6">
+            {navGroups.map((group) => (
+              <div key={group.label}>
+                <p className="font-display text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">
+                  {group.label}
+                </p>
+                <div className="mt-3 flex flex-col gap-3">
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="text-base font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
+            <Link
+              to="/"
+              hash="contact"
+              onClick={() => setMobileOpen(false)}
+              className="text-base font-medium text-primary-foreground/80"
+            >
+              Contact
+            </Link>
+
             <Link
               to="/" hash="contact"
               onClick={() => setMobileOpen(false)}
