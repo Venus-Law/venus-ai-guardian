@@ -121,10 +121,10 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Venus Law. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/" className="hover:text-foreground">
+            <Link to="/privacy" className="hover:text-foreground">
               Privacy Policy
             </Link>
-            <Link to="/" className="hover:text-foreground">
+            <Link to="/terms" className="hover:text-foreground">
               Terms of Use
             </Link>
           </div>
