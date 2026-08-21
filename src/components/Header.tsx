@@ -1,21 +1,26 @@
 import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import logoMark from "@/assets/venus-law-mark.webp.asset.json";
+import { aiToolsLinks } from "@/components/AiToolsNav";
 
-const navLinks = [
-  { label: "Intellectual Property", to: "/intellectual-property" as const, hash: undefined },
-  { label: "Data Privacy", to: "/data-privacy" as const, hash: undefined },
-  { label: "AI Governance", to: "/ai-governance" as const, hash: undefined },
-  { label: "AI Tools", to: "/ai-tools" as const, hash: undefined },
-  { label: "Tools", to: "/tools" as const, hash: undefined },
-  { label: "Policy Drafts", to: "/policy-generator" as const, hash: undefined },
-  { label: "Risk Assessment", to: "/risk-assessment" as const, hash: undefined },
-  { label: "Ask", to: "/knowledge" as const, hash: undefined },
-  { label: "Matters", to: "/matters" as const, hash: undefined },
-  { label: "Fees", to: "/fees" as const, hash: undefined },
-  { label: "Contact", to: "/" as const, hash: "contact" },
+const practiceLinks = [
+  { label: "Intellectual Property", to: "/intellectual-property" as const },
+  { label: "Data Privacy", to: "/data-privacy" as const },
+  { label: "AI Governance", to: "/ai-governance" as const },
 ];
+
+const firmLinks = [
+  { label: "Matters", to: "/matters" as const },
+  { label: "Fees", to: "/fees" as const },
+];
+
+const navGroups = [
+  { label: "Practice Areas", links: practiceLinks },
+  { label: "AI Tools", links: aiToolsLinks },
+  { label: "Firm", links: firmLinks },
+];
+
 
 
 
