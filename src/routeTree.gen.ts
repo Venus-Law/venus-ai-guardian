@@ -21,6 +21,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
@@ -91,6 +92,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiKbAskRoute = ApiKbAskRouteImport.update({
+  id: '/api/kb-ask',
+  path: '/api/kb-ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
   id: '/api/policy-draft',
   path: '/api/policy-draft',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
@@ -212,6 +221,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
     | '/matters/$slug'
@@ -233,6 +243,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
+    | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
     | '/matters/$slug'
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
+    | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
     | '/matters/$slug'
@@ -277,6 +289,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiKbAskRoute: typeof ApiKbAskRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/kb-ask': {
+      id: '/api/kb-ask'
+      path: '/api/kb-ask'
+      fullPath: '/api/kb-ask'
+      preLoaderRoute: typeof ApiKbAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/policy-draft': {
       id: '/api/policy-draft'
       path: '/api/policy-draft'
@@ -456,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiKbAskRoute: ApiKbAskRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
   MattersSlugRoute: MattersSlugRoute,
