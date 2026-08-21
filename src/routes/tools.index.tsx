@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { toolSections } from "@/lib/tool-sections";
 
-export const Route = createFileRoute("/tools")({
+export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
       { title: "Tool Directory | Venus Law" },
@@ -106,7 +106,15 @@ function ToolsDirectoryPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-1 items-end">
+                <div className="mt-8 flex flex-1 flex-wrap items-end gap-3">
+                  <Link
+                    to="/tools/$slug"
+                    params={{ slug: tool.slug }}
+                    className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    View details
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                   {tool.href ? (
                     <a
                       href={tool.href}

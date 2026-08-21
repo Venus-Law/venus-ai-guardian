@@ -16,8 +16,10 @@ import {
   dailyTaskAutomations,
   vendorAssessment,
 } from "@/lib/ai-tools";
+import { toolSlug } from "@/lib/tool-details";
 
 export type ToolSectionEntry = {
+  slug: string;
   eyebrow: string;
   name: string;
   summary: string;
@@ -25,7 +27,7 @@ export type ToolSectionEntry = {
   items: { title: string; description: string }[];
 };
 
-export const toolSections: ToolSectionEntry[] = [
+const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
   {
     eyebrow: "Playbook",
     name: negotiationPlaybook.name,
@@ -139,3 +141,10 @@ export const toolSections: ToolSectionEntry[] = [
     items: vendorAssessment.dimensions,
   },
 ];
+
+export const toolSections: ToolSectionEntry[] = baseToolSections.map((section) => ({
+  ...section,
+  slug: toolSlug(section.name),
+}));
+
+export const getToolSection = (slug: string) => toolSections.find((s) => s.slug === slug);
