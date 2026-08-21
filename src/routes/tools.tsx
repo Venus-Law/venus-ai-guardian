@@ -126,6 +126,7 @@ function ToolsDirectoryPage() {
               </article>
             ))}
           </div>
+          )}
 
           <div className="mt-16">
             <Link
