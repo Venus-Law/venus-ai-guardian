@@ -81,6 +81,7 @@ export function Header() {
           </Link>
           <Link
             to="/search"
+            search={{ q: "" }}
             aria-label="Search the site"
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-foreground/80 transition-colors hover:bg-white/10 hover:text-primary-foreground"
           >
@@ -128,6 +129,7 @@ export function Header() {
             ))}
             <Link
               to="/search"
+              search={{ q: "" }}
               onClick={() => setMobileOpen(false)}
               className="flex items-center gap-2 text-base font-medium text-primary-foreground/80"
             >
