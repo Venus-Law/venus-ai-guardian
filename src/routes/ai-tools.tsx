@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { AiToolsNav } from "@/components/AiToolsNav";
 import { aiTools, aiToolCategories, aiToolPrinciples } from "@/lib/ai-tools";
 import { toolSections } from "@/lib/tool-sections";
 
@@ -100,6 +101,8 @@ function AiToolsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      <div className="pt-16" />
+      <AiToolsNav />
 
       <section className="bg-primary pt-16">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">

@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-foreground/10 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link to="/" className="inline-block">
               <img
@@ -45,17 +45,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/ai-tools" className="hover:text-foreground">
-                  AI Tools
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools" className="hover:text-foreground">
-                  Tool Directory
-                </Link>
-              </li>
-
-              <li>
                 <Link to="/matters" className="hover:text-foreground">
                   Representative Matters
                 </Link>
@@ -63,6 +52,24 @@ export function Footer() {
               <li>
                 <Link to="/fees" className="hover:text-foreground">
                   Fee Structures
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
+              AI Tools
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              <li>
+                <Link to="/ai-tools" className="hover:text-foreground">
+                  AI Tools Overview
+                </Link>
+              </li>
+              <li>
+                <Link to="/tools" className="hover:text-foreground">
+                  Tool Directory
                 </Link>
               </li>
               <li>
@@ -81,7 +88,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-
           </div>
 
           <div>
