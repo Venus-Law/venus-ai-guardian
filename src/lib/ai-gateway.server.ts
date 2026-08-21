@@ -69,7 +69,7 @@ export function getLovableAiGatewayRunId(request: Request) {
   return request.headers.get(LOVABLE_AIG_RUN_ID_HEADER)?.trim() || undefined;
 }
 
-export const CHAT_MODEL = "google/gemini-3-flash";
+export const CHAT_MODEL = "google/gemini-3.7-flash";
 export const EMBEDDING_MODEL = "google/gemini-embedding-2";
 
 /** Embeds up to 100 inputs per request through the Lovable AI Gateway. */
