@@ -21,8 +21,10 @@ import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -96,6 +98,11 @@ const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
   path: '/policy-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
   id: '/risk-assessment',
   path: '/risk-assessment',
@@ -104,6 +111,11 @@ const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -188,8 +200,10 @@ export interface FileRoutesByFullPath {
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -216,8 +230,10 @@ export interface FileRoutesByTo {
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -246,8 +262,10 @@ export interface FileRoutesById {
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -276,8 +294,10 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/mcp'
     | '/policy-generator'
+    | '/privacy'
     | '/risk-assessment'
     | '/search'
+    | '/terms'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -304,8 +324,10 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/mcp'
     | '/policy-generator'
+    | '/privacy'
     | '/risk-assessment'
     | '/search'
+    | '/terms'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -333,8 +355,10 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/mcp'
     | '/policy-generator'
+    | '/privacy'
     | '/risk-assessment'
     | '/search'
+    | '/terms'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -363,8 +387,10 @@ export interface RootRouteChildren {
   KnowledgeRoute: typeof KnowledgeRoute
   McpRoute: typeof McpRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
+  PrivacyRoute: typeof PrivacyRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
+  TermsRoute: typeof TermsRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
@@ -464,6 +490,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolicyGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/risk-assessment': {
       id: '/risk-assessment'
       path: '/risk-assessment'
@@ -476,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -598,8 +638,10 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeRoute: KnowledgeRoute,
   McpRoute: McpRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
+  PrivacyRoute: PrivacyRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
+  TermsRoute: TermsRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
