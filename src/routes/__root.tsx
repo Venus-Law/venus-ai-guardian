@@ -92,6 +92,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://venus-ai-guardian.lovable.app/#website",
+          name: "Venus Law",
+          url: "https://venus-ai-guardian.lovable.app",
+          publisher: { "@id": "https://venus-ai-guardian.lovable.app/#organization" },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: "https://venus-ai-guardian.lovable.app/search?q={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
           "@type": "LegalService",
           "@id": "https://venus-ai-guardian.lovable.app/#organization",
           name: "Venus Law",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-law-mark.webp.asset.json";
 import { aiToolsLinks } from "@/components/AiToolsNav";
 
@@ -80,6 +80,13 @@ export function Header() {
             Contact
           </Link>
           <Link
+            to="/search"
+            aria-label="Search the site"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-foreground/80 transition-colors hover:bg-white/10 hover:text-primary-foreground"
+          >
+            <Search className="h-5 w-5" />
+          </Link>
+          <Link
             to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
           >
@@ -119,6 +126,14 @@ export function Header() {
                 </div>
               </div>
             ))}
+            <Link
+              to="/search"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 text-base font-medium text-primary-foreground/80"
+            >
+              <Search className="h-4 w-4" />
+              Search
+            </Link>
             <Link
               to="/"
               hash="contact"
