@@ -35,60 +35,127 @@ function TermsPage() {
       updated="August 21, 2026"
       sections={[
         {
-          heading: "Informational purposes only",
+          heading: "1. Acceptance of these terms",
           paragraphs: [
-            "Everything on this site — including practice area pages, representative matters, fee structures, articles, and AI tool output — is general information, not legal advice. It may not reflect the most current law and may not apply to your situation. Do not act or refrain from acting based on this site without consulting qualified counsel.",
+            "This website is operated by Venus Law (\"Venus Law,\" \"we,\" \"us,\" or \"our\"), a boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
+            "If you are using the site on behalf of an organization, you represent that you are authorized to accept these terms for that organization. If you do not agree, please stop using the site.",
           ],
         },
         {
-          heading: "No attorney-client relationship",
+          heading: "2. Informational purposes only — not legal advice",
           paragraphs: [
-            "Using this site, submitting a form, or running one of our tools does not create an attorney-client relationship. We take on clients only after a conflicts check and a signed engagement letter. Information you send before then is not treated as confidential or privileged.",
+            "Everything on this site — practice area pages, representative matters, fee structures, checklists, articles, and every output produced by our AI tools — is general information. It is not legal advice, it is not a legal opinion, and it is not a substitute for advice from a qualified lawyer who knows the facts of your situation.",
+            "The law changes and varies by jurisdiction. Content may become out of date, and it may not apply to you. Do not act, or decline to act, based on anything on this site without consulting counsel licensed in your jurisdiction.",
           ],
         },
         {
-          heading: "Using the AI tools",
+          heading: "3. No attorney-client relationship",
+          paragraphs: [
+            "Visiting this site, submitting a form, running a tool, or emailing us does not create an attorney-client relationship. We accept clients only after completing a conflicts check and signing an engagement letter that defines the scope of work and the fee arrangement.",
+            "Information you send before an engagement letter is in place is not confidential and is not privileged. Please do not send sensitive or confidential material until we have confirmed in writing that we can receive it.",
+          ],
+        },
+        {
+          heading: "4. Attorney advertising and licensing",
+          paragraphs: [
+            "This site may be considered attorney advertising under the rules of some jurisdictions. Our attorneys are admitted only in the jurisdictions where they hold a license, and nothing on this site is an offer to practice law where we are not admitted.",
+            "Descriptions of prior matters are anonymized and simplified. Prior results do not guarantee, warrant, or predict a similar outcome in any future matter.",
+          ],
+        },
+        {
+          heading: "5. Using the AI tools",
+          paragraphs: [
+            "This site offers automated tools including a policy draft generator, an AI governance risk assessment, a knowledge assistant, and a tool directory. They exist to help you organize your thinking, not to replace professional judgment. By using them you agree to the following:",
+          ],
           bullets: [
-            "The policy generator, risk assessment, knowledge assistant, and related tools produce automated drafts that require review by a qualified professional before use.",
-            "Do not submit confidential, privileged, trade secret, or sensitive personal information into these tools.",
-            "You are responsible for the inputs you provide and for how you use any output.",
-            "Do not use the tools to break the law, infringe rights, or attempt to disrupt, probe, or overload the site.",
+            "Every output is an unreviewed first draft that a qualified professional must review, edit, and validate before you rely on it or publish it.",
+            "AI systems can produce inaccurate, incomplete, or outdated statements, including citations or standards references that are wrong. Verify anything you intend to use.",
+            "Do not submit confidential, privileged, trade secret, export-controlled, health, financial, or other sensitive personal information into these tools.",
+            "You are responsible for the inputs you provide, for having the right to provide them, and for how you use any output.",
+            "Do not use the tools to break the law, infringe anyone's rights, generate misleading legal claims, or scrape, probe, overload, reverse engineer, or disrupt the site or the systems behind it.",
+            "We may change, limit, or withdraw any tool at any time, and we may set usage limits to keep the site available for everyone.",
           ],
         },
         {
-          heading: "Representative matters and results",
+          heading: "6. Accounts and restricted areas",
           paragraphs: [
-            "Descriptions of prior matters are anonymized and simplified. Prior results do not guarantee or predict a similar outcome in any future matter.",
+            "Some areas of this site — such as the inquiry console and the knowledge base — are restricted to authorized firm personnel. Do not attempt to access them without authorization. If you hold credentials, you are responsible for keeping them secure and for activity carried out under your account, and you agree to notify us promptly of any suspected unauthorized use.",
           ],
         },
         {
-          heading: "Intellectual property",
+          heading: "7. Agent and MCP connections",
           paragraphs: [
-            "The content, design, text, and graphics on this site are owned by Venus Law or used with permission. You may view and print pages for your own reference. Reproducing, republishing, or distributing site content for other purposes requires our written permission. Trademarks shown belong to their respective owners.",
+            "If you connect an AI assistant or agent to this site through our published connection instructions, you are responsible for the assistant you authorize and for the requests it makes on your behalf. Access is subject to the same permissions that apply to your account, and we may revoke a connection at any time.",
           ],
         },
         {
-          heading: "Third-party links and embeds",
+          heading: "8. Submissions and communications",
           paragraphs: [
-            "Some pages link to or embed third-party tools and websites. We do not control that content and are not responsible for it. Your use of a third-party service is governed by that provider's own terms and privacy policy.",
+            "When you send us an inquiry or other non-confidential material through this site, you grant us permission to read, store, and use it for the purpose of responding to you and operating our practice, as described in our Privacy Policy. Do not send material you are not permitted to share.",
           ],
         },
         {
-          heading: "Availability and disclaimers",
+          heading: "9. Intellectual property",
           paragraphs: [
-            "The site is provided on an \"as is\" and \"as available\" basis. We do not warrant that it will be uninterrupted, error-free, or that content or tool output will be accurate or complete. To the fullest extent permitted by law, Venus Law is not liable for any loss arising from your use of this site.",
+            "The content, text, graphics, layout, and design of this site are owned by Venus Law or used with permission, and are protected by copyright and other laws. You may view, download, and print pages for your own internal reference.",
+            "Reproducing, republishing, distributing, framing, or creating derivative works from site content for any other purpose requires our prior written permission. Trademarks, logos, and service marks shown on the site belong to Venus Law or their respective owners, and nothing here grants a license to use them.",
+            "As between you and Venus Law, you keep whatever rights you hold in the inputs you enter into our tools, and you may use the resulting output subject to these terms.",
           ],
         },
         {
-          heading: "Jurisdiction and advertising notice",
+          heading: "10. Third-party links and embedded content",
           paragraphs: [
-            "This site may be considered attorney advertising in some jurisdictions. Our attorneys are licensed to practice only in the jurisdictions where they are admitted, and nothing here is an offer to practice law where we are not admitted. These terms are governed by the laws of the State of California, without regard to conflict of laws rules.",
+            "Some pages link to or embed third-party websites, tools, and demonstrations. We do not control that content, we do not endorse it by linking to it, and we are not responsible for it. Your use of a third-party service is governed by that provider's own terms and privacy policy.",
           ],
         },
         {
-          heading: "Changes to these terms",
+          heading: "11. Availability and disclaimers",
           paragraphs: [
-            "We may revise these terms at any time. Continued use of the site after a change means you accept the revised terms. The date at the top of the page shows when they were last revised.",
+            "The site and its tools are provided on an \"as is\" and \"as available\" basis. To the fullest extent permitted by law, we disclaim all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, accuracy, and uninterrupted availability.",
+            "We do not warrant that the site will be error-free or continuously available, that defects will be corrected, or that content or tool output will be accurate, current, or complete. We may modify, suspend, or discontinue any part of the site without notice.",
+          ],
+        },
+        {
+          heading: "12. Limitation of liability",
+          paragraphs: [
+            "To the fullest extent permitted by law, Venus Law and its attorneys, staff, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or business interruption, arising out of or relating to your use of this site or its tools — even if we have been advised of the possibility of such damages.",
+            "Nothing in these terms limits any liability that cannot be limited under applicable law or under the rules of professional conduct that govern lawyers.",
+          ],
+        },
+        {
+          heading: "13. Indemnification",
+          paragraphs: [
+            "You agree to indemnify and hold harmless Venus Law from claims, losses, and reasonable expenses arising out of your misuse of the site, your violation of these terms, or your infringement of a third party's rights through material you submit.",
+          ],
+        },
+        {
+          heading: "14. Privacy",
+          paragraphs: [
+            "Our Privacy Policy explains what we collect through this site, how we use it, and the choices available to you. It forms part of these terms and is linked in the footer of every page.",
+          ],
+        },
+        {
+          heading: "15. Governing law and disputes",
+          paragraphs: [
+            "These terms are governed by the laws of the State of California, without regard to its conflict of laws rules. You agree that the state and federal courts located in California have exclusive jurisdiction over any dispute arising out of these terms or your use of the site, and you consent to venue there.",
+          ],
+        },
+        {
+          heading: "16. Severability and entire agreement",
+          paragraphs: [
+            "If any provision of these terms is found unenforceable, the remaining provisions stay in force. Our failure to enforce a provision is not a waiver of it. These terms, together with the Privacy Policy, are the entire agreement between you and Venus Law regarding this website. Where you have signed an engagement letter with us, that letter controls the legal services described in it.",
+          ],
+        },
+        {
+          heading: "17. Changes to these terms",
+          paragraphs: [
+            "We may revise these terms at any time. The \"Last updated\" date at the top of this page shows when they were last changed, and continued use of the site after a revision means you accept the updated terms.",
+          ],
+        },
+        {
+          heading: "18. Contact us",
+          paragraphs: [
+            "Questions about these terms can be sent to Venus Law at mthorner@venuslaw.com or +1 (224) 830-3120, Silicon Valley, CA.",
           ],
         },
       ]}
