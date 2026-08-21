@@ -87,6 +87,11 @@ export function Footer() {
                   Knowledge Assistant
                 </Link>
               </li>
+              <li>
+                <Link to="/connect" className="hover:text-foreground">
+                  Connect an AI Assistant
+                </Link>
+              </li>
             </ul>
           </div>
 
