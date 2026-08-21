@@ -88,7 +88,7 @@ function ToolsDirectoryPage() {
             </p>
           ) : (
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {toolSections.map((tool) => (
+            {filtered.map((tool) => (
               <article
                 key={tool.name}
                 className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
