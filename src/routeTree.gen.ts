@@ -19,6 +19,7 @@ import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
+import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -79,6 +80,11 @@ const McpRoute = McpRouteImport.update({
 const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
   id: '/policy-generator',
   path: '/policy-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
+  id: '/risk-assessment',
+  path: '/risk-assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/mcp': typeof McpRoute
   '/policy-generator': typeof PolicyGeneratorRoute
+  '/risk-assessment': typeof RiskAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/intellectual-property'
     | '/mcp'
     | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -251,6 +261,7 @@ export interface FileRouteTypes {
     | '/intellectual-property'
     | '/mcp'
     | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -275,6 +286,7 @@ export interface FileRouteTypes {
     | '/intellectual-property'
     | '/mcp'
     | '/policy-generator'
+    | '/risk-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -300,6 +312,7 @@ export interface RootRouteChildren {
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   McpRoute: typeof McpRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
+  RiskAssessmentRoute: typeof RiskAssessmentRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/policy-generator'
       fullPath: '/policy-generator'
       preLoaderRoute: typeof PolicyGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-assessment': {
+      id: '/risk-assessment'
+      path: '/risk-assessment'
+      fullPath: '/risk-assessment'
+      preLoaderRoute: typeof RiskAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -494,6 +514,7 @@ const rootRouteChildren: RootRouteChildren = {
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   McpRoute: McpRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
+  RiskAssessmentRoute: RiskAssessmentRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
