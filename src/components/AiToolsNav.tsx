@@ -12,9 +12,10 @@ export function AiToolsNav() {
   return (
     <nav
       aria-label="AI Tools sections"
-      className="border-b border-border bg-secondary/40"
+      className="border-b border-border bg-secondary/40 pt-16"
     >
       <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+
         {aiToolsLinks.map((link) => (
           <Link
             key={link.to}
