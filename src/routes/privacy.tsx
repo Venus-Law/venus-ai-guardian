@@ -35,6 +35,13 @@ function PrivacyPage() {
       updated="August 21, 2026"
       sections={[
         {
+          heading: "1. Scope of this policy",
+          paragraphs: [
+            "Venus Law (\"Venus Law,\" \"we,\" \"us,\" or \"our\") is a boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
+            "It does not cover information exchanged with us under a signed engagement letter. Client information is governed by our engagement terms and by the professional duties of confidentiality that apply to lawyers.",
+          ],
+        },
+        {
           heading: "Information we collect",
           paragraphs: [
             "We collect information you choose to give us and a limited amount of technical information generated when you use the site.",
