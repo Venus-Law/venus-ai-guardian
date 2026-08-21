@@ -34,7 +34,7 @@ export const Route = createFileRoute("/policy-generator")({
       {
         name: "description",
         content:
-          "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you選 need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, CCPA and more.",
+          "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, CCPA and more.",
       },
       { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus Law" },
       {
