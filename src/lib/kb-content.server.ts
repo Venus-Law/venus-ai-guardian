@@ -57,13 +57,13 @@ export function buildSiteCorpus(): KbChunk[] {
   };
 
   for (const page of practiceAreaPages) {
-    push("Practice area", page.title ?? page.slug, `/${page.slug}`, flatten(page));
+    push("Practice area", page.title, page.slug, flatten(page));
   }
   for (const matter of matters) {
     push("Representative matter", matter.title, `/matters/${matter.slug}`, flatten(matter));
   }
   for (const fee of feeStructures) {
-    push("Fee structure", fee.name ?? "Fee structure", "/fees", flatten(fee));
+    push("Fee structure", fee.name, "/fees", flatten(fee));
   }
   push(
     "Fee FAQ",
@@ -72,7 +72,7 @@ export function buildSiteCorpus(): KbChunk[] {
     feeFaqs.map((faq) => `${faq.question}\n${faq.answer}`).join("\n\n"),
   );
   for (const tool of toolDetails) {
-    push("Tool detail", tool.name ?? tool.slug, `/tools/${tool.slug}`, flatten(tool));
+    push("Tool detail", tool.slug, `/tools/${tool.slug}`, flatten(tool));
   }
   for (const section of toolSections) {
     push("Tool", section.name, `/tools/${section.slug}`, flatten(section));
