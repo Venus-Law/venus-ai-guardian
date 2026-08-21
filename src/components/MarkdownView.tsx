@@ -72,8 +72,8 @@ export function MarkdownView({ text }: { text: string }) {
 
     const heading = line.match(/^(#{1,4})\s+(.*)$/);
     if (heading) {
-      const level = heading[1].length;
-      const content = renderInline(heading[2], key);
+      const level = (heading[1] ?? "#").length;
+      const content = renderInline(heading[2] ?? "", key);
       const className =
         level <= 2
           ? "mt-8 font-display text-2xl font-semibold tracking-tight text-foreground"
