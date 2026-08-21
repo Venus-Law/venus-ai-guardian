@@ -160,37 +160,3 @@ function PrivacyPage() {
     />
   );
 }
-        {
-          heading: "Sharing",
-          paragraphs: [
-            "We do not sell your information. We share it only with service providers who host this site, deliver email, or supply the AI models behind our tools, and only as needed for those services. We may also disclose information where required by law or professional obligation.",
-          ],
-        },
-        {
-          heading: "Retention and security",
-          paragraphs: [
-            "We keep website inquiries for as long as needed to respond and to maintain our business records, then delete or archive them. We use reasonable administrative and technical measures to protect information on this site. No method of transmission or storage is perfectly secure.",
-          ],
-        },
-        {
-          heading: "No attorney-client relationship",
-          paragraphs: [
-            "Sending an inquiry through this site does not create an attorney-client relationship and does not make your message privileged. An engagement begins only when we have run a conflicts check and both of us have signed an engagement letter. Please do not send confidential information before then.",
-          ],
-        },
-        {
-          heading: "Your choices",
-          paragraphs: [
-            "You may ask us to access, correct, or delete the information you submitted through this site, and you may ask us to stop contacting you. Depending on where you live, you may have additional rights under laws such as the GDPR or the CCPA. Email us and we will respond within a reasonable time.",
-          ],
-        },
-        {
-          heading: "Changes to this policy",
-          paragraphs: [
-            "We may update this policy as the site or our practices change. The date at the top of the page shows when it was last revised.",
-          ],
-        },
-      ]}
-    />
-  );
-}
