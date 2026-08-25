@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AiToolsNav } from "@/components/AiToolsNav";
+
 import { getToolSection } from "@/lib/tool-sections";
 import { getToolDetail } from "@/lib/tool-details";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
@@ -40,7 +40,6 @@ function ToolNotFound() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <AiToolsNav />
       <div className="mx-auto max-w-3xl px-4 py-32 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-semibold text-foreground">We couldn’t find that tool.</h1>
         <p className="mt-4 text-muted-foreground">It may have been renamed or moved.</p>
@@ -62,7 +61,7 @@ function ToolDetailPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <AiToolsNav />
+      
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
