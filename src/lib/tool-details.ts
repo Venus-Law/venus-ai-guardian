@@ -343,7 +343,7 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("In-House Counsel Training Modules"),
+    slug: toolSlug("Charts, Cheatsheets, Prompting, AI Concepts"),
     overview: [
       "Short, practical training built for lawyers rather than engineers — what these systems do, where they fail, what may and may not be put into them, and how to review output responsibly.",
       "Each module ends with a comprehension check so completion means something.",
