@@ -520,7 +520,7 @@ export const legalDraftingAssistant = {
   name: "Legal Document Drafting Assistant",
   summary:
     "An AI-assisted drafting assistant that turns an intake brief into a structured first draft of contracts, policies, and governance documents — pulling from the firm's precedent library, applying the right clause standards, and routing every draft to an attorney for review and finalization so the output is a defensible starting point, not a finished product.",
-  href: "",
+  href: "/drafting-assistant",
   steps: [
     {
       title: "Intake brief capture",
