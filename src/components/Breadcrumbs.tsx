@@ -49,24 +49,25 @@ function titleize(segment: string) {
 function buildTrail(pathname: string): Crumb[] {
   const clean = pathname.replace(/\/+$/, "") || "/";
   const segments = clean.split("/").filter(Boolean);
-  if (segments.length === 0) return [];
+  const first = segments[0];
+  if (!first) return [];
 
-  const base = `/${segments[0]}`;
+  const base = `/${first}`;
   const trail: Crumb[] = [];
 
   const group = groupOf[base];
   if (group) trail.push({ label: group.label, to: group.to });
 
-  trail.push({
-    label: pageLabels[base] ?? titleize(segments[0]),
-    to: segments.length > 1 ? base : undefined,
-  });
-
+  const label = pageLabels[base] ?? titleize(first);
   if (segments.length > 1) {
-    const slug = segments[segments.length - 1];
+    trail.push({ label, to: base });
+    const slug = segments[segments.length - 1] ?? "";
     const tool = toolSections.find((section) => section.slug === slug);
     trail.push({ label: tool?.name ?? titleize(slug) });
+  } else {
+    trail.push({ label });
   }
+
 
   return trail;
 }
