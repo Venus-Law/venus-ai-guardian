@@ -19,7 +19,6 @@ export function AiToolsNav() {
           <Link
             key={link.to}
             to={link.to}
-            activeOptions={{ exact: link.to === "/ai-tools" }}
             activeProps={{ className: "bg-primary text-primary-foreground" }}
             inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
             className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
