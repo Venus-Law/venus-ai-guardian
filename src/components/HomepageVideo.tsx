@@ -28,11 +28,16 @@ export function HomepageVideo() {
         if (active && res.url) setSrc(res.url);
       })
       .catch(() => undefined);
-    checkAdmin({})
-      .then((res) => {
-        if (active) setIsAdmin(Boolean(res.isAdmin));
-      })
-      .catch(() => undefined);
+    // Only ask for admin status when signed in — the server fn requires a bearer token.
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active || !data.session) return;
+      checkAdmin({})
+        .then((res) => {
+          if (active) setIsAdmin(Boolean(res.isAdmin));
+        })
+        .catch(() => undefined);
+    });
+
     return () => {
       active = false;
     };
