@@ -91,8 +91,8 @@ function ToolDetailPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
             ) : (
-              <p className="inline-flex items-center rounded-md border border-dashed border-primary-foreground/40 px-6 py-3 text-sm font-medium text-primary-foreground/70">
-                Link pending
+              <p className="inline-flex items-center rounded-md bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-inset ring-primary-foreground/30">
+                Coming soon
               </p>
             )}
           </div>

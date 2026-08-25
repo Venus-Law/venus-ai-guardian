@@ -130,8 +130,8 @@ function ToolsDirectoryPage() {
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   ) : (
-                    <p className="inline-flex items-center rounded-md border border-dashed border-border bg-secondary/40 px-5 py-2.5 text-sm font-medium text-muted-foreground">
-                      Link pending
+                    <p className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+                      Coming soon
                     </p>
                   )}
                 </div>
