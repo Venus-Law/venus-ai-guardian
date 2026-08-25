@@ -32,8 +32,8 @@ export const Route = createFileRoute("/third-party-tools")({
       {
         type: "application/ld+json",
         children: JSON.stringify(
-          breadcrumbScript(["Third Party Tools Overview"], [
-            "/third-party-tools",
+          breadcrumbScript([
+            { name: "Third Party Tools Overview", path: "/third-party-tools" },
           ]),
         ),
       },
