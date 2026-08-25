@@ -5,6 +5,9 @@ import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
 import heroAbstract from "@/assets/hero-abstract.jpg";
+import showcaseVideo from "@/assets/gc-tool-showcase.mp4.asset.json";
+import showcasePoster from "@/assets/gc-tool-showcase-poster.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -122,6 +125,38 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Showcase video */}
+      <section id="showcase" className="border-t border-border bg-secondary/30 py-20 sm:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Watch
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              GC tool showcase.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              A walkthrough of the AI, privacy, and governance tooling we deploy with in-house teams.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <video
+              className="aspect-video h-auto w-full bg-primary"
+              src={showcaseVideo.url}
+              poster={showcasePoster.url}
+              controls
+              playsInline
+              preload="metadata"
+            >
+              Your browser does not support embedded video.
+            </video>
+          </div>
+        </div>
+      </section>
+
+
 
       {/* Service Areas */}
       <section id="practice-areas" className="py-24 sm:py-32">
