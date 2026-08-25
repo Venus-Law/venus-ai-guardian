@@ -343,7 +343,8 @@ export const thoughtLeadershipWorkflow = {
   name: "Thought Leadership Workflow",
   summary:
     "An end-to-end workflow that turns the firm's legal work and analysis into cleared thought-leadership content — blog posts, social threads, and practice-area briefs — drafted, risk-screened, and routed for attorney sign-off before anything publishes, so the firm builds authority without exposing client confidences or leaking privileged analysis.",
-  href: "",
+  href: "https://app.notion.com/p/New-social-post-3bf4b2cc6d6e808bab07c4bdb022a20c?source=copy_link",
+
   stages: [
     {
       title: "Topic intake",
