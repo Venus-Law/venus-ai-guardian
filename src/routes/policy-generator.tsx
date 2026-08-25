@@ -32,13 +32,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/policy-generator")({
   head: () => ({
     meta: [
-      { title: "AI & Privacy Policy Draft Generator | Venus Law" },
+      { title: "AI & Privacy Policy Draft Generator | Venus Consultants" },
       {
         name: "description",
         content:
           "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, CCPA and more.",
       },
-      { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus Law" },
+      { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus Consultants" },
       {
         property: "og:description",
         content:

@@ -16,10 +16,10 @@ export const Route = createFileRoute("/tools/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Tool not found | Venus Law" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Tool not found | Venus Consultants" }, { name: "robots", content: "noindex" }] };
     }
     const { section } = loaderData;
-    const title = `${section.name} | Venus Law`;
+    const title = `${section.name} | Venus Consultants`;
     return {
       meta: [
         { title },

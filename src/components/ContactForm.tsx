@@ -142,7 +142,7 @@ export function ContactForm() {
               id="practiceArea"
               className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
             >
-              <SelectValue placeholder="Select a practice area" />
+              <SelectValue placeholder="Select a service area" />
             </SelectTrigger>
             <SelectContent>
               {practiceAreaOptions.map((option) => (
@@ -176,7 +176,7 @@ export function ContactForm() {
 
       <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-primary-foreground/60">
-          Submitting an inquiry does not create an attorney-client relationship.
+          Submitting an inquiry does not create an consultant-client relationship.
         </p>
         <Button
           type="submit"

@@ -13,17 +13,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/ai-tools")({
   head: () => ({
     meta: [
-      { title: "AI Tools | Venus Law" },
+      { title: "AI Tools | Venus Consultants" },
       {
         name: "description",
         content:
-          "The AI tools Venus Law uses and vets for contract review, legal research, privacy compliance, and AI governance — with the safeguards behind each.",
+          "The AI tools Venus Consultants uses and vets for contract review, legal research, privacy compliance, and AI governance — with the safeguards behind each.",
       },
-      { property: "og:title", content: "AI Tools | Venus Law" },
+      { property: "og:title", content: "AI Tools | Venus Consultants" },
       {
         property: "og:description",
         content:
-          "How Venus Law applies AI to contract review, research, privacy, and governance work — and the confidentiality safeguards behind it.",
+          "How Venus Consultants applies AI to contract review, research, privacy, and governance work — and the confidentiality safeguards behind it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -135,7 +135,7 @@ function AiToolsPage() {
               {
                 to: "/tools" as const,
                 name: "Tool Directory",
-                blurb: "Browse and search every Venus Law tool, with a direct link and detail page for each.",
+                blurb: "Browse and search every Venus Consultants tool, with a direct link and detail page for each.",
               },
               {
                 to: "/policy-generator" as const,

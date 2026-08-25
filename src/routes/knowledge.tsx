@@ -13,17 +13,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/knowledge")({
   head: () => ({
     meta: [
-      { title: "Ask Venus Law | Knowledge Assistant" },
+      { title: "Ask Venus Consultants | Knowledge Assistant" },
       {
         name: "description",
         content:
-          "Search Venus Law's practice areas, representative matters, fee structures, and AI tooling with a retrieval-backed assistant that cites its sources.",
+          "Search Venus Consultants's service areas, representative matters, fee structures, and AI tooling with a retrieval-backed assistant that cites its sources.",
       },
-      { property: "og:title", content: "Ask Venus Law | Knowledge Assistant" },
+      { property: "og:title", content: "Ask Venus Consultants | Knowledge Assistant" },
       {
         property: "og:description",
         content:
-          "A Q&A assistant grounded in Venus Law's own pages and materials, with citations on every answer.",
+          "A Q&A assistant grounded in Venus Consultants's own pages and materials, with citations on every answer.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,7 +37,7 @@ type Source = { title: string; url: string | null; source: string };
 type Turn = { role: "user" | "assistant"; content: string; sources?: Source[] };
 
 const suggestions = [
-  "What does an AI governance engagement with Venus Law look like?",
+  "What does an AI governance engagement with Venus Consultants look like?",
   "How do your fixed-fee arrangements work?",
   "What experience do you have with data breach response?",
   "Which AI tools do you offer for contract review?",
@@ -130,7 +130,7 @@ function KnowledgePage() {
               Ask about our practice, and see where the answer came from.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              This assistant answers only from Venus Law's own pages and materials, and cites the
+              This assistant answers only from Venus Consultants's own pages and materials, and cites the
               sources behind every response. General information — not legal advice.
             </p>
           </div>
@@ -241,12 +241,12 @@ function KnowledgePage() {
                   void ask(question);
                 }
               }}
-              placeholder="Ask about our practice areas, matters, fees, or AI tooling…"
+              placeholder="Ask about our service areas, matters, fees, or AI tooling…"
               className="resize-none border-0 p-0 shadow-none focus-visible:ring-0"
             />
             <div className="mt-3 flex items-center justify-between">
               <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                <MessageSquare className="h-3.5 w-3.5" /> Answers cite Venus Law sources
+                <MessageSquare className="h-3.5 w-3.5" /> Answers cite Venus Consultants sources
               </p>
               <Button type="submit" disabled={isStreaming || question.trim().length < 3}>
                 {isStreaming ? (

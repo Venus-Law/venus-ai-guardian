@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": "https://venus-ai-guardian.lovable.app/#website",
-          name: "Venus Law",
+          name: "Venus Consultants",
           url: "https://venus-ai-guardian.lovable.app",
           publisher: { "@id": "https://venus-ai-guardian.lovable.app/#organization" },
           potentialAction: {
@@ -114,9 +114,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "LegalService",
           "@id": "https://venus-ai-guardian.lovable.app/#organization",
-          name: "Venus Law",
+          name: "Venus Consultants",
           description:
-            "Boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy.",
+            "Boutique consultancy advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy.",
           url: "https://venus-ai-guardian.lovable.app",
           telephone: "+1-224-830-3120",
           email: "mthorner@venuslaw.com",

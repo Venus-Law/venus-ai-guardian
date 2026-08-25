@@ -5,7 +5,7 @@ import { supabaseForUser } from "../supabase";
 export default defineTool({
   name: "get_inquiry",
   title: "Get contact inquiry",
-  description: "Fetch a single Venus Law contact inquiry by its id. Requires an admin account.",
+  description: "Fetch a single Venus Consultants contact inquiry by its id. Requires an admin account.",
   inputSchema: { id: z.string().uuid().describe("The inquiry id (UUID).") },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ id }, ctx) => {

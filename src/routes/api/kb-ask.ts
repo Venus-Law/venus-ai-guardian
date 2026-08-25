@@ -61,7 +61,7 @@ export const Route = createFileRoute("/api/kb-ask")({
           const result = streamText({
             model: gateway(CHAT_MODEL),
             system: [
-              "You are the Venus Law knowledge assistant. Venus Law is a boutique firm handling intellectual property, data privacy, and AI governance.",
+              "You are the Venus Consultants knowledge assistant. Venus Consultants is a boutique firm handling intellectual property, data privacy, and AI governance.",
               "Answer only from the supplied context passages. If the context does not cover the question, say so plainly and suggest contacting the firm.",
               "Cite the passages you used as bracketed numbers, e.g. [2], and finish with a 'Sources' list naming the titles and links you cited.",
               "Be concise: a short direct answer first, then supporting detail. Markdown is fine.",

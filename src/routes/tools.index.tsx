@@ -11,17 +11,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
-      { title: "Tool Directory | Venus Law" },
+      { title: "Tool Directory | Venus Consultants" },
       {
         name: "description",
         content:
-          "Every Venus Law tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
+          "Every Venus Consultants tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
       },
-      { property: "og:title", content: "Tool Directory | Venus Law" },
+      { property: "og:title", content: "Tool Directory | Venus Consultants" },
       {
         property: "og:description",
         content:
-          "A single directory of the Venus Law legal AI tools, with a short summary and an open link for each one.",
+          "A single directory of the Venus Consultants legal AI tools, with a short summary and an open link for each one.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

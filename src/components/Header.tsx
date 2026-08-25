@@ -16,7 +16,7 @@ const firmLinks = [
 ];
 
 const navGroups = [
-  { label: "Practice Areas", links: practiceLinks },
+  { label: "Service Areas", links: practiceLinks },
   { label: "AI Tools", links: aiToolsLinks },
   { label: "Firm", links: firmLinks },
 ];
@@ -35,7 +35,7 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logoMark.url}
-            alt="Venus Law"
+            alt="Venus Consultants"
             width={69}
             height={120}
             decoding="async"
@@ -44,7 +44,7 @@ export function Header() {
           />
           {!isHome && (
             <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
-              Venus Law
+              Venus Consultants
             </span>
           )}
         </Link>

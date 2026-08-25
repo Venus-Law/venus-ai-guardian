@@ -6,17 +6,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Use | Venus Law" },
+      { title: "Terms of Use | Venus Consultants" },
       {
         name: "description",
         content:
-          "The terms that govern your use of the Venus Law website, including our AI tools, content ownership, and disclaimers.",
+          "The terms that govern your use of the Venus Consultants website, including our AI tools, content ownership, and disclaimers.",
       },
-      { property: "og:title", content: "Terms of Use | Venus Law" },
+      { property: "og:title", content: "Terms of Use | Venus Consultants" },
       {
         property: "og:description",
         content:
-          "Rules for using the Venus Law website and its AI tools, plus important disclaimers about legal advice.",
+          "Rules for using the Venus Consultants website and its AI tools, plus important disclaimers about legal advice.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,27 +31,27 @@ function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Use"
-      intro="These terms govern your use of the Venus Law website and the tools available on it. By using the site, you agree to them. If you do not agree, please do not use the site."
+      intro="These terms govern your use of the Venus Consultants website and the tools available on it. By using the site, you agree to them. If you do not agree, please do not use the site."
       updated="August 21, 2026"
       sections={[
         {
           heading: "1. Acceptance of these terms",
           paragraphs: [
-            "This website is operated by Venus Law (\"Venus Law,\" \"we,\" \"us,\" or \"our\"), a boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
+            "This website is operated by Venus Consultants (\"Venus Consultants,\" \"we,\" \"us,\" or \"our\"), a boutique consultancy advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
             "If you are using the site on behalf of an organization, you represent that you are authorized to accept these terms for that organization. If you do not agree, please stop using the site.",
           ],
         },
         {
           heading: "2. Informational purposes only — not legal advice",
           paragraphs: [
-            "Everything on this site — practice area pages, representative matters, fee structures, checklists, articles, and every output produced by our AI tools — is general information. It is not legal advice, it is not a legal opinion, and it is not a substitute for advice from a qualified lawyer who knows the facts of your situation.",
+            "Everything on this site — service area pages, representative matters, fee structures, checklists, articles, and every output produced by our AI tools — is general information. It is not legal advice, it is not a legal opinion, and it is not a substitute for advice from a qualified lawyer who knows the facts of your situation.",
             "The law changes and varies by jurisdiction. Content may become out of date, and it may not apply to you. Do not act, or decline to act, based on anything on this site without consulting counsel licensed in your jurisdiction.",
           ],
         },
         {
-          heading: "3. No attorney-client relationship",
+          heading: "3. No consultant-client relationship",
           paragraphs: [
-            "Visiting this site, submitting a form, running a tool, or emailing us does not create an attorney-client relationship. We accept clients only after completing a conflicts check and signing an engagement letter that defines the scope of work and the fee arrangement.",
+            "Visiting this site, submitting a form, running a tool, or emailing us does not create an consultant-client relationship. We accept clients only after completing a conflicts check and signing an engagement letter that defines the scope of work and the fee arrangement.",
             "Information you send before an engagement letter is in place is not confidential and is not privileged. Please do not send sensitive or confidential material until we have confirmed in writing that we can receive it.",
           ],
         },
@@ -97,9 +97,9 @@ function TermsPage() {
         {
           heading: "9. Intellectual property",
           paragraphs: [
-            "The content, text, graphics, layout, and design of this site are owned by Venus Law or used with permission, and are protected by copyright and other laws. You may view, download, and print pages for your own internal reference.",
-            "Reproducing, republishing, distributing, framing, or creating derivative works from site content for any other purpose requires our prior written permission. Trademarks, logos, and service marks shown on the site belong to Venus Law or their respective owners, and nothing here grants a license to use them.",
-            "As between you and Venus Law, you keep whatever rights you hold in the inputs you enter into our tools, and you may use the resulting output subject to these terms.",
+            "The content, text, graphics, layout, and design of this site are owned by Venus Consultants or used with permission, and are protected by copyright and other laws. You may view, download, and print pages for your own internal reference.",
+            "Reproducing, republishing, distributing, framing, or creating derivative works from site content for any other purpose requires our prior written permission. Trademarks, logos, and service marks shown on the site belong to Venus Consultants or their respective owners, and nothing here grants a license to use them.",
+            "As between you and Venus Consultants, you keep whatever rights you hold in the inputs you enter into our tools, and you may use the resulting output subject to these terms.",
           ],
         },
         {
@@ -118,14 +118,14 @@ function TermsPage() {
         {
           heading: "12. Limitation of liability",
           paragraphs: [
-            "To the fullest extent permitted by law, Venus Law and its attorneys, staff, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or business interruption, arising out of or relating to your use of this site or its tools — even if we have been advised of the possibility of such damages.",
+            "To the fullest extent permitted by law, Venus Consultants and its attorneys, staff, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or business interruption, arising out of or relating to your use of this site or its tools — even if we have been advised of the possibility of such damages.",
             "Nothing in these terms limits any liability that cannot be limited under applicable law or under the rules of professional conduct that govern lawyers.",
           ],
         },
         {
           heading: "13. Indemnification",
           paragraphs: [
-            "You agree to indemnify and hold harmless Venus Law from claims, losses, and reasonable expenses arising out of your misuse of the site, your violation of these terms, or your infringement of a third party's rights through material you submit.",
+            "You agree to indemnify and hold harmless Venus Consultants from claims, losses, and reasonable expenses arising out of your misuse of the site, your violation of these terms, or your infringement of a third party's rights through material you submit.",
           ],
         },
         {
@@ -143,7 +143,7 @@ function TermsPage() {
         {
           heading: "16. Severability and entire agreement",
           paragraphs: [
-            "If any provision of these terms is found unenforceable, the remaining provisions stay in force. Our failure to enforce a provision is not a waiver of it. These terms, together with the Privacy Policy, are the entire agreement between you and Venus Law regarding this website. Where you have signed an engagement letter with us, that letter controls the legal services described in it.",
+            "If any provision of these terms is found unenforceable, the remaining provisions stay in force. Our failure to enforce a provision is not a waiver of it. These terms, together with the Privacy Policy, are the entire agreement between you and Venus Consultants regarding this website. Where you have signed an engagement letter with us, that letter controls the legal services described in it.",
           ],
         },
         {
@@ -155,7 +155,7 @@ function TermsPage() {
         {
           heading: "18. Contact us",
           paragraphs: [
-            "Questions about these terms can be sent to Venus Law at mthorner@venuslaw.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions about these terms can be sent to Venus Consultants at mthorner@venuslaw.com or +1 (224) 830-3120, Silicon Valley, CA.",
           ],
         },
       ]}

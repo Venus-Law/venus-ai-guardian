@@ -150,11 +150,11 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
         </div>
       </section>
 
-      {/* Related practice areas */}
+      {/* Related service areas */}
       <section className="border-t border-border bg-secondary/50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Related practice areas
+            Related service areas
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {others.map((page) => (

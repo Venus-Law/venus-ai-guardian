@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/policy-draft")({
           const result = streamText({
             model: gateway(CHAT_MODEL),
             system: [
-              "You are a senior lawyer at Venus Law, a boutique firm handling intellectual property, data privacy, and AI governance.",
+              "You are a senior lawyer at Venus Consultants, a boutique firm handling intellectual property, data privacy, and AI governance.",
               "You draft clear, usable internal policy documents for in-house legal and compliance teams.",
               "Write in plain professional English, in Markdown, with numbered sections and short paragraphs.",
               "Structure every draft as: Purpose; Scope; Definitions; Roles and responsibilities; substantive requirements; Monitoring and enforcement; Review cadence; and an appendix listing open items the client must decide.",
