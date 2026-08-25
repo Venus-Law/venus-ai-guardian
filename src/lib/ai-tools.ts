@@ -387,7 +387,7 @@ export const legalEscalationTracker = {
   name: "Legal Escalation Tracker",
   summary:
     "A tracking and routing tool that captures legal escalations as they arise across the business — from inbound incident reports to regulator inquiries and contract disputes — and routes each one to the right owner with a scoped severity, response deadline, and audit trail so nothing material slips through the cracks.",
-  href: "",
+  href: "https://escalate-track-now.base44.app/",
   stages: [
     {
       title: "Intake & capture",
