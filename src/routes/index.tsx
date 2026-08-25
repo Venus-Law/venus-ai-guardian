@@ -155,10 +155,30 @@ function Index() {
             ))}
 
           </div>
+
+          {/* Third-party tools reference */}
+          <div className="mt-10 rounded-xl border border-border bg-secondary/40 p-6 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <h3 className="font-display text-xl font-semibold text-foreground">
+                  Third Party Tools Overview
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
+                  A living reference of the third-party AI, privacy, and
+                  governance tools we evaluate and reference across engagements.
+                </p>
+              </div>
+              <Link
+                to="/third-party-tools"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+              >
+                Open overview
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Representative Matters */}
       <section id="matters" className="border-t border-border py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

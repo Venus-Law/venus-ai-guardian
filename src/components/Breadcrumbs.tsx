@@ -39,6 +39,7 @@ const pageLabels: Record<string, string> = {
   "/auth": "Sign In",
   "/admin": "Admin",
   "/knowledge-base": "Knowledge Base",
+  "/third-party-tools": "Third Party Tools Overview",
 };
 
 function titleize(segment: string) {
