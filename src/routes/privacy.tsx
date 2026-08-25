@@ -84,7 +84,7 @@ function PrivacyPage() {
           paragraphs: [
             "Features such as the policy draft generator, AI governance risk assessment, and knowledge assistant send the text you enter to a third-party AI model provider so it can generate a response. That provider processes your input to return the result.",
             "Do not enter confidential, privileged, trade secret, or sensitive personal information into these tools. If you have been given access to the internal knowledge base, only upload materials you are authorized to upload.",
-            "Output from these tools is an automated draft for informational purposes. It is not legal advice, and it is not reviewed by an attorney unless you engage us to do so.",
+            "Output from these tools is an automated draft for informational purposes. It is not legal advice, and it is not reviewed by a consultant or an attorney unless you engage us to do so.",
           ],
         },
         {
@@ -97,7 +97,7 @@ function PrivacyPage() {
             "With professional advisors, such as accountants or insurers, where reasonably necessary.",
             "Where required by law, court order, subpoena, or a regulatory or professional obligation.",
             "To protect the rights, safety, or property of Venus Consultants, our clients, or the public, including investigating suspected fraud or abuse of the site.",
-            "In connection with a reorganization of the firm, subject to the confidentiality duties that apply to a law practice.",
+            "In connection with a merger, acquisition, or reorganization of our business, subject to the confidentiality commitments we owe our clients.",
           ],
         },
         {

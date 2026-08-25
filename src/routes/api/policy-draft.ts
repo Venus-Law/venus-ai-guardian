@@ -45,7 +45,7 @@ export const Route = createFileRoute("/api/policy-draft")({
               "Where a selected standard imposes a specific obligation, name the standard inline in brackets, e.g. [NIST AI RMF: GOVERN 1.1].",
               "Mark anything that needs a company-specific decision as **[DECISION NEEDED: ...]**.",
               "End with a short 'How to finalize this draft' checklist.",
-              "Close with a one-line note that this is a starting draft for attorney review, not legal advice.",
+              "Close with a one-line note that this is a starting draft for internal and legal review, not legal advice.",
             ].join(" "),
             prompt: [
               `Draft a: ${input.docType}`,

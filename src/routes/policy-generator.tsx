@@ -42,7 +42,7 @@ export const Route = createFileRoute("/policy-generator")({
       {
         property: "og:description",
         content:
-          "Answer a short set of questions and get a structured policy draft aligned to the standards you select, ready for attorney review.",
+          "Answer a short set of questions and get a structured policy draft aligned to the standards you select, ready for internal and legal review.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

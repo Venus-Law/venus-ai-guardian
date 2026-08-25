@@ -158,7 +158,7 @@ function ToolDetailPage() {
               <div className="max-w-2xl">
                 <h2 className="font-display text-2xl font-semibold text-foreground">What you get back</h2>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Representative outputs, with illustrative examples. Every output is reviewed by an attorney before it
+                  Representative outputs, with illustrative examples. Every output is reviewed by a qualified professional before it
                   is relied on.
                 </p>
               </div>

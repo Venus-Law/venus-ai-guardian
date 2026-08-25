@@ -127,7 +127,7 @@ function KnowledgePage() {
               Knowledge Assistant
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Ask about our practice, and see where the answer came from.
+              Ask about our consulting services, and see where the answer came from.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               This assistant answers only from Venus Consultants's own pages and materials, and cites the
