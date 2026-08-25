@@ -84,7 +84,7 @@ function ToolDetailPage() {
               <a
                 href={section.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
               >
                 Open the tool
