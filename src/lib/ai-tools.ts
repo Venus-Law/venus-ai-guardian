@@ -476,7 +476,7 @@ export const roiTool = {
   name: "Legal ROI Calculator",
   summary:
     "A return-on-investment tool that quantifies what structured legal work is actually worth — translating in-house cycle times, outside-counsel spend, and avoided incidents into a defensible ROI number so legal leaders can justify budgets and show where process change pays off.",
-  href: "",
+  href: "https://selfsufficiemcycalc.netlify.app/",
   metrics: [
     {
       title: "Spend baseline",
