@@ -373,36 +373,6 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("AI Program Needs Assessment"),
-    overview: [
-      "A diagnostic of where your AI program actually stands across adoption, governance, risk controls, training, and measurement — and what to do next in priority order.",
-      "The output is a roadmap, not a score for its own sake.",
-    ],
-    inputs: [
-      { title: "Current usage", description: "Which tools are in use, by whom, sanctioned or otherwise." },
-      { title: "Governance artifacts", description: "Policies, registries, and approval processes that exist today." },
-      { title: "Risk posture", description: "Regulatory exposure, data sensitivity, and sector requirements." },
-      { title: "Stakeholder input", description: "Responses from legal, security, IT, and business owners." },
-    ],
-    outputs: [
-      {
-        title: "Maturity profile",
-        description: "Rating per dimension with the evidence behind it.",
-        example: "Governance: developing — policy exists, no model registry or review gate.",
-      },
-      {
-        title: "Gap list",
-        description: "Specific missing controls, ranked by exposure.",
-        example: "No shadow-AI discovery; no vendor AI clause; no incident path for model failures.",
-      },
-      {
-        title: "Roadmap",
-        description: "Sequenced actions with owners and a realistic timeline.",
-        example: "0–30 days: registry and acceptable-use policy. 30–90: vendor terms and training.",
-      },
-    ],
-  },
-  {
     slug: toolSlug("Specialized Legal AI vs. Generic Models"),
     overview: [
       "A decision guide for when a purpose-built legal tool earns its cost and when a general model is the right answer — judged on grounding, confidentiality posture, workflow fit, and reviewability.",
