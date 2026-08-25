@@ -11,6 +11,7 @@ const practiceLinks = [
 ];
 
 const firmLinks = [
+  { label: "Overview", to: "/ai-tools" as const },
   { label: "Matters", to: "/matters" as const },
   { label: "Fees", to: "/fees" as const },
 ];
