@@ -112,13 +112,6 @@ const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
     items: trainingModules.modules,
   },
   {
-    eyebrow: "Assessment",
-    name: aiProgramAssessment.name,
-    summary: aiProgramAssessment.summary,
-    href: aiProgramAssessment.href,
-    items: aiProgramAssessment.dimensions,
-  },
-  {
     eyebrow: "Comparison",
     name: legalAiToolComparison.name,
     summary: legalAiToolComparison.summary,
