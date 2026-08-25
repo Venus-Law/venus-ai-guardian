@@ -112,11 +112,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "LegalService",
+          "@type": "ProfessionalService",
           "@id": "https://venus-ai-guardian.lovable.app/#organization",
           name: "Venus Consultants",
           description:
-            "Boutique consultancy advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy.",
+            "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
           url: "https://venus-ai-guardian.lovable.app",
           telephone: "+1-224-830-3120",
           email: "mthorner@venuslaw.com",

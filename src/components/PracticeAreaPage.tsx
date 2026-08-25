@@ -141,7 +141,7 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
           </Accordion>
 
           <p className="mt-8 text-sm text-muted-foreground">
-            This page is general information, not legal advice. For guidance on your situation,{" "}
+            This page is general information, not legal advice or legal representation. For guidance on your situation,{" "}
             <a href="#inquiry" className="font-medium text-primary underline underline-offset-4">
               get in touch
             </a>

@@ -50,7 +50,7 @@ export const matters: Matter[] = [
       "Diligence-ready portfolio documentation for the next raise",
     ],
     facts: [
-      { label: "Engagement", value: "Ongoing counsel" },
+      { label: "Engagement", value: "Ongoing advisory retainer" },
       { label: "Scope", value: "Patents, trade secrets" },
       { label: "Stage", value: "Series B" },
     ],
@@ -189,7 +189,7 @@ export const matters: Matter[] = [
     metaDescription:
       "Breach-response playbook, notification decision trees, and executive tabletop exercise delivered by Venus Consultants.",
     challenge:
-      "The company had strong security tooling but no legal playbook — no one could say who decided whether an event was notifiable, or on what clock.",
+      "The company had strong security tooling but no decision playbook — no one could say who decided whether an event was notifiable, or on what clock.",
     approach: [
       {
         title: "Notification decision trees",

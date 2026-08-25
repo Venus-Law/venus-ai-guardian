@@ -51,7 +51,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
       {
         title: "Enforcement & disputes",
         description:
-          "Demand letters, takedowns, pre-litigation strategy, and coordination with trial counsel when a matter escalates.",
+          "Demand letters, takedowns, pre-litigation strategy, and coordination with your litigation counsel when a matter escalates.",
       },
       {
         title: "Portfolio management",
@@ -119,7 +119,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
       "We design privacy compliance that fits how your product handles data — covering GDPR, CCPA/CPRA, sectoral rules, vendor risk, and incident readiness.",
     metaTitle: "Data Privacy & Protection Consulting | Venus Consultants",
     metaDescription:
-      "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response counsel.",
+      "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response advisory.",
     services: [
       {
         title: "Privacy program design",
@@ -240,7 +240,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
           "Training-data licensing, output ownership, open-weights terms, and protecting your own models and prompts.",
       },
       {
-        title: "Product counsel for AI features",
+        title: "Product advisory for AI features",
         description:
           "Disclosures, human-in-the-loop design, evaluation and logging requirements, and customer-facing AI terms.",
       },

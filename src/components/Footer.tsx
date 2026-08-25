@@ -20,7 +20,7 @@ export function Footer() {
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Strategic advisory for intellectual property, data privacy, and artificial intelligence governance.
+              Consulting and technical advisory for intellectual property, data privacy, and AI governance and deployment.
             </p>
           </div>
 
@@ -119,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Venus Consultants. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Venus AI and Data Protection Legal Consultants, LLC. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-foreground">
               Privacy Policy
