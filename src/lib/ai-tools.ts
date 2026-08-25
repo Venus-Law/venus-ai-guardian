@@ -652,7 +652,7 @@ export const trainingModules = {
   name: "Charts, Cheatsheets, Prompting, AI Concepts",
   summary:
     "A modular training suite that gives in-house lawyers practical, scenario-based instruction on AI tools, privacy, IP, and governance — turning policy and playbooks into working knowledge through short, role-targeted modules with comprehension checks and completion records legal can point to as evidence of a trained team.",
-  href: "https://docs.google.com/document/d/13MC37-AoDGIOvdRoNTYYq2vfI_xf4pxJD_zyKU2DjKs/edit?tab=t.0",
+  href: "https://docs.google.com/document/d/13MC37-AoDGIOvdRoNTYYq2vfI_xf4pxJD_zyKU2DjKs/view?usp=sharing",
   modules: [
     {
       title: "AI tool fundamentals",
