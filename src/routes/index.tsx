@@ -5,8 +5,8 @@ import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
 import heroAbstract from "@/assets/hero-abstract.jpg";
-import showcaseVideo from "@/assets/gc-tool-showcase.mp4.asset.json";
-import showcasePoster from "@/assets/gc-tool-showcase-poster.jpg.asset.json";
+import { HomepageVideo } from "@/components/HomepageVideo";
+
 
 
 export const Route = createFileRoute("/")({
