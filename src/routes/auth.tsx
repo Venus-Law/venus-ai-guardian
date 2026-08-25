@@ -101,7 +101,26 @@ function AuthPage() {
           Internal access to firm inquiry records.
         </p>
 
-        <form onSubmit={onSubmit} className="mt-8 space-y-4">
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={googleLoading || loading}
+          onClick={onGoogleSignIn}
+        >
+          {googleLoading ? "Please wait…" : "Continue with Google"}
+        </Button>
+
+        <div className="relative py-1">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t border-border" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-background px-2 text-muted-foreground">or</span>
+          </div>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
