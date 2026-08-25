@@ -177,6 +177,32 @@ function Index() {
               </Link>
             </div>
           </div>
+
+          {/* Program needs assessment engagement */}
+          <div className="mt-6 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
+                  Start here
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-primary-foreground">
+                  AI Program Needs Assessment
+                </h3>
+                <p className="mt-2 leading-relaxed text-primary-foreground/80">
+                  Not sure where your AI program stands? We benchmark your team's maturity across adoption,
+                  governance, risk, training, and measurement — and hand back a board-ready roadmap with owners and a
+                  timeline.
+                </p>
+              </div>
+              <Link
+                to="/needs-assessment"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+              >
+                Explore the assessment
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
       <section id="matters" className="border-t border-border py-24 sm:py-32">

@@ -40,6 +40,7 @@ const pageLabels: Record<string, string> = {
   "/admin": "Admin",
   "/knowledge-base": "Knowledge Base",
   "/third-party-tools": "Third Party Tools Overview",
+  "/needs-assessment": "Program Needs Assessment",
 };
 
 function titleize(segment: string) {
