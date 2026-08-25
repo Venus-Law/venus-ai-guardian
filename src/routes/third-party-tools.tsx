@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -71,6 +72,17 @@ function ThirdPartyToolsPage() {
               className="h-[80vh] w-full"
               loading="lazy"
             />
+          </div>
+          <div className="mt-4 flex justify-end">
+            <a
+              href="https://docs.google.com/document/d/e/2PACX-1vQQ8fOUhykGJR_KYoCZe4hIrbx1jwFFGzuFjCswtRm7bWyfBWfty570dAECGP4kvyUA6uFz3yc-Yg5Q/pub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:underline"
+            >
+              View full document
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             The overview above is published as a shared document and may be
