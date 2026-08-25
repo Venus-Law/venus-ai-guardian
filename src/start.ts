@@ -27,6 +27,6 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [attachSupabaseAuth, logSupabaseAuthDiagnostics],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));
