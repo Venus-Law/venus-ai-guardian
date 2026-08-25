@@ -2,12 +2,18 @@ import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-law-mark.webp.asset.json";
-import { aiToolsLinks } from "@/components/AiToolsNav";
 
 const practiceLinks = [
   { label: "Intellectual Property", to: "/intellectual-property" as const },
   { label: "Data Privacy", to: "/data-privacy" as const },
   { label: "AI Governance", to: "/ai-governance" as const },
+];
+
+const aiToolsLinks = [
+  { label: "Tool Directory", to: "/tools" as const },
+  { label: "Policy Draft Generator", to: "/policy-generator" as const },
+  { label: "AI Risk Assessment", to: "/risk-assessment" as const },
+  { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
 const firmLinks = [

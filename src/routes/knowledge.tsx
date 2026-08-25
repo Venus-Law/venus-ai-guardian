@@ -4,7 +4,7 @@ import { Loader2, MessageSquare, Send, Sparkles } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AiToolsNav } from "@/components/AiToolsNav";
+
 import { MarkdownView } from "@/components/MarkdownView";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -118,7 +118,7 @@ function KnowledgePage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <AiToolsNav />
+      
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
