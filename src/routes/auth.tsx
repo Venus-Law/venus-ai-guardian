@@ -35,6 +35,22 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  async function onGoogleSignIn() {
+    setGoogleLoading(true);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) throw result.error;
+      // If redirected, the browser navigates away. Otherwise session is set.
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Google sign-in failed.");
+      setGoogleLoading(false);
+    }
+  }
+
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setLoading(true);
