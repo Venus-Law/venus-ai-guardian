@@ -68,8 +68,8 @@ function ToolSection({
               <ArrowRight className="h-4 w-4" />
             </a>
           ) : (
-            <p className="mt-8 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-secondary/40 px-6 py-3 text-base font-medium text-muted-foreground">
-              Link pending — share the tool URL and we'll wire it up.
+            <p className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground">
+              Coming soon
             </p>
           )}
         </div>
