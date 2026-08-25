@@ -31,14 +31,14 @@ function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      intro="This policy explains what information Venus Consultants collects through this website, how we use it, and the choices you have. It applies to this site only, not to information exchanged under a signed engagement letter."
+      intro="This policy explains what information Venus Consultants collects through this website, how we use it, and the choices you have. It applies to this site only, not to information exchanged under a signed engagement agreement."
       updated="August 21, 2026"
       sections={[
         {
           heading: "1. Scope of this policy",
           paragraphs: [
-            "Venus Consultants (\"Venus Consultants,\" \"we,\" \"us,\" or \"our\") is a boutique consultancy advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
-            "It does not cover information exchanged with us under a signed engagement letter. Client information is governed by our engagement terms and by the professional duties of confidentiality that apply to lawyers.",
+            "Venus Consultants (\"Venus Consultants,\" \"we,\" \"us,\" or \"our\") is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
+            "It does not cover information exchanged with us under a signed statement of work or engagement agreement. Client information is governed by the confidentiality terms of that agreement.",
           ],
         },
         {
@@ -59,7 +59,7 @@ function PrivacyPage() {
             "We use the information above for the following purposes, and we do not use it for unrelated purposes without telling you first.",
           ],
           bullets: [
-            "To respond to your inquiry, answer questions, and evaluate a possible engagement, including running a conflicts check.",
+            "To respond to your inquiry, answer questions, and evaluate a possible engagement, including scoping a possible statement of work.",
             "To generate the output you requested from an AI tool and return it to you.",
             "To operate, maintain, troubleshoot, secure, and improve the website and its tools.",
             "To send you information you asked for about our services.",
@@ -120,9 +120,9 @@ function PrivacyPage() {
           ],
         },
         {
-          heading: "11. No consultant-client relationship",
+          heading: "11. No consulting engagement through this site",
           paragraphs: [
-            "Sending an inquiry through this site does not create an consultant-client relationship, and your message is not privileged. An engagement begins only after we have completed a conflicts check and both of us have signed an engagement letter. Please do not send confidential information before then.",
+            "Sending an inquiry through this site does not create a consulting engagement or an attorney-client relationship, and your message is not privileged. An engagement begins only after both of us have signed a statement of work or engagement agreement. Please do not send confidential information before then.",
           ],
         },
         {

@@ -9,13 +9,13 @@ import heroAbstract from "@/assets/hero-abstract.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Venus Consultants | IP, Data Privacy & AI Governance" },
+      { title: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
       {
         name: "description",
         content:
-          "Venus Consultants is a boutique firm advising on intellectual property, data privacy and protection, and artificial intelligence operations, governance, and strategy.",
+          "Venus Consultants is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
       },
-      { property: "og:title", content: "Venus Consultants | IP, Data Privacy & AI Governance" },
+      { property: "og:title", content: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
       {
         property: "og:description",
         content:
