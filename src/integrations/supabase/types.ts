@@ -74,6 +74,27 @@ export type Database = {
         }
         Relationships: []
       }
+      site_media: {
+        Row: {
+          content_type: string | null
+          key: string
+          path: string
+          updated_at: string
+        }
+        Insert: {
+          content_type?: string | null
+          key: string
+          path: string
+          updated_at?: string
+        }
+        Update: {
+          content_type?: string | null
+          key?: string
+          path?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
