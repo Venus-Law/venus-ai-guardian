@@ -1,0 +1,107 @@
+import { Link, useLocation } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
+
+import { toolSections } from "@/lib/tool-sections";
+
+type Crumb = { label: string; to?: string };
+
+const groupOf: Record<string, { label: string; to: string }> = {
+  "/intellectual-property": { label: "Service Areas", to: "/intellectual-property" },
+  "/data-privacy": { label: "Service Areas", to: "/data-privacy" },
+  "/ai-governance": { label: "Service Areas", to: "/ai-governance" },
+  "/tools": { label: "AI Tools", to: "/tools" },
+  "/policy-generator": { label: "AI Tools", to: "/tools" },
+  "/risk-assessment": { label: "AI Tools", to: "/tools" },
+  "/knowledge": { label: "AI Tools", to: "/tools" },
+  "/ai-tools": { label: "Firm", to: "/ai-tools" },
+  "/matters": { label: "Firm", to: "/ai-tools" },
+  "/fees": { label: "Firm", to: "/ai-tools" },
+};
+
+const pageLabels: Record<string, string> = {
+  "/intellectual-property": "Intellectual Property",
+  "/data-privacy": "Data Privacy",
+  "/ai-governance": "AI Governance",
+  "/tools": "Tool Directory",
+  "/policy-generator": "Policy Draft Generator",
+  "/risk-assessment": "AI Risk Assessment",
+  "/knowledge": "Knowledge Assistant",
+  "/ai-tools": "Overview",
+  "/matters": "Representative Matters",
+  "/fees": "Fee Structures",
+  "/search": "Search",
+  "/connect": "Connect an Agent",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Use",
+  "/cookie-policy": "Cookie Policy",
+  "/auth": "Sign In",
+  "/admin": "Admin",
+  "/knowledge-base": "Knowledge Base",
+};
+
+function titleize(segment: string) {
+  return segment
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function buildTrail(pathname: string): Crumb[] {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  const segments = clean.split("/").filter(Boolean);
+  if (segments.length === 0) return [];
+
+  const base = `/${segments[0]}`;
+  const trail: Crumb[] = [];
+
+  const group = groupOf[base];
+  if (group) trail.push({ label: group.label, to: group.to });
+
+  trail.push({
+    label: pageLabels[base] ?? titleize(segments[0]),
+    to: segments.length > 1 ? base : undefined,
+  });
+
+  if (segments.length > 1) {
+    const slug = segments[segments.length - 1];
+    const tool = toolSections.find((section) => section.slug === slug);
+    trail.push({ label: tool?.name ?? titleize(slug) });
+  }
+
+  return trail;
+}
+
+export function Breadcrumbs() {
+  const { pathname } = useLocation();
+  const trail = buildTrail(pathname);
+  if (trail.length === 0) return null;
+
+  return (
+    <nav aria-label="Breadcrumb" className="border-b border-border bg-secondary/40 pt-16">
+      <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 text-sm sm:px-6 lg:px-8">
+        <li className="flex items-center gap-2">
+          <Link to="/" className="text-muted-foreground transition-colors hover:text-primary">
+            Home
+          </Link>
+        </li>
+        {trail.map((crumb, index) => {
+          const isLast = index === trail.length - 1;
+          return (
+            <li key={`${crumb.label}-${index}`} className="flex items-center gap-2">
+              <ChevronRight aria-hidden="true" className="h-4 w-4 text-muted-foreground/60" />
+              {crumb.to && !isLast ? (
+                <Link to={crumb.to} className="text-muted-foreground transition-colors hover:text-primary">
+                  {crumb.label}
+                </Link>
+              ) : (
+                <span aria-current={isLast ? "page" : undefined} className="font-medium text-foreground">
+                  {crumb.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
