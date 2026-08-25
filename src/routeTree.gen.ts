@@ -17,6 +17,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
+import { Route as DraftingAssistantRouteImport } from './routes/drafting-assistant'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
@@ -30,6 +31,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
+import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
@@ -77,6 +79,11 @@ const CookiePolicyRoute = CookiePolicyRouteImport.update({
 const DataPrivacyRoute = DataPrivacyRouteImport.update({
   id: '/data-privacy',
   path: '/data-privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DraftingAssistantRoute = DraftingAssistantRouteImport.update({
+  id: '/drafting-assistant',
+  path: '/drafting-assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeesRoute = FeesRouteImport.update({
@@ -147,6 +154,11 @@ const AuthenticatedKnowledgeBaseRoute =
     path: '/knowledge-base',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiDraftingDraftRoute = ApiDraftingDraftRouteImport.update({
+  id: '/api/drafting-draft',
+  path: '/api/drafting-draft',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiKbAskRoute = ApiKbAskRouteImport.update({
   id: '/api/kb-ask',
   path: '/api/kb-ask',
@@ -202,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
@@ -215,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -233,6 +247,7 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
@@ -246,6 +261,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -266,6 +282,7 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
+  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
@@ -279,6 +296,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -299,6 +317,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
+    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
@@ -312,6 +331,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
+    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -330,6 +350,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
+    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
@@ -343,6 +364,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
+    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -362,6 +384,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
+    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
@@ -375,6 +398,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/_authenticated/knowledge-base'
+    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -395,6 +419,7 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
+  DraftingAssistantRoute: typeof DraftingAssistantRoute
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
@@ -406,6 +431,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
@@ -473,6 +499,13 @@ declare module '@tanstack/react-router' {
       path: '/data-privacy'
       fullPath: '/data-privacy'
       preLoaderRoute: typeof DataPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drafting-assistant': {
+      id: '/drafting-assistant'
+      path: '/drafting-assistant'
+      fullPath: '/drafting-assistant'
+      preLoaderRoute: typeof DraftingAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fees': {
@@ -566,6 +599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKnowledgeBaseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/drafting-draft': {
+      id: '/api/drafting-draft'
+      path: '/api/drafting-draft'
+      fullPath: '/api/drafting-draft'
+      preLoaderRoute: typeof ApiDraftingDraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/kb-ask': {
       id: '/api/kb-ask'
       path: '/api/kb-ask'
@@ -654,6 +694,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   DataPrivacyRoute: DataPrivacyRoute,
+  DraftingAssistantRoute: DraftingAssistantRoute,
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
@@ -666,6 +707,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiDraftingDraftRoute: ApiDraftingDraftRoute,
   ApiKbAskRoute: ApiKbAskRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
