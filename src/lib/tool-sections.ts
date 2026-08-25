@@ -11,7 +11,6 @@ import {
   teamHandbook,
   policyReviewBrief,
   trainingModules,
-  aiProgramAssessment,
   legalAiToolComparison,
   dailyTaskAutomations,
   vendorAssessment,
