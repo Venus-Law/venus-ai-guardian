@@ -99,7 +99,7 @@ export const aiTools: AiTool[] = [
     name: "Matter Intake & Triage",
     category: "Practice Operations",
     summary:
-      "Structured intake summarization that routes new inquiries to the right practice area with a scoped estimate.",
+      "Structured intake summarization that routes new inquiries to the right service area with a scoped estimate.",
     useCases: [
       "Summarize inbound inquiries into an issue statement",
       "Suggest an appropriate alternative fee structure",
@@ -363,7 +363,7 @@ export const thoughtLeadershipWorkflow = {
     {
       title: "Claims & risk review",
       description:
-        "Surfaces unsupported assertions, regulatory references, and anything that could be read as legal advice or an attorney-client communication.",
+        "Surfaces unsupported assertions, regulatory references, and anything that could be read as legal advice or an consultant-client communication.",
     },
     {
       title: "Attorney sign-off",
@@ -397,7 +397,7 @@ export const legalEscalationTracker = {
     {
       title: "Severity & SLA routing",
       description:
-        "Classifies each escalation by legal severity and jurisdiction, assigns a response deadline, and routes it to the responsible practice area and attorney.",
+        "Classifies each escalation by legal severity and jurisdiction, assigns a response deadline, and routes it to the responsible service area and attorney.",
     },
     {
       title: "Matter linkage",
@@ -568,7 +568,7 @@ export const teamHandbook = {
     {
       title: "Team & ownership map",
       description:
-        "Documents who owns what — practice areas, matter types, vendors, and regulators — so any request lands with the right owner on the first routing, not after a chain of forwards.",
+        "Documents who owns what — service areas, matter types, vendors, and regulators — so any request lands with the right owner on the first routing, not after a chain of forwards.",
     },
     {
       title: "Intake & triage rules",
@@ -793,7 +793,7 @@ export const dailyTaskAutomations = {
     {
       title: "Latest-issues briefing",
       description:
-        "Surfaces new developments affecting the team's docket: regulatory updates, breaking client news, vendor changes, and items routed to legal overnight — grouped by practice area with the source linked so nothing time-sensitive waits for someone to notice it.",
+        "Surfaces new developments affecting the team's docket: regulatory updates, breaking client news, vendor changes, and items routed to legal overnight — grouped by service area with the source linked so nothing time-sensitive waits for someone to notice it.",
     },
     {
       title: "Upcoming-deadlines digest",

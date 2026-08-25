@@ -15,7 +15,7 @@ export const Route = createFileRoute("/matters/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Matter not found | Venus Law" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Matter not found | Venus Consultants" }, { name: "robots", content: "noindex" }] };
     }
     const { matter } = loaderData;
     return {

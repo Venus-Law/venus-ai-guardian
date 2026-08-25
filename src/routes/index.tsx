@@ -9,17 +9,17 @@ import heroAbstract from "@/assets/hero-abstract.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Venus Law | IP, Data Privacy & AI Governance" },
+      { title: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
       {
         name: "description",
         content:
-          "Venus Law is a boutique firm advising on intellectual property, data privacy and protection, and artificial intelligence operations, governance, and strategy.",
+          "Venus Consultants is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
       },
-      { property: "og:title", content: "Venus Law | IP, Data Privacy & AI Governance" },
+      { property: "og:title", content: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
       {
         property: "og:description",
         content:
-          "Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.",
+          "Consulting on intellectual property strategy, data privacy, and AI governance and deployment.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,21 +34,21 @@ const practiceAreas = [
     title: "Intellectual Property",
     to: "/intellectual-property",
     description:
-      "Patent and trademark strategy, trade-secret protection, licensing, portfolio management, and enforcement counsel for technology and life-sciences clients.",
+      "Patent and trademark strategy, trade-secret protection, licensing, portfolio management, and enforcement strategy for technology and life-sciences companies.",
   },
   {
     icon: Shield,
     title: "Data Privacy & Protection",
     to: "/data-privacy",
     description:
-      "Privacy-program design, GDPR and CCPA compliance, incident response, data-processing agreements, and cross-border data-transfer advice.",
+      "Privacy-program design, GDPR and CCPA compliance, incident response, data-processing agreements, and cross-border data-transfer strategy.",
   },
   {
     icon: Brain,
     title: "AI Operations & Governance",
     to: "/ai-governance",
     description:
-      "AI governance frameworks, risk assessments, vendor diligence, regulatory compliance, and strategic counsel on deploying AI responsibly.",
+      "AI governance frameworks, risk assessments, vendor diligence, regulatory readiness, and deployment strategy for shipping AI responsibly.",
   },
 ] as const;
 
@@ -56,7 +56,7 @@ const practiceAreas = [
 const approachPoints = [
   {
     title: "Business-first perspective",
-    description: "Legal advice shaped by your product roadmap, revenue model, and risk tolerance.",
+    description: "Advice shaped by your product roadmap, revenue model, and risk tolerance.",
   },
   {
     title: "Regulatory fluency",
@@ -90,19 +90,19 @@ function Index() {
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8 lg:pb-40 lg:pt-40">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Boutique legal counsel
+              Governance, privacy & AI consulting
             </p>
             <h1 className="mt-6 font-display tracking-tight text-primary-foreground">
               <span className="block text-5xl font-semibold sm:text-7xl lg:text-8xl">
-                Venus Law
+                Venus Consultants
               </span>
               <span className="mt-4 block text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
-                Counsel at the intersection of ideas, data, and intelligent systems.
+                Consulting at the intersection of ideas, data, and intelligent systems.
               </span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">
-              We advise founders, enterprises, and investors on intellectual property, data privacy and
-              protection, and the governance and strategy of artificial intelligence.
+              We advise founders, enterprises, and investors on intellectual property strategy, data privacy and
+              protection, and the governance, deployment, and technical strategy of artificial intelligence.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
@@ -116,22 +116,22 @@ function Index() {
                 to="/" hash="practice-areas"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/10"
               >
-                Explore practice areas
+                Explore service areas
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Practice Areas */}
+      {/* Service Areas */}
       <section id="practice-areas" className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Practice Areas
+              Service Areas
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Where technology meets legal judgment.
+              Where technology meets governance judgment.
             </h2>
           </div>
 
@@ -211,8 +211,8 @@ function Index() {
                 Clear thinking. Practical guidance.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                We translate complex legal and regulatory questions into actionable strategy. Whether you are
-                protecting a breakthrough invention, building a privacy program, or operationalizing AI, we work as an
+                We translate complex regulatory and technical questions into actionable strategy. Whether you are
+                protecting a breakthrough invention, building a privacy program, or deploying AI at scale, we work as an
                 extension of your team.
               </p>
             </div>

@@ -22,9 +22,9 @@ export const matters: Matter[] = [
       "Structured an invention-harvesting program and multi-jurisdiction filing strategy for a Series B hardware company.",
     client: "Series B sensor-hardware company",
     practiceArea: { label: "Intellectual Property", to: "/intellectual-property" },
-    metaTitle: "Patent Portfolio Build-Out | Representative Matters | Venus Law",
+    metaTitle: "Patent Portfolio Build-Out | Representative Matters | Venus Consultants",
     metaDescription:
-      "How Venus Law built an invention-harvesting program and multi-jurisdiction patent filing strategy for a Series B hardware company.",
+      "How Venus Consultants built an invention-harvesting program and multi-jurisdiction patent filing strategy for a Series B hardware company.",
     challenge:
       "Rapid engineering output was outpacing the company's ability to identify protectable inventions, and filings were being made reactively without regard to the product roadmap or competitive landscape.",
     approach: [
@@ -50,7 +50,7 @@ export const matters: Matter[] = [
       "Diligence-ready portfolio documentation for the next raise",
     ],
     facts: [
-      { label: "Engagement", value: "Ongoing counsel" },
+      { label: "Engagement", value: "Ongoing advisory retainer" },
       { label: "Scope", value: "Patents, trade secrets" },
       { label: "Stage", value: "Series B" },
     ],
@@ -63,9 +63,9 @@ export const matters: Matter[] = [
       "Designed a GDPR and CCPA compliance program for a SaaS platform expanding into the EU and California markets.",
     client: "B2B SaaS platform",
     practiceArea: { label: "Data Privacy & Protection", to: "/data-privacy" },
-    metaTitle: "Global Privacy Program | Representative Matters | Venus Law",
+    metaTitle: "Global Privacy Program | Representative Matters | Venus Consultants",
     metaDescription:
-      "A GDPR and CCPA privacy program designed by Venus Law for a SaaS platform expanding into European and Californian markets.",
+      "A GDPR and CCPA privacy program designed by Venus Consultants for a SaaS platform expanding into European and Californian markets.",
     challenge:
       "Enterprise buyers were stalling deals over privacy questionnaires the company could not answer, and data flows had never been formally mapped.",
     approach: [
@@ -104,9 +104,9 @@ export const matters: Matter[] = [
       "Built an end-to-end model governance framework covering intake, risk classification, and human oversight.",
     client: "Enterprise financial-services group",
     practiceArea: { label: "AI Operations & Governance", to: "/ai-governance" },
-    metaTitle: "AI Governance Framework | Representative Matters | Venus Law",
+    metaTitle: "AI Governance Framework | Representative Matters | Venus Consultants",
     metaDescription:
-      "Venus Law built a model intake, risk classification, and oversight framework for an enterprise deploying AI across business units.",
+      "Venus Consultants built a model intake, risk classification, and oversight framework for an enterprise deploying AI across business units.",
     challenge:
       "Business units were deploying AI tools independently, with no shared definition of acceptable risk and no record of which systems touched regulated data.",
     approach: [
@@ -145,7 +145,7 @@ export const matters: Matter[] = [
       "Cleared and registered a rebranded product family across key markets and shut down counterfeit listings.",
     client: "Consumer technology brand",
     practiceArea: { label: "Intellectual Property", to: "/intellectual-property" },
-    metaTitle: "Brand Protection Program | Representative Matters | Venus Law",
+    metaTitle: "Brand Protection Program | Representative Matters | Venus Consultants",
     metaDescription:
       "Trademark clearance, registration, and marketplace enforcement for a consumer technology brand rebranding across key markets.",
     challenge:
@@ -185,11 +185,11 @@ export const matters: Matter[] = [
       "Prepared a breach-response playbook with notification decision trees and ran a tabletop exercise with leadership.",
     client: "Healthcare technology company",
     practiceArea: { label: "Data Privacy & Protection", to: "/data-privacy" },
-    metaTitle: "Incident Response Readiness | Representative Matters | Venus Law",
+    metaTitle: "Incident Response Readiness | Representative Matters | Venus Consultants",
     metaDescription:
-      "Breach-response playbook, notification decision trees, and executive tabletop exercise delivered by Venus Law.",
+      "Breach-response playbook, notification decision trees, and executive tabletop exercise delivered by Venus Consultants.",
     challenge:
-      "The company had strong security tooling but no legal playbook — no one could say who decided whether an event was notifiable, or on what clock.",
+      "The company had strong security tooling but no decision playbook — no one could say who decided whether an event was notifiable, or on what clock.",
     approach: [
       {
         title: "Notification decision trees",
@@ -226,7 +226,7 @@ export const matters: Matter[] = [
       "Created a diligence and contracting standard for third-party AI tools, including training-data and output terms.",
     client: "Multinational retailer",
     practiceArea: { label: "AI Operations & Governance", to: "/ai-governance" },
-    metaTitle: "AI Vendor Diligence | Representative Matters | Venus Law",
+    metaTitle: "AI Vendor Diligence | Representative Matters | Venus Consultants",
     metaDescription:
       "A diligence and contracting standard for third-party AI vendors covering training data, output rights, and indemnities.",
     challenge:
@@ -267,9 +267,9 @@ export const matters: Matter[] = [
       "Led IP diligence and license restructuring ahead of an acquisition, resolving open-source and ownership gaps.",
     client: "Acquired analytics company",
     practiceArea: { label: "Intellectual Property", to: "/intellectual-property" },
-    metaTitle: "Licensing & IP Diligence | Representative Matters | Venus Law",
+    metaTitle: "Licensing & IP Diligence | Representative Matters | Venus Consultants",
     metaDescription:
-      "IP diligence, open-source remediation, and license restructuring completed by Venus Law ahead of an acquisition.",
+      "IP diligence, open-source remediation, and license restructuring completed by Venus Consultants ahead of an acquisition.",
     challenge:
       "A pending acquisition surfaced unassigned contractor work, copyleft dependencies in the core product, and inbound licenses that did not survive a change of control.",
     approach: [
