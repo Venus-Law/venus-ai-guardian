@@ -65,12 +65,20 @@ export const riskQuestions: RiskQuestion[] = [
     id: "inventory",
     section: "Inventory & intake",
     question: "Do you maintain an inventory of AI systems in use?",
-    options: maturityOptions(
-      "Yes — a maintained inventory with owners and risk tiers",
-      "Yes — a list, but incomplete or stale",
-      "Partial visibility from procurement or IT records",
-      "No inventory",
-    ),
+    options: [
+      ...maturityOptions(
+        "Yes — a maintained inventory with owners and risk tiers",
+        "Yes — a list, but incomplete or stale",
+        "Partial visibility from procurement or IT records",
+        "No inventory",
+      ),
+      {
+        value: "sole-practitioner-inventory",
+        label:
+          "Yes, as a sole practitioner, I have a list of the tools I use and the relevant risk tier of each.",
+        score: 0,
+      },
+    ],
   },
   {
     id: "intake",
