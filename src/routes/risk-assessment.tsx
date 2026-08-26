@@ -153,10 +153,10 @@ function RiskAssessmentPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="jur">Jurisdictions</Label>
-                  <Input
+                  <JurisdictionTagInput
                     id="jur"
                     value={jurisdictions}
-                    onChange={(event) => setJurisdictions(event.target.value)}
+                    onChange={setJurisdictions}
                   />
                 </div>
               </div>
