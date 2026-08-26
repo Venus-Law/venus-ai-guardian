@@ -71,6 +71,33 @@ const approachPoints = [
   },
 ];
 
+const whyEngagePoints = [
+  {
+    icon: Layers,
+    title: "Integrated, not siloed",
+    description:
+      "IP, privacy, and AI governance handled by one team that sees how your product, data, and models connect.",
+  },
+  {
+    icon: Gauge,
+    title: "Built for speed",
+    description:
+      "We move at product velocity — rapid risk assessments, fast-turn contract review, and governance that ships with the release.",
+  },
+  {
+    icon: Compass,
+    title: "Regulatory foresight",
+    description:
+      "We track emerging EU AI Act, NIST AI RMF, GDPR, and CCPA developments so your roadmap stays ahead of the rules.",
+  },
+  {
+    icon: Shield,
+    title: "Practical deliverables",
+    description:
+      "Board-ready roadmaps, policy drafts, vendor diligence, and assessments your teams can actually operationalize.",
+  },
+] as const;
+
 function Index() {
   return (
     <div className="min-h-screen bg-background">
