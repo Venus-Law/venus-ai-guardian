@@ -48,7 +48,7 @@ function RiskAssessmentPage() {
   const [step, setStep] = useState(0);
   const [organization, setOrganization] = useState("");
   const [industry, setIndustry] = useState("");
-  const [jurisdictions, setJurisdictions] = useState("");
+  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [answers, setAnswers] = useState<RiskAnswers>({});
 
   const { text, isStreaming, error, run } = useAiStream("/api/risk-report");
