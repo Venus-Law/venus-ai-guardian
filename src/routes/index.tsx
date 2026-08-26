@@ -225,29 +225,6 @@ function Index() {
 
           </div>
 
-          {/* Third-party tools reference */}
-          <div className="mt-10 rounded-xl border border-border bg-secondary/40 p-6 sm:p-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="max-w-2xl">
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  Third Party Tools Overview
-                </h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
-                  A living reference of the third-party AI, privacy, and
-                  governance tools we evaluate and reference across engagements.
-                </p>
-              </div>
-              <Link
-                to="/ai-tools"
-                hash="third-party-tools"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
-              >
-                Open overview
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
           {/* Program needs assessment engagement */}
           <div className="mt-6 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
