@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Header } from "@/components/Header";
@@ -44,11 +44,107 @@ export const Route = createFileRoute("/risk-assessment")({
 
 const steps = [...riskSections];
 
+const SUGGESTED_JURISDICTIONS = [
+  "US (CA)",
+  "US (NY)",
+  "US (CO)",
+  "EU",
+  "UK",
+  "Canada",
+  "APAC",
+];
+
+type JurisdictionTagInputProps = {
+  id: string;
+  value: string[];
+  onChange: (value: string[]) => void;
+};
+
+function JurisdictionTagInput({ id, value, onChange }: JurisdictionTagInputProps) {
+  const [draft, setDraft] = useState("");
+
+  const add = (raw: string) => {
+    const tag = raw.trim();
+    if (!tag) return;
+    if (value.some((existing) => existing.toLowerCase() === tag.toLowerCase())) return;
+    onChange([...value, tag]);
+    setDraft("");
+  };
+
+  const remove = (tag: string) => {
+    onChange(value.filter((existing) => existing !== tag));
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter" || event.key === ",") {
+      event.preventDefault();
+      add(draft);
+    } else if (event.key === "Backspace" && !draft && value.length > 0) {
+      const last = value[value.length - 1];
+      if (last) remove(last);
+    }
+  };
+
+  const suggestions = SUGGESTED_JURISDICTIONS.filter(
+    (suggestion) =>
+      !value.some((existing) => existing.toLowerCase() === suggestion.toLowerCase()),
+  );
+
+  return (
+    <div className="space-y-3">
+      <div
+        id={id}
+        className="flex min-h-10 flex-wrap items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1"
+      >
+        {value.map((tag) => (
+          <span
+            key={tag}
+            className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"
+          >
+            {tag}
+            <button
+              type="button"
+              onClick={() => remove(tag)}
+              className="inline-flex items-center rounded-full p-0.5 hover:bg-primary/20"
+              aria-label={`Remove ${tag}`}
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </span>
+        ))}
+        <input
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={onKeyDown}
+          onBlur={() => add(draft)}
+          placeholder={value.length === 0 ? "Add a jurisdiction and press Enter" : ""}
+          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+        />
+      </div>
+      {suggestions.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {suggestions.map((suggestion) => (
+            <button
+              key={suggestion}
+              type="button"
+              onClick={() => add(suggestion)}
+              className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              + {suggestion}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 function RiskAssessmentPage() {
   const [step, setStep] = useState(0);
   const [organization, setOrganization] = useState("");
   const [industry, setIndustry] = useState("");
-  const [jurisdictions, setJurisdictions] = useState("");
+  const [jurisdictions, setJurisdictions] = useState<string[]>([]);
   const [answers, setAnswers] = useState<RiskAnswers>({});
 
   const { text, isStreaming, error, run } = useAiStream("/api/risk-report");
@@ -69,7 +165,7 @@ function RiskAssessmentPage() {
 
   const submit = () => {
     setStep(steps.length + 1);
-    void run({ organization, industry, jurisdictions, answers });
+    void run({ organization, industry, jurisdictions: jurisdictions.join(", "), answers });
   };
 
   const download = () => {
@@ -153,10 +249,10 @@ function RiskAssessmentPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="jur">Jurisdictions</Label>
-                  <Input
+                  <JurisdictionTagInput
                     id="jur"
                     value={jurisdictions}
-                    onChange={(event) => setJurisdictions(event.target.value)}
+                    onChange={setJurisdictions}
                   />
                 </div>
               </div>
