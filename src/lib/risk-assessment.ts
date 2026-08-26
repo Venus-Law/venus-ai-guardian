@@ -203,7 +203,7 @@ export const riskQuestions: RiskQuestion[] = [
       "Yes — documented path tied to the incident response plan and tested",
       "Yes — documented but untested",
       "Informal escalation to legal or IT",
-      "No path",
+      "No path/under consideration",
     ),
   },
   {
