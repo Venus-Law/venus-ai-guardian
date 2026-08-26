@@ -22,13 +22,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/risk-assessment")({
   head: () => ({
     meta: [
-      { title: "AI Governance Risk Assessment | Venus Consultants" },
+      { title: "AI Program Assessment | Venus Consultants" },
       {
         name: "description",
         content:
           "A guided 16-question AI governance assessment that scores your program by domain and returns a structured risk report with prioritized next steps.",
       },
-      { property: "og:title", content: "AI Governance Risk Assessment | Venus Consultants" },
+      { property: "og:title", content: "AI Program Assessment | Venus Consultants" },
       {
         property: "og:description",
         content:
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/risk-assessment")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "AI Governance Risk Assessment", path: "/risk-assessment" }])],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "AI Program Assessment", path: "/risk-assessment" }])],
   }),
   component: RiskAssessmentPage,
 });
