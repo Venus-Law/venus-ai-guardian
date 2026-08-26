@@ -13,7 +13,6 @@ const aiToolsLinks = [
   { label: "Tool Directory", to: "/tools" as const },
   { label: "Drafting Assistant", to: "/drafting-assistant" as const },
   { label: "Policy Draft Generator", to: "/policy-generator" as const },
-  { label: "AI Risk Assessment", to: "/risk-assessment" as const },
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
