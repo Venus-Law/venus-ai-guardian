@@ -45,9 +45,7 @@ export const Route = createFileRoute("/risk-assessment")({
 const steps = [...riskSections];
 
 const SUGGESTED_JURISDICTIONS = [
-  "US (CA)",
-  "US (NY)",
-  "US (CO)",
+  "US",
   "EU",
   "UK",
   "Canada",
