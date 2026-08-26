@@ -25,6 +25,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NeedsAssessmentRouteImport } from './routes/needs-assessment'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -121,6 +122,11 @@ const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptingSuiteRoute = PromptingSuiteRouteImport.update({
+  id: '/prompting-suite',
+  path: '/prompting-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -269,6 +276,7 @@ export interface FileRoutesByTo {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -306,6 +314,7 @@ export interface FileRoutesById {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -451,6 +463,7 @@ export interface RootRouteChildren {
   NeedsAssessmentRoute: typeof NeedsAssessmentRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   PrivacyRoute: typeof PrivacyRoute
+  PromptingSuiteRoute: typeof PromptingSuiteRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
@@ -581,6 +594,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompting-suite': {
+      id: '/prompting-suite'
+      path: '/prompting-suite'
+      fullPath: '/prompting-suite'
+      preLoaderRoute: typeof PromptingSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/risk-assessment': {
@@ -742,6 +762,7 @@ const rootRouteChildren: RootRouteChildren = {
   NeedsAssessmentRoute: NeedsAssessmentRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
   PrivacyRoute: PrivacyRoute,
+  PromptingSuiteRoute: PromptingSuiteRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
