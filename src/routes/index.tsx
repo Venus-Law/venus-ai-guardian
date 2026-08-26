@@ -177,7 +177,8 @@ function Index() {
                 </p>
               </div>
               <Link
-                to="/third-party-tools"
+                to="/ai-tools"
+                hash="third-party-tools"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
               >
                 Open overview
