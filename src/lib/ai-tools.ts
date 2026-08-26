@@ -299,7 +299,7 @@ export const promptingSuite = {
   name: "AI Use Case & Prompting Suite",
   summary:
     "A practice-area prompting and use-case suite for in-house attorneys — ready-to-run prompts and workflows tuned to intellectual property, data privacy, and AI governance work, so legal teams get useful first drafts out of their existing AI assistants without starting from a blank page.",
-  href: "https://claude.ai/public/artifacts/2b05548d-49a6-48b0-ac52-8f94895e0f99",
+  href: "/prompting-suite",
   areas: [
     {
       title: "Intellectual property",

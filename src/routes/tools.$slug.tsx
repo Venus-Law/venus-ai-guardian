@@ -80,7 +80,15 @@ function ToolDetailPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{section.summary}</p>
           <div className="mt-10">
-            {section.href ? (
+            {section.href?.startsWith("/") ? (
+              <Link
+                to={section.href}
+                className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+              >
+                Open the tool
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : section.href ? (
               <a
                 href={section.href}
                 target="_blank"
