@@ -78,11 +78,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/risk-assessment" className="hover:text-foreground">
-                  AI Risk Assessment
-                </Link>
-              </li>
-              <li>
                 <Link to="/knowledge" className="hover:text-foreground">
                   Knowledge Assistant
                 </Link>
