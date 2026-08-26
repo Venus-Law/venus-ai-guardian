@@ -7,6 +7,9 @@ import { Footer } from "@/components/Footer";
 import { gcToolRows, gcToolCaveats } from "@/lib/gc-tool-table";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
+const THIRD_PARTY_TOOLS_DOC_URL =
+  "https://docs.google.com/document/d/e/2PACX-1vQQ8fOUhykGJR_KYoCZe4hIrbx1jwFFGzuFjCswtRm7bWyfBWfty570dAECGP4kvyUA6uFz3yc-Yg5Q/pub?embedded=true";
+
 export const Route = createFileRoute("/ai-tools")({
   head: () => ({
     meta: [
