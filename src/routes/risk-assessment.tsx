@@ -203,21 +203,6 @@ function RiskAssessmentPage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-center gap-2 text-xs">
-            {["Your organization", ...steps, "Report"].map((label, index) => (
-              <span
-                key={label}
-                className={`rounded-full border px-3 py-1 ${
-                  index === step
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-muted-foreground"
-                }`}
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-
           <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
             {isProfileStep && (
               <div className="space-y-6">
