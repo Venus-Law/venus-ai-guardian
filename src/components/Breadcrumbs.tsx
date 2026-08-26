@@ -14,9 +14,10 @@ const groupOf: Record<string, { label: string; to: string }> = {
   "/policy-generator": { label: "AI Tools", to: "/tools" },
   "/risk-assessment": { label: "AI Tools", to: "/tools" },
   "/knowledge": { label: "AI Tools", to: "/tools" },
-  "/ai-tools": { label: "Firm", to: "/ai-tools" },
-  "/matters": { label: "Firm", to: "/ai-tools" },
-  "/fees": { label: "Firm", to: "/ai-tools" },
+  "/ai-tools": { label: "AI Tools", to: "/ai-tools" },
+  "/needs-assessment": { label: "AI Tools", to: "/ai-tools" },
+  "/matters": { label: "About Us", to: "/matters" },
+  "/fees": { label: "About Us", to: "/fees" },
 };
 
 const pageLabels: Record<string, string> = {
@@ -26,7 +27,7 @@ const pageLabels: Record<string, string> = {
   "/tools": "Tool Directory",
   "/drafting-assistant": "Drafting Assistant",
   "/policy-generator": "Policy Draft Generator",
-  "/risk-assessment": "AI Risk Assessment",
+  "/risk-assessment": "AI Program Assessment",
   "/knowledge": "Knowledge Assistant",
   "/ai-tools": "Overview",
   "/matters": "Representative Matters",
@@ -39,7 +40,7 @@ const pageLabels: Record<string, string> = {
   "/auth": "Sign In",
   "/admin": "Admin",
   "/knowledge-base": "Knowledge Base",
-  "/third-party-tools": "Third Party Tools Overview",
+  
   "/needs-assessment": "Program Needs Assessment",
 };
 
