@@ -225,49 +225,24 @@ function Index() {
 
           </div>
 
-          {/* Program needs assessment + AI risk assessment engagement */}
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="max-w-2xl">
-                  <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-                    Start here
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-primary-foreground">
-                    AI Program Needs Assessment
-                  </h3>
-                  <p className="mt-2 leading-relaxed text-primary-foreground/80">
-                    Not sure where your AI program stands? We benchmark your team's maturity across adoption,
-                    governance, risk, training, and measurement — and hand back a board-ready roadmap with owners and a
-                    timeline.
-                  </p>
-                </div>
-                <Link
-                  to="/needs-assessment"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
-                >
-                  Explore the assessment
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-              <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/5 text-primary">
-                  <Gauge className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 font-display text-xl font-semibold text-card-foreground">
-                  AI Governance Risk Assessment
+          {/* AI Program Assessment engagement */}
+          <div className="mt-6 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
+                  Start here
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-primary-foreground">
+                  AI Program Assessment
                 </h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Run our guided 16-question assessment to surface your AI governance risk profile and get a structured
-                  report with prioritized next steps.
+                <p className="mt-2 leading-relaxed text-primary-foreground/80">
+                  Run our guided assessment to surface your AI governance risk profile and get a structured report with
+                  prioritized next steps for your program.
                 </p>
               </div>
               <Link
                 to="/risk-assessment"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
               >
                 Take the assessment
                 <ArrowRight className="h-4 w-4" />
