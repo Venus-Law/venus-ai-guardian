@@ -26,7 +26,7 @@ const firmLinks = [
 const navGroups = [
   { label: "Service Areas", links: practiceLinks },
   { label: "AI Tools", links: aiToolsLinks },
-  { label: "Firm", links: firmLinks },
+  { label: "About Us", links: firmLinks },
 ];
 
 function isLinkActive(pathname: string, to: string) {
