@@ -25,6 +25,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NeedsAssessmentRouteImport } from './routes/needs-assessment'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -35,6 +36,7 @@ import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authen
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
+import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
@@ -122,6 +124,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PromptingSuiteRoute = PromptingSuiteRouteImport.update({
+  id: '/prompting-suite',
+  path: '/prompting-suite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
   id: '/risk-assessment',
   path: '/risk-assessment',
@@ -173,6 +180,11 @@ const ApiKbAskRoute = ApiKbAskRouteImport.update({
 const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
   id: '/api/policy-draft',
   path: '/api/policy-draft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPromptingSuiteRoute = ApiPromptingSuiteRouteImport.update({
+  id: '/api/prompting-suite',
+  path: '/api/prompting-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
@@ -228,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -238,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -262,6 +276,7 @@ export interface FileRoutesByTo {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -272,6 +287,7 @@ export interface FileRoutesByTo {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -298,6 +314,7 @@ export interface FileRoutesById {
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
+  '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -308,6 +325,7 @@ export interface FileRoutesById {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -334,6 +352,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -344,6 +363,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -368,6 +388,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -378,6 +399,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -403,6 +425,7 @@ export interface FileRouteTypes {
     | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
+    | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
     | '/terms'
@@ -413,6 +436,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -439,6 +463,7 @@ export interface RootRouteChildren {
   NeedsAssessmentRoute: typeof NeedsAssessmentRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   PrivacyRoute: typeof PrivacyRoute
+  PromptingSuiteRoute: typeof PromptingSuiteRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
@@ -447,6 +472,7 @@ export interface RootRouteChildren {
   ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
+  ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
@@ -570,6 +596,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prompting-suite': {
+      id: '/prompting-suite'
+      path: '/prompting-suite'
+      fullPath: '/prompting-suite'
+      preLoaderRoute: typeof PromptingSuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/risk-assessment': {
       id: '/risk-assessment'
       path: '/risk-assessment'
@@ -638,6 +671,13 @@ declare module '@tanstack/react-router' {
       path: '/api/policy-draft'
       fullPath: '/api/policy-draft'
       preLoaderRoute: typeof ApiPolicyDraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/prompting-suite': {
+      id: '/api/prompting-suite'
+      path: '/api/prompting-suite'
+      fullPath: '/api/prompting-suite'
+      preLoaderRoute: typeof ApiPromptingSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/risk-report': {
@@ -722,6 +762,7 @@ const rootRouteChildren: RootRouteChildren = {
   NeedsAssessmentRoute: NeedsAssessmentRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
   PrivacyRoute: PrivacyRoute,
+  PromptingSuiteRoute: PromptingSuiteRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
@@ -731,6 +772,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDraftingDraftRoute: ApiDraftingDraftRoute,
   ApiKbAskRoute: ApiKbAskRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
+  ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
