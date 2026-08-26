@@ -238,6 +238,59 @@ function Index() {
         </div>
       </section>
 
+      {/* AI Program Needs Assessment */}
+      <section id="assessment" className="border-t border-border py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Assessment
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {aiProgramAssessment.name}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              {aiProgramAssessment.summary}
+            </p>
+          </div>
+
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {aiProgramAssessment.dimensions.map((dimension, index) => (
+              <div
+                key={dimension.title}
+                className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm"
+              >
+                <span className="font-display text-3xl font-semibold text-muted-foreground/50">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-semibold text-card-foreground">
+                  {dimension.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  {dimension.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
+            <Link
+              to="/risk-assessment"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Take the assessment
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/tools/$slug"
+              params={{ slug: assessmentSlug }}
+              className="inline-flex items-center justify-center rounded-md border border-border bg-card px-6 py-3 text-base font-semibold text-foreground transition-colors hover:bg-secondary"
+            >
+              View tool details
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Contact CTA */}
       <section id="contact" className="bg-primary py-24 sm:py-32">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
