@@ -4,7 +4,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
+import { aiProgramAssessment } from "@/lib/ai-tools";
+import { toolSlug } from "@/lib/tool-details";
 import heroAbstract from "@/assets/hero-abstract.jpg";
+
+const assessmentSlug = toolSlug(aiProgramAssessment.name);
 
 export const Route = createFileRoute("/")({
   head: () => ({
