@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Shield, Brain, FileText } from "lucide-react";
+import { ArrowRight, Shield, Brain, FileText, Compass, Gauge, Layers } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
@@ -71,6 +71,33 @@ const approachPoints = [
   },
 ];
 
+const whyEngagePoints = [
+  {
+    icon: Layers,
+    title: "Integrated, not siloed",
+    description:
+      "IP, privacy, and AI governance handled by one team that sees how your product, data, and models connect.",
+  },
+  {
+    icon: Gauge,
+    title: "Built for speed",
+    description:
+      "We move at product velocity — rapid risk assessments, fast-turn contract review, and governance that ships with the release.",
+  },
+  {
+    icon: Compass,
+    title: "Regulatory foresight",
+    description:
+      "We track emerging EU AI Act, NIST AI RMF, GDPR, and CCPA developments so your roadmap stays ahead of the rules.",
+  },
+  {
+    icon: Shield,
+    title: "Practical deliverables",
+    description:
+      "Board-ready roadmaps, policy drafts, vendor diligence, and assessments your teams can actually operationalize.",
+  },
+] as const;
+
 function Index() {
   return (
     <div className="min-h-screen bg-background">
@@ -122,6 +149,40 @@ function Index() {
                 Explore service areas
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why engage us */}
+      <section id="why-engage" className="border-b border-border bg-secondary/50 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Why engage Venus Consultants
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              One partner across the three things that keep technology leaders up at night.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Intellectual property, data privacy, and AI governance are usually handled by three different vendors
+              with three different playbooks. We consolidate them into a single, coordinated advisory relationship —
+              so strategy, contracts, and compliance actually fit together instead of working at cross-purposes.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {whyEngagePoints.map((point) => (
+              <div
+                key={point.title}
+                className="rounded-xl border border-border bg-card p-7 shadow-sm"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/5 text-primary">
+                  <point.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold text-card-foreground">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
