@@ -69,7 +69,7 @@ function RiskAssessmentPage() {
 
   const submit = () => {
     setStep(steps.length + 1);
-    void run({ organization, industry, jurisdictions, answers });
+    void run({ organization, industry, jurisdictions: jurisdictions.join(", "), answers });
   };
 
   const download = () => {
