@@ -50,6 +50,8 @@ const SUGGESTED_JURISDICTIONS = [
   "UK",
   "Canada",
   "APAC",
+  "LATAM",
+  "Africa & Middle East",
 ];
 
 type JurisdictionTagInputProps = {
