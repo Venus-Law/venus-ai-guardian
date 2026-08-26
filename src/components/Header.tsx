@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-law-mark.webp.asset.json";
-import { aiToolsLinks } from "@/components/AiToolsNav";
 
 const practiceLinks = [
   { label: "Intellectual Property", to: "/intellectual-property" as const },
@@ -10,16 +9,29 @@ const practiceLinks = [
   { label: "AI Governance", to: "/ai-governance" as const },
 ];
 
+const aiToolsLinks = [
+  { label: "Tool Directory", to: "/tools" as const },
+  { label: "Drafting Assistant", to: "/drafting-assistant" as const },
+  { label: "Policy Draft Generator", to: "/policy-generator" as const },
+  { label: "AI Risk Assessment", to: "/risk-assessment" as const },
+  { label: "Knowledge Assistant", to: "/knowledge" as const },
+];
+
 const firmLinks = [
+  { label: "Overview", to: "/ai-tools" as const },
   { label: "Matters", to: "/matters" as const },
   { label: "Fees", to: "/fees" as const },
 ];
 
 const navGroups = [
-  { label: "Practice Areas", links: practiceLinks },
+  { label: "Service Areas", links: practiceLinks },
   { label: "AI Tools", links: aiToolsLinks },
   { label: "Firm", links: firmLinks },
 ];
+
+function isLinkActive(pathname: string, to: string) {
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
 
 
 
@@ -35,7 +47,7 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logoMark.url}
-            alt="Venus Law"
+            alt="Venus Consultants"
             width={69}
             height={120}
             decoding="async"
@@ -44,17 +56,24 @@ export function Header() {
           />
           {!isHome && (
             <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
-              Venus Law
+              Venus Consultants
             </span>
           )}
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navGroups.map((group) => (
+          {navGroups.map((group) => {
+            const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
+            return (
             <div key={group.label} className="group relative">
               <button
                 type="button"
-                className="flex items-center gap-1 py-2 text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+                aria-current={groupActive ? "true" : undefined}
+                className={`flex items-center gap-1 border-b-2 py-2 text-sm font-medium transition-colors hover:text-primary-foreground ${
+                  groupActive
+                    ? "border-primary-foreground text-primary-foreground"
+                    : "border-transparent text-primary-foreground/80"
+                }`}
               >
                 {group.label}
                 <ChevronDown className="h-4 w-4" />
@@ -64,14 +83,20 @@ export function Header() {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className="block px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                    aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
+                    className={`block px-4 py-2 text-sm transition-colors hover:bg-secondary hover:text-foreground ${
+                      isLinkActive(pathname, link.to)
+                        ? "bg-secondary font-semibold text-foreground"
+                        : "text-muted-foreground"
+                    }`}
                   >
                     {link.label}
                   </Link>
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
           <Link
             to="/"
             hash="contact"
@@ -119,7 +144,12 @@ export function Header() {
                       key={link.to}
                       to={link.to}
                       onClick={() => setMobileOpen(false)}
-                      className="text-base font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+                      aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
+                      className={`text-base font-medium transition-colors hover:text-primary-foreground ${
+                        isLinkActive(pathname, link.to)
+                          ? "text-primary-foreground underline decoration-2 underline-offset-4"
+                          : "text-primary-foreground/80"
+                      }`}
                     >
                       {link.label}
                     </Link>

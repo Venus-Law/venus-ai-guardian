@@ -11,7 +11,6 @@ import {
   teamHandbook,
   policyReviewBrief,
   trainingModules,
-  aiProgramAssessment,
   legalAiToolComparison,
   dailyTaskAutomations,
   vendorAssessment,
@@ -111,13 +110,6 @@ const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
     summary: trainingModules.summary,
     href: trainingModules.href,
     items: trainingModules.modules,
-  },
-  {
-    eyebrow: "Assessment",
-    name: aiProgramAssessment.name,
-    summary: aiProgramAssessment.summary,
-    href: aiProgramAssessment.href,
-    items: aiProgramAssessment.dimensions,
   },
   {
     eyebrow: "Comparison",

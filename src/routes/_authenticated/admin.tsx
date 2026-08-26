@@ -18,10 +18,10 @@ import {
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Inquiry Console | Venus Law" },
-      { name: "description", content: "Internal Venus Law console to review, search, and export contact inquiries." },
+      { title: "Inquiry Console | Venus Consultants" },
+      { name: "description", content: "Internal Venus Consultants console to review, search, and export contact inquiries." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Inquiry Console | Venus Law" },
+      { property: "og:title", content: "Inquiry Console | Venus Consultants" },
       { property: "og:description", content: "Internal console for contact inquiries." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -117,7 +117,7 @@ function AdminPage() {
       <header className="border-b border-white/10 bg-primary">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="font-display text-lg font-semibold text-primary-foreground">
-            Venus Law <span className="text-primary-foreground/60">· Inquiry Console</span>
+            Venus Consultants <span className="text-primary-foreground/60">· Inquiry Console</span>
           </div>
           <Button variant="secondary" size="sm" onClick={handleSignOut}>
             <LogOut className="mr-2 h-4 w-4" /> Sign out
@@ -163,11 +163,11 @@ function AdminPage() {
                 />
               </div>
               <Select value={area} onValueChange={setArea}>
-                <SelectTrigger className="w-full bg-background sm:w-64" aria-label="Filter by practice area">
-                  <SelectValue placeholder="All practice areas" />
+                <SelectTrigger className="w-full bg-background sm:w-64" aria-label="Filter by service area">
+                  <SelectValue placeholder="All service areas" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All practice areas</SelectItem>
+                  <SelectItem value="all">All service areas</SelectItem>
                   {areas.map((value) => (
                     <SelectItem key={value} value={value}>
                       {value}

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   }),
   head: () => ({
     meta: [
-      { title: "Authorize Access | Venus Law" },
+      { title: "Authorize Access | Venus Consultants" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -90,12 +90,12 @@ function Consent() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-primary px-4 py-24">
       <div className="w-full max-w-md rounded-lg bg-background p-8 shadow-xl">
-        <p className="font-display text-xl font-semibold tracking-tight text-primary">Venus Law</p>
+        <p className="font-display text-xl font-semibold tracking-tight text-primary">Venus Consultants</p>
         <h1 className="mt-6 font-display text-2xl font-semibold text-foreground">
           Connect {clientName} to your account
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          {clientName} will be able to use Venus Law tools as you, including any firm records your account
+          {clientName} will be able to use Venus Consultants tools as you, including any firm records your account
           can access.
         </p>
         {error && (

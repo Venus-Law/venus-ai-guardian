@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieConsent } from "@/components/CookieConsent";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 function NotFoundComponent() {
   return (
@@ -94,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": "https://venus-ai-guardian.lovable.app/#website",
-          name: "Venus Law",
+          name: "Venus Consultants",
           url: "https://venus-ai-guardian.lovable.app",
           publisher: { "@id": "https://venus-ai-guardian.lovable.app/#organization" },
           potentialAction: {
@@ -111,11 +113,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "LegalService",
+          "@type": "ProfessionalService",
           "@id": "https://venus-ai-guardian.lovable.app/#organization",
-          name: "Venus Law",
+          name: "Venus AI and Data Protection Legal Consultants, LLC",
+          alternateName: "Venus Consultants",
           description:
-            "Boutique law firm advising on intellectual property, data privacy and protection, and AI operations, governance, and strategy.",
+            "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
           url: "https://venus-ai-guardian.lovable.app",
           telephone: "+1-224-830-3120",
           email: "mthorner@venuslaw.com",
@@ -184,7 +187,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Breadcrumbs />
       <Outlet />
+      <CookieConsent />
       <Toaster />
     </QueryClientProvider>
   );

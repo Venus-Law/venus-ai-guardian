@@ -20,13 +20,13 @@ import {
 export const Route = createFileRoute("/_authenticated/knowledge-base")({
   head: () => ({
     meta: [
-      { title: "Knowledge Base Admin | Venus Law" },
+      { title: "Knowledge Base Admin | Venus Consultants" },
       {
         name: "description",
         content: "Internal console to index site content and upload materials for the assistant.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Knowledge Base Admin | Venus Law" },
+      { property: "og:title", content: "Knowledge Base Admin | Venus Consultants" },
       { property: "og:description", content: "Internal knowledge base management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -18,15 +18,15 @@ export type PracticeAreaContent = {
 export const practiceAreaPages: PracticeAreaContent[] = [
   {
     slug: "/intellectual-property",
-    eyebrow: "Practice Area",
+    eyebrow: "Service Area",
     navLabel: "Intellectual Property",
     title: "Intellectual Property",
     headline: "Protect the ideas your business is built on.",
     intro:
       "From first filing to enforcement, we help technology and life-sciences companies build IP portfolios that support real commercial strategy — not just paperwork.",
-    metaTitle: "Intellectual Property Counsel | Venus Law",
+    metaTitle: "Intellectual Property Consulting | Venus Consultants",
     metaDescription:
-      "Patent and trademark strategy, trade-secret protection, licensing, and enforcement counsel for technology and life-sciences companies.",
+      "Patent and trademark strategy, trade-secret protection, licensing, and enforcement strategy for technology and life-sciences companies.",
     services: [
       {
         title: "Patent strategy & prosecution",
@@ -51,7 +51,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
       {
         title: "Enforcement & disputes",
         description:
-          "Demand letters, takedowns, pre-litigation strategy, and coordination with trial counsel when a matter escalates.",
+          "Demand letters, takedowns, pre-litigation strategy, and coordination with your litigation counsel when a matter escalates.",
       },
       {
         title: "Portfolio management",
@@ -111,15 +111,15 @@ export const practiceAreaPages: PracticeAreaContent[] = [
   },
   {
     slug: "/data-privacy",
-    eyebrow: "Practice Area",
+    eyebrow: "Service Area",
     navLabel: "Data Privacy",
     title: "Data Privacy & Protection",
     headline: "Privacy programs your teams can actually run.",
     intro:
       "We design privacy compliance that fits how your product handles data — covering GDPR, CCPA/CPRA, sectoral rules, vendor risk, and incident readiness.",
-    metaTitle: "Data Privacy & Protection Counsel | Venus Law",
+    metaTitle: "Data Privacy & Protection Consulting | Venus Consultants",
     metaDescription:
-      "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response counsel.",
+      "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response advisory.",
     services: [
       {
         title: "Privacy program design",
@@ -204,15 +204,15 @@ export const practiceAreaPages: PracticeAreaContent[] = [
   },
   {
     slug: "/ai-governance",
-    eyebrow: "Practice Area",
+    eyebrow: "Service Area",
     navLabel: "AI Governance",
     title: "AI Operations, Governance & Strategy",
     headline: "Deploy AI with governance that stands up to scrutiny.",
     intro:
       "We help companies adopt and ship AI responsibly — governance frameworks, risk assessments, vendor diligence, and regulatory strategy for a fast-moving landscape.",
-    metaTitle: "AI Governance & Strategy Counsel | Venus Law",
+    metaTitle: "AI Governance & Strategy Consulting | Venus Consultants",
     metaDescription:
-      "AI governance frameworks, EU AI Act readiness, model risk assessments, vendor diligence, and strategic counsel on deploying AI responsibly.",
+      "AI governance frameworks, EU AI Act readiness, model risk assessments, vendor diligence, and strategic advisory on deploying AI responsibly.",
     services: [
       {
         title: "AI governance frameworks",
@@ -240,7 +240,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
           "Training-data licensing, output ownership, open-weights terms, and protecting your own models and prompts.",
       },
       {
-        title: "Product counsel for AI features",
+        title: "Product advisory for AI features",
         description:
           "Disclosures, human-in-the-loop design, evaluation and logging requirements, and customer-facing AI terms.",
       },

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AiToolsNav } from "@/components/AiToolsNav";
+
 import { MarkdownView } from "@/components/MarkdownView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,13 +22,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/risk-assessment")({
   head: () => ({
     meta: [
-      { title: "AI Governance Risk Assessment | Venus Law" },
+      { title: "AI Governance Risk Assessment | Venus Consultants" },
       {
         name: "description",
         content:
           "A guided 16-question AI governance assessment that scores your program by domain and returns a structured risk report with prioritized next steps.",
       },
-      { property: "og:title", content: "AI Governance Risk Assessment | Venus Law" },
+      { property: "og:title", content: "AI Governance Risk Assessment | Venus Consultants" },
       {
         property: "og:description",
         content:
@@ -85,7 +85,7 @@ function RiskAssessmentPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <AiToolsNav />
+      
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
@@ -328,7 +328,7 @@ function RiskAssessmentPage() {
 
           <p className="mt-6 text-xs text-muted-foreground">
             This assessment produces general information for planning purposes and is not legal
-            advice. Nothing you enter creates an attorney-client relationship.
+            advice. Nothing you enter creates an consultant-client relationship.
           </p>
         </div>
       </section>

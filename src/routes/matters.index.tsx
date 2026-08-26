@@ -10,17 +10,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/matters/")({
   head: () => ({
     meta: [
-      { title: "Representative Matters | Venus Law" },
+      { title: "Representative Matters | Venus Consultants" },
       {
         name: "description",
         content:
           "Selected engagements in intellectual property, data privacy, and AI governance — the challenge, the approach, and the outcome for each.",
       },
-      { property: "og:title", content: "Representative Matters | Venus Law" },
+      { property: "og:title", content: "Representative Matters | Venus Consultants" },
       {
         property: "og:description",
         content:
-          "Selected IP, data privacy, and AI governance engagements handled by Venus Law, with the approach and outcome for each.",
+          "Selected IP, data privacy, and AI governance engagements handled by Venus Consultants, with the approach and outcome for each.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -54,7 +54,7 @@ function MattersIndex() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
               <span>{matters.length} featured matters</span>
               <span aria-hidden="true">·</span>
-              <span>Three practice areas</span>
+              <span>Three service areas</span>
               <span aria-hidden="true">·</span>
               <span>Outcome-focused counsel</span>
             </div>

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AiToolsNav } from "@/components/AiToolsNav";
+
 import { MarkdownView } from "@/components/MarkdownView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,17 +32,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/policy-generator")({
   head: () => ({
     meta: [
-      { title: "AI & Privacy Policy Draft Generator | Venus Law" },
+      { title: "AI & Privacy Policy Draft Generator | Venus Consultants" },
       {
         name: "description",
         content:
           "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, CCPA and more.",
       },
-      { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus Law" },
+      { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus Consultants" },
       {
         property: "og:description",
         content:
-          "Answer a short set of questions and get a structured policy draft aligned to the standards you select, ready for attorney review.",
+          "Answer a short set of questions and get a structured policy draft aligned to the standards you select, ready for internal and legal review.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -99,7 +99,7 @@ function PolicyGeneratorPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <AiToolsNav />
+      
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">

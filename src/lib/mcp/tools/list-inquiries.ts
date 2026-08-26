@@ -6,12 +6,12 @@ export default defineTool({
   name: "list_inquiries",
   title: "List contact inquiries",
   description:
-    "List contact form inquiries submitted to Venus Law, newest first. Requires an admin account; optionally filter by practice area or a search term matching name, email, company, or message.",
+    "List contact form inquiries submitted to Venus Consultants, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
   inputSchema: {
     practice_area: z
       .string()
       .optional()
-      .describe("Filter to one practice area, e.g. 'Intellectual Property'."),
+      .describe("Filter to one service area, e.g. 'Intellectual Property'."),
     search: z.string().optional().describe("Free-text search over name, email, company, and message."),
     limit: z.number().int().min(1).max(100).optional().describe("Maximum rows to return (default 25)."),
   },
