@@ -35,6 +35,7 @@ import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authen
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
+import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
@@ -175,6 +176,11 @@ const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
   path: '/api/policy-draft',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPromptingSuiteRoute = ApiPromptingSuiteRouteImport.update({
+  id: '/api/prompting-suite',
+  path: '/api/prompting-suite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
   id: '/api/risk-report',
   path: '/api/risk-report',
@@ -238,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -272,6 +279,7 @@ export interface FileRoutesByTo {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -308,6 +316,7 @@ export interface FileRoutesById {
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
+  '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -413,6 +424,7 @@ export interface FileRouteTypes {
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
+    | '/api/prompting-suite'
     | '/api/risk-report'
     | '/matters/$slug'
     | '/tools/$slug'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
+  ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
@@ -640,6 +653,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPolicyDraftRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/prompting-suite': {
+      id: '/api/prompting-suite'
+      path: '/api/prompting-suite'
+      fullPath: '/api/prompting-suite'
+      preLoaderRoute: typeof ApiPromptingSuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/risk-report': {
       id: '/api/risk-report'
       path: '/api/risk-report'
@@ -731,6 +751,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDraftingDraftRoute: ApiDraftingDraftRoute,
   ApiKbAskRoute: ApiKbAskRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
+  ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
