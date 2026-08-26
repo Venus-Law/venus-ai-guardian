@@ -157,7 +157,6 @@ function RiskAssessmentPage() {
                     id="jur"
                     value={jurisdictions}
                     onChange={(event) => setJurisdictions(event.target.value)}
-                    placeholder="US (CA, CO), EU, UK"
                   />
                 </div>
               </div>
