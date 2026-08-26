@@ -51,12 +51,15 @@ export const riskQuestions: RiskQuestion[] = [
     id: "policy",
     section: "Governance & accountability",
     question: "Do you have a written AI policy that employees have acknowledged?",
-    options: maturityOptions(
-      "Yes — published, acknowledged, and reviewed at least annually",
-      "Yes — published, but not acknowledged or reviewed",
-      "Draft or informal guidance only",
-      "No written policy",
-    ),
+    options: [
+      ...maturityOptions(
+        "Yes — published, acknowledged, and reviewed at least annually",
+        "Yes — published, but not acknowledged or reviewed",
+        "Draft or informal guidance only",
+        "No written policy",
+      ),
+      { value: "no-employees", label: "I do not have other employees or contractors", score: 0 },
+    ],
   },
   {
     id: "inventory",
