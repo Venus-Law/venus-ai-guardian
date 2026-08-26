@@ -57,10 +57,10 @@ const TABS: { id: TabId; label: string; icon: typeof Sparkles }[] = [
 
 function PromptingSuitePage() {
   const [activeTab, setActiveTab] = useState<TabId>("tools");
-  const [activeToolId, setActiveToolId] = useState(SUITE_TOOLS[0].id);
+  const [activeToolId, setActiveToolId] = useState(SUITE_TOOLS[0]!.id);
   const [injectedPrompt, setInjectedPrompt] = useState<string | null>(null);
 
-  const activeTool = SUITE_TOOLS.find((tool) => tool.id === activeToolId) ?? SUITE_TOOLS[0];
+  const activeTool = SUITE_TOOLS.find((tool) => tool.id === activeToolId) ?? SUITE_TOOLS[0]!;
 
   const handleUsePrompt = (prompt: string) => {
     setActiveToolId("contract");
@@ -486,7 +486,7 @@ function UseCaseLibrary({ onUsePrompt }: { onUsePrompt: (prompt: string) => void
 function PromptGuide() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
-  const principle = PROMPT_PRINCIPLES[activeIndex];
+  const principle = PROMPT_PRINCIPLES[activeIndex] ?? PROMPT_PRINCIPLES[0]!;
 
   const copy = () => {
     void navigator.clipboard.writeText(principle.example).then(() => {
