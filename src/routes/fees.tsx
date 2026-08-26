@@ -26,13 +26,13 @@ const faqSchema = {
 export const Route = createFileRoute("/fees")({
   head: () => ({
     meta: [
-      { title: "Alternative Fee Structures | Venus Consultants" },
+      { title: "Alternative Fee Structures | Venus Law" },
       {
         name: "description",
         content:
-          "Sample alternative fee arrangements at Venus Consultants — flat fees, monthly subscription counsel, phased fixed fees, capped fees, portfolio fees, and success-based components.",
+          "Sample alternative fee arrangements at Venus Law — flat fees, monthly subscription counsel, phased fixed fees, capped fees, portfolio fees, and success-based components.",
       },
-      { property: "og:title", content: "Alternative Fee Structures | Venus Consultants" },
+      { property: "og:title", content: "Alternative Fee Structures | Venus Law" },
       {
         property: "og:description",
         content:
@@ -161,7 +161,7 @@ function FeesPage() {
               to="/intellectual-property"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-              Explore service areas
+              Explore practice areas
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

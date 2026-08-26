@@ -11,7 +11,7 @@ export default defineMcp({
   title: "Guarded Intellect",
   version: "0.1.0",
   instructions:
-    "Tools for the Venus Consultants site. Use `get_practice_area` and `list_matters` for firm content, and `list_inquiries` / `get_inquiry` to review contact-form submissions (admin accounts only).",
+    "Tools for the Venus Law site. Use `get_practice_area` and `list_matters` for firm content, and `list_inquiries` / `get_inquiry` to review contact-form submissions (admin accounts only).",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

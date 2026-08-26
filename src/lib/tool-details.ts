@@ -343,7 +343,7 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("Charts, Cheatsheets, Prompting, AI Concepts"),
+    slug: toolSlug("In-House Counsel Training Modules"),
     overview: [
       "Short, practical training built for lawyers rather than engineers — what these systems do, where they fail, what may and may not be put into them, and how to review output responsibly.",
       "Each module ends with a comprehension check so completion means something.",
@@ -369,6 +369,36 @@ export const toolDetails: ToolDetail[] = [
         title: "Completion record",
         description: "Trackable evidence of who trained on what and when.",
         example: "Team completion 11/13; two pending as of 30 Jun.",
+      },
+    ],
+  },
+  {
+    slug: toolSlug("AI Program Needs Assessment"),
+    overview: [
+      "A diagnostic of where your AI program actually stands across adoption, governance, risk controls, training, and measurement — and what to do next in priority order.",
+      "The output is a roadmap, not a score for its own sake.",
+    ],
+    inputs: [
+      { title: "Current usage", description: "Which tools are in use, by whom, sanctioned or otherwise." },
+      { title: "Governance artifacts", description: "Policies, registries, and approval processes that exist today." },
+      { title: "Risk posture", description: "Regulatory exposure, data sensitivity, and sector requirements." },
+      { title: "Stakeholder input", description: "Responses from legal, security, IT, and business owners." },
+    ],
+    outputs: [
+      {
+        title: "Maturity profile",
+        description: "Rating per dimension with the evidence behind it.",
+        example: "Governance: developing — policy exists, no model registry or review gate.",
+      },
+      {
+        title: "Gap list",
+        description: "Specific missing controls, ranked by exposure.",
+        example: "No shadow-AI discovery; no vendor AI clause; no incident path for model failures.",
+      },
+      {
+        title: "Roadmap",
+        description: "Sequenced actions with owners and a realistic timeline.",
+        example: "0–30 days: registry and acceptable-use policy. 30–90: vendor terms and training.",
       },
     ],
   },

@@ -99,7 +99,7 @@ export const aiTools: AiTool[] = [
     name: "Matter Intake & Triage",
     category: "Practice Operations",
     summary:
-      "Structured intake summarization that routes new inquiries to the right service area with a scoped estimate.",
+      "Structured intake summarization that routes new inquiries to the right practice area with a scoped estimate.",
     useCases: [
       "Summarize inbound inquiries into an issue statement",
       "Suggest an appropriate alternative fee structure",
@@ -299,7 +299,7 @@ export const promptingSuite = {
   name: "AI Use Case & Prompting Suite",
   summary:
     "A practice-area prompting and use-case suite for in-house attorneys — ready-to-run prompts and workflows tuned to intellectual property, data privacy, and AI governance work, so legal teams get useful first drafts out of their existing AI assistants without starting from a blank page.",
-  href: "https://claude.ai/public/artifacts/2b05548d-49a6-48b0-ac52-8f94895e0f99",
+  href: "https://claude.site/public/artifacts/2b05548d-49a6-48b0-ac52-8f94895e0f99/embed",
   areas: [
     {
       title: "Intellectual property",
@@ -343,8 +343,7 @@ export const thoughtLeadershipWorkflow = {
   name: "Thought Leadership Workflow",
   summary:
     "An end-to-end workflow that turns the firm's legal work and analysis into cleared thought-leadership content — blog posts, social threads, and practice-area briefs — drafted, risk-screened, and routed for attorney sign-off before anything publishes, so the firm builds authority without exposing client confidences or leaking privileged analysis.",
-  href: "https://app.notion.com/p/New-social-post-3bf4b2cc6d6e808bab07c4bdb022a20c?source=copy_link",
-
+  href: "",
   stages: [
     {
       title: "Topic intake",
@@ -364,7 +363,7 @@ export const thoughtLeadershipWorkflow = {
     {
       title: "Claims & risk review",
       description:
-        "Surfaces unsupported assertions, regulatory references, and anything that could be read as legal advice or an consultant-client communication.",
+        "Surfaces unsupported assertions, regulatory references, and anything that could be read as legal advice or an attorney-client communication.",
     },
     {
       title: "Attorney sign-off",
@@ -388,7 +387,7 @@ export const legalEscalationTracker = {
   name: "Legal Escalation Tracker",
   summary:
     "A tracking and routing tool that captures legal escalations as they arise across the business — from inbound incident reports to regulator inquiries and contract disputes — and routes each one to the right owner with a scoped severity, response deadline, and audit trail so nothing material slips through the cracks.",
-  href: "https://escalate-track-now.base44.app/",
+  href: "",
   stages: [
     {
       title: "Intake & capture",
@@ -398,7 +397,7 @@ export const legalEscalationTracker = {
     {
       title: "Severity & SLA routing",
       description:
-        "Classifies each escalation by legal severity and jurisdiction, assigns a response deadline, and routes it to the responsible service area and attorney.",
+        "Classifies each escalation by legal severity and jurisdiction, assigns a response deadline, and routes it to the responsible practice area and attorney.",
     },
     {
       title: "Matter linkage",
@@ -476,7 +475,7 @@ export const roiTool = {
   name: "Legal ROI Calculator",
   summary:
     "A return-on-investment tool that quantifies what structured legal work is actually worth — translating in-house cycle times, outside-counsel spend, and avoided incidents into a defensible ROI number so legal leaders can justify budgets and show where process change pays off.",
-  href: "https://selfsufficiemcycalc.netlify.app/",
+  href: "",
   metrics: [
     {
       title: "Spend baseline",
@@ -520,7 +519,7 @@ export const legalDraftingAssistant = {
   name: "Legal Document Drafting Assistant",
   summary:
     "An AI-assisted drafting assistant that turns an intake brief into a structured first draft of contracts, policies, and governance documents — pulling from the firm's precedent library, applying the right clause standards, and routing every draft to an attorney for review and finalization so the output is a defensible starting point, not a finished product.",
-  href: "/drafting-assistant",
+  href: "",
   steps: [
     {
       title: "Intake brief capture",
@@ -569,7 +568,7 @@ export const teamHandbook = {
     {
       title: "Team & ownership map",
       description:
-        "Documents who owns what — service areas, matter types, vendors, and regulators — so any request lands with the right owner on the first routing, not after a chain of forwards.",
+        "Documents who owns what — practice areas, matter types, vendors, and regulators — so any request lands with the right owner on the first routing, not after a chain of forwards.",
     },
     {
       title: "Intake & triage rules",
@@ -649,10 +648,10 @@ export type TrainingModule = {
 };
 
 export const trainingModules = {
-  name: "Charts, Cheatsheets, Prompting, AI Concepts",
+  name: "In-House Counsel Training Modules",
   summary:
     "A modular training suite that gives in-house lawyers practical, scenario-based instruction on AI tools, privacy, IP, and governance — turning policy and playbooks into working knowledge through short, role-targeted modules with comprehension checks and completion records legal can point to as evidence of a trained team.",
-  href: "https://docs.google.com/document/d/13MC37-AoDGIOvdRoNTYYq2vfI_xf4pxJD_zyKU2DjKs/view?usp=sharing",
+  href: "",
   modules: [
     {
       title: "AI tool fundamentals",
@@ -794,7 +793,7 @@ export const dailyTaskAutomations = {
     {
       title: "Latest-issues briefing",
       description:
-        "Surfaces new developments affecting the team's docket: regulatory updates, breaking client news, vendor changes, and items routed to legal overnight — grouped by service area with the source linked so nothing time-sensitive waits for someone to notice it.",
+        "Surfaces new developments affecting the team's docket: regulatory updates, breaking client news, vendor changes, and items routed to legal overnight — grouped by practice area with the source linked so nothing time-sensitive waits for someone to notice it.",
     },
     {
       title: "Upcoming-deadlines digest",

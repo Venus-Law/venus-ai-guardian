@@ -28,10 +28,10 @@ export const feeStructures: FeeStructure[] = [
   },
   {
     slug: "monthly-subscription",
-    name: "Monthly Advisory Subscription",
+    name: "Monthly Subscription Counsel",
     tagline: "A recurring monthly fee for ongoing access and a set volume of work.",
     bestFor:
-      "Companies that need steady advisory support — contract review, product questions, privacy triage — without hiring in-house or watching the clock.",
+      "Companies that need steady counsel — contract review, product questions, privacy triage — without hiring in-house or watching the clock.",
     howItWorks:
       "A fixed monthly fee covers an agreed scope: a defined number of matters or hours, response-time commitments, and standing availability for questions. Reviewed quarterly and adjusted as the volume shifts.",
     includes: [

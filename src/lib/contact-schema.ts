@@ -11,7 +11,7 @@ export const contactFormSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100, "Name is too long"),
   email: z.string().trim().email("Enter a valid email address").max(255, "Email is too long"),
   company: z.string().trim().max(150, "Company name is too long").optional().or(z.literal("")),
-  practiceArea: z.enum(practiceAreaOptions, { message: "Select a service area" }),
+  practiceArea: z.enum(practiceAreaOptions, { message: "Select a practice area" }),
   message: z
     .string()
     .trim()

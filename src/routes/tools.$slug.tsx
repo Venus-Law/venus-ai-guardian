@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-
+import { AiToolsNav } from "@/components/AiToolsNav";
 import { getToolSection } from "@/lib/tool-sections";
 import { getToolDetail } from "@/lib/tool-details";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
@@ -16,10 +16,10 @@ export const Route = createFileRoute("/tools/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Tool not found | Venus Consultants" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Tool not found | Venus Law" }, { name: "robots", content: "noindex" }] };
     }
     const { section } = loaderData;
-    const title = `${section.name} | Venus Consultants`;
+    const title = `${section.name} | Venus Law`;
     return {
       meta: [
         { title },
@@ -40,6 +40,7 @@ function ToolNotFound() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      <AiToolsNav />
       <div className="mx-auto max-w-3xl px-4 py-32 text-center sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-semibold text-foreground">We couldn’t find that tool.</h1>
         <p className="mt-4 text-muted-foreground">It may have been renamed or moved.</p>
@@ -61,7 +62,7 @@ function ToolDetailPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
+      <AiToolsNav />
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
@@ -84,15 +85,15 @@ function ToolDetailPage() {
               <a
                 href={section.href}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
               >
                 Open the tool
                 <ArrowRight className="h-4 w-4" />
               </a>
             ) : (
-              <p className="inline-flex items-center rounded-md bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-inset ring-primary-foreground/30">
-                Coming soon
+              <p className="inline-flex items-center rounded-md border border-dashed border-primary-foreground/40 px-6 py-3 text-sm font-medium text-primary-foreground/70">
+                Link pending
               </p>
             )}
           </div>
@@ -157,7 +158,7 @@ function ToolDetailPage() {
               <div className="max-w-2xl">
                 <h2 className="font-display text-2xl font-semibold text-foreground">What you get back</h2>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Representative outputs, with illustrative examples. Every output is reviewed by a qualified professional before it
+                  Representative outputs, with illustrative examples. Every output is reviewed by an attorney before it
                   is relied on.
                 </p>
               </div>

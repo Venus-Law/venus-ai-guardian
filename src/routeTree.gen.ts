@@ -17,23 +17,19 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
-import { Route as DraftingAssistantRouteImport } from './routes/drafting-assistant'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as McpRouteImport } from './routes/mcp'
-import { Route as NeedsAssessmentRouteImport } from './routes/needs-assessment'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ThirdPartyToolsRouteImport } from './routes/third-party-tools'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
-import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
@@ -83,11 +79,6 @@ const DataPrivacyRoute = DataPrivacyRouteImport.update({
   path: '/data-privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DraftingAssistantRoute = DraftingAssistantRouteImport.update({
-  id: '/drafting-assistant',
-  path: '/drafting-assistant',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FeesRoute = FeesRouteImport.update({
   id: '/fees',
   path: '/fees',
@@ -106,11 +97,6 @@ const KnowledgeRoute = KnowledgeRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NeedsAssessmentRoute = NeedsAssessmentRouteImport.update({
-  id: '/needs-assessment',
-  path: '/needs-assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
@@ -138,11 +124,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThirdPartyToolsRoute = ThirdPartyToolsRouteImport.update({
-  id: '/third-party-tools',
-  path: '/third-party-tools',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
@@ -166,11 +147,6 @@ const AuthenticatedKnowledgeBaseRoute =
     path: '/knowledge-base',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const ApiDraftingDraftRoute = ApiDraftingDraftRouteImport.update({
-  id: '/api/drafting-draft',
-  path: '/api/drafting-draft',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiKbAskRoute = ApiKbAskRouteImport.update({
   id: '/api/kb-ask',
   path: '/api/kb-ask',
@@ -226,23 +202,19 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
-  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
-  '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
-  '/third-party-tools': typeof ThirdPartyToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
-  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -261,23 +233,19 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
-  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
-  '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
-  '/third-party-tools': typeof ThirdPartyToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
-  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -298,23 +266,19 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/data-privacy': typeof DataPrivacyRoute
-  '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/mcp': typeof McpRoute
-  '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
-  '/third-party-tools': typeof ThirdPartyToolsRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
-  '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -335,23 +299,19 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
-    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
     | '/mcp'
-    | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
     | '/risk-assessment'
     | '/search'
     | '/terms'
-    | '/third-party-tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
-    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -370,23 +330,19 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
-    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
     | '/mcp'
-    | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
     | '/risk-assessment'
     | '/search'
     | '/terms'
-    | '/third-party-tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
-    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -406,23 +362,19 @@ export interface FileRouteTypes {
     | '/connect'
     | '/cookie-policy'
     | '/data-privacy'
-    | '/drafting-assistant'
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
     | '/mcp'
-    | '/needs-assessment'
     | '/policy-generator'
     | '/privacy'
     | '/risk-assessment'
     | '/search'
     | '/terms'
-    | '/third-party-tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/_authenticated/knowledge-base'
-    | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/policy-draft'
     | '/api/risk-report'
@@ -443,21 +395,17 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   DataPrivacyRoute: typeof DataPrivacyRoute
-  DraftingAssistantRoute: typeof DraftingAssistantRoute
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
   McpRoute: typeof McpRoute
-  NeedsAssessmentRoute: typeof NeedsAssessmentRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   PrivacyRoute: typeof PrivacyRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
-  ThirdPartyToolsRoute: typeof ThirdPartyToolsRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
@@ -527,13 +475,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/drafting-assistant': {
-      id: '/drafting-assistant'
-      path: '/drafting-assistant'
-      fullPath: '/drafting-assistant'
-      preLoaderRoute: typeof DraftingAssistantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/fees': {
       id: '/fees'
       path: '/fees'
@@ -560,13 +501,6 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/needs-assessment': {
-      id: '/needs-assessment'
-      path: '/needs-assessment'
-      fullPath: '/needs-assessment'
-      preLoaderRoute: typeof NeedsAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/policy-generator': {
@@ -604,13 +538,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/third-party-tools': {
-      id: '/third-party-tools'
-      path: '/third-party-tools'
-      fullPath: '/third-party-tools'
-      preLoaderRoute: typeof ThirdPartyToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/.mcp/list-tools': {
       id: '/.mcp/list-tools'
       path: '/.mcp/list-tools'
@@ -638,13 +565,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/knowledge-base'
       preLoaderRoute: typeof AuthenticatedKnowledgeBaseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/api/drafting-draft': {
-      id: '/api/drafting-draft'
-      path: '/api/drafting-draft'
-      fullPath: '/api/drafting-draft'
-      preLoaderRoute: typeof ApiDraftingDraftRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/kb-ask': {
       id: '/api/kb-ask'
@@ -734,22 +654,18 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   DataPrivacyRoute: DataPrivacyRoute,
-  DraftingAssistantRoute: DraftingAssistantRoute,
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
   McpRoute: McpRoute,
-  NeedsAssessmentRoute: NeedsAssessmentRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
   PrivacyRoute: PrivacyRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
-  ThirdPartyToolsRoute: ThirdPartyToolsRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  ApiDraftingDraftRoute: ApiDraftingDraftRoute,
   ApiKbAskRoute: ApiKbAskRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,

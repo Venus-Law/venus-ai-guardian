@@ -9,17 +9,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Connect an AI Assistant | Venus Consultants" },
+      { title: "Connect an AI Assistant | Venus Law" },
       {
         name: "description",
         content:
-          "Connect ChatGPT, Claude, or Claude Code to the Venus Consultants MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
+          "Connect ChatGPT, Claude, or Claude Code to the Venus Law MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
       },
-      { property: "og:title", content: "Connect an AI Assistant | Venus Consultants" },
+      { property: "og:title", content: "Connect an AI Assistant | Venus Law" },
       {
         property: "og:description",
         content:
-          "Connect ChatGPT, Claude, or Claude Code to the Venus Consultants MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
+          "Connect ChatGPT, Claude, or Claude Code to the Venus Law MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/connect")({
   component: ConnectPage,
 });
 
-const APP_NAME = "Venus Consultants";
+const APP_NAME = "Venus Law";
 const APP_SLUG = "venus-law";
 
 function useMcpUrl() {
@@ -116,10 +116,10 @@ function ConnectPage() {
               Agent Integrations
             </p>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl">
-              Connect an AI assistant to Venus Consultants
+              Connect an AI assistant to Venus Law
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-primary-foreground/80">
-              Venus Consultants exposes a Model Context Protocol (MCP) server that lets ChatGPT, Claude, and
+              Venus Law exposes a Model Context Protocol (MCP) server that lets ChatGPT, Claude, and
               other AI assistants read firm inquiries, representative matters, and practice-area
               guidance. Copy the server URL below, paste it into your assistant, and you're ready
               to go.
@@ -274,7 +274,7 @@ function ConnectPage() {
             Refresh after the app changes
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            A connected assistant caches the tool list, so after Venus Consultants ships updates you'll
+            A connected assistant caches the tool list, so after Venus Law ships updates you'll
             need to refresh the connection to get the latest tools.
           </p>
 
@@ -336,7 +336,7 @@ function ConnectPage() {
             What your assistant can do
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Once connected, your assistant can ask Venus Consultants to retrieve firm inquiries, browse
+            Once connected, your assistant can ask Venus Law to retrieve firm inquiries, browse
             representative matters, and pull practice-area guidance — useful for research,
             triage, and client intake support.
           </p>
@@ -346,7 +346,7 @@ function ConnectPage() {
               hash="contact"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Contact Venus Consultants
+              Contact Venus Law
               <ExternalLink className="h-4 w-4" />
             </Link>
           </div>

@@ -141,7 +141,7 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
           </Accordion>
 
           <p className="mt-8 text-sm text-muted-foreground">
-            This page is general information, not legal advice or legal representation. For guidance on your situation,{" "}
+            This page is general information, not legal advice. For guidance on your situation,{" "}
             <a href="#inquiry" className="font-medium text-primary underline underline-offset-4">
               get in touch
             </a>
@@ -150,11 +150,11 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
         </div>
       </section>
 
-      {/* Related service areas */}
+      {/* Related practice areas */}
       <section className="border-t border-border bg-secondary/50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Related service areas
+            Related practice areas
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {others.map((page) => (

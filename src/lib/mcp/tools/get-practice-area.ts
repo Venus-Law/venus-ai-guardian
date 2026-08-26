@@ -4,14 +4,14 @@ import { practiceAreaPages } from "@/lib/practice-areas";
 
 export default defineTool({
   name: "get_practice_area",
-  title: "Get service area details",
+  title: "Get practice area details",
   description:
-    "Get Venus Consultants practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+    "Get Venus Law practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all practice areas.",
   inputSchema: {
     slug: z
       .enum(["/intellectual-property", "/data-privacy", "/ai-governance"])
       .optional()
-      .describe("Practice area route slug. Omit to return all service areas."),
+      .describe("Practice area route slug. Omit to return all practice areas."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ slug }) => {

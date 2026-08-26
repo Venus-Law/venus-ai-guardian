@@ -13,17 +13,17 @@ export const Route = createFileRoute("/search")({
   }),
   head: () => ({
     meta: [
-      { title: "Search | Venus Consultants" },
+      { title: "Search | Venus Law" },
       {
         name: "description",
         content:
-          "Search Venus Consultants tools, policy generators, service areas, representative matters, and fee structures from one place.",
+          "Search Venus Law tools, policy generators, practice areas, representative matters, and fee structures from one place.",
       },
-      { property: "og:title", content: "Search | Venus Consultants" },
+      { property: "og:title", content: "Search | Venus Law" },
       {
         property: "og:description",
         content:
-          "Find the right Venus Consultants tool, service area, matter, or fee structure in a single search.",
+          "Find the right Venus Law tool, practice area, matter, or fee structure in a single search.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://venus-ai-guardian.lovable.app/search" },
@@ -65,10 +65,10 @@ function SearchPage() {
               Site Search
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Search Venus Consultants
+              Search Venus Law
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Tools, policy generators, service areas, representative matters, and fee structures — all searchable
+              Tools, policy generators, practice areas, representative matters, and fee structures — all searchable
               from here.
             </p>
 

@@ -11,7 +11,7 @@ export function Footer() {
             <Link to="/" className="inline-block">
               <img
                 src={logo.url}
-                alt="Venus Consultants"
+                alt="Venus Law"
                 width={182}
                 height={384}
                 loading="lazy"
@@ -20,13 +20,13 @@ export function Footer() {
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Consulting and technical advisory for intellectual property, data privacy, and AI governance and deployment.
+              Strategic counsel for intellectual property, data privacy, and artificial intelligence governance.
             </p>
           </div>
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
-              Service Areas
+              Practice Areas
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
@@ -119,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Venus AI and Data Protection Legal Consultants, LLC. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Venus Law. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-foreground">
               Privacy Policy

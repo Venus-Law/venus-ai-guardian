@@ -19,7 +19,7 @@
       {
         "name": "list_inquiries",
         "title": "List contact inquiries",
-        "description": "List contact form inquiries submitted to Venus Consultants, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
+        "description": "List contact form inquiries submitted to Venus Law, newest first. Requires an admin account; optionally filter by practice area or a search term matching name, email, company, or message.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -30,7 +30,7 @@
           "properties": {
             "practice_area": {
               "type": "string",
-              "description": "Filter to one service area, e.g. 'Intellectual Property'."
+              "description": "Filter to one practice area, e.g. 'Intellectual Property'."
             },
             "search": {
               "type": "string",
@@ -51,7 +51,7 @@
       {
         "name": "get_inquiry",
         "title": "Get contact inquiry",
-        "description": "Fetch a single Venus Consultants contact inquiry by its id. Requires an admin account.",
+        "description": "Fetch a single Venus Law contact inquiry by its id. Requires an admin account.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -77,7 +77,7 @@
       {
         "name": "list_matters",
         "title": "List representative matters",
-        "description": "List Venus Consultants's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
+        "description": "List Venus Law's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -98,8 +98,8 @@
       },
       {
         "name": "get_practice_area",
-        "title": "Get service area details",
-        "description": "Get Venus Consultants practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+        "title": "Get practice area details",
+        "description": "Get Venus Law practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all practice areas.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -115,7 +115,7 @@
                 "/data-privacy",
                 "/ai-governance"
               ],
-              "description": "Practice area route slug. Omit to return all service areas."
+              "description": "Practice area route slug. Omit to return all practice areas."
             }
           },
           "additionalProperties": false,

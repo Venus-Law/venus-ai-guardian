@@ -4,24 +4,24 @@ import { ArrowRight, Search } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-
+import { AiToolsNav } from "@/components/AiToolsNav";
 import { toolSections } from "@/lib/tool-sections";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
-      { title: "Tool Directory | Venus Consultants" },
+      { title: "Tool Directory | Venus Law" },
       {
         name: "description",
         content:
-          "Every Venus Consultants tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
+          "Every Venus Law tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
       },
-      { property: "og:title", content: "Tool Directory | Venus Consultants" },
+      { property: "og:title", content: "Tool Directory | Venus Law" },
       {
         property: "og:description",
         content:
-          "A single directory of the Venus Consultants legal AI tools, with a short summary and an open link for each one.",
+          "A single directory of the Venus Law legal AI tools, with a short summary and an open link for each one.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -53,7 +53,7 @@ function ToolsDirectoryPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
+      <AiToolsNav />
 
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
@@ -62,7 +62,7 @@ function ToolsDirectoryPage() {
               Tool Directory
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              You need solutions. We can customize tools like these and work with you to find the best possible AI strategy.
+              Every tool, one page.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               The playbooks, suites, analyzers, and workflows we build for in-house teams — each with what it covers and
@@ -123,15 +123,15 @@ function ToolsDirectoryPage() {
                     <a
                       href={tool.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noreferrer"
                       className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       Open the tool
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   ) : (
-                    <p className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
-                      Coming soon
+                    <p className="inline-flex items-center rounded-md border border-dashed border-border bg-secondary/40 px-5 py-2.5 text-sm font-medium text-muted-foreground">
+                      Link pending
                     </p>
                   )}
                 </div>
