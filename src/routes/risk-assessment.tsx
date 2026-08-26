@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
