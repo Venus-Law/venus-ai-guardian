@@ -131,6 +131,50 @@ function AiToolsPage() {
         </div>
       </section>
 
+      <section id="third-party-tools" className="border-t border-border bg-secondary/40 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            Resources
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Third Party Tools Overview
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            A living reference of the third-party AI, privacy, and governance
+            tools we evaluate and reference across our advisory engagements.
+          </p>
+
+          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <iframe
+              src={THIRD_PARTY_TOOLS_DOC_URL}
+              title="Third Party Tools Overview"
+              className="h-[80vh] w-full"
+              loading="lazy"
+            />
+          </div>
+          <div className="mt-4 flex justify-end">
+            <a
+              href="https://docs.google.com/document/d/e/2PACX-1vQQ8fOUhykGJR_KYoCZe4hIrbx1jwFFGzuFjCswtRm7bWyfBWfty570dAECGP4kvyUA6uFz3yc-Yg5Q/pub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:underline"
+            >
+              View full document
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            The overview above is published as a shared document and may be
+            updated as new tools are evaluated. For tailored recommendations
+            tied to your program,{" "}
+            <Link to="/" hash="contact" className="font-semibold text-primary hover:underline">
+              schedule a consultation
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
