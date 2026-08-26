@@ -226,7 +226,7 @@ function Index() {
           </div>
 
           {/* AI Program Assessment engagement */}
-          <div className="mt-6 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
+          <div className="mt-16 sm:mt-24 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-2xl">
                 <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
