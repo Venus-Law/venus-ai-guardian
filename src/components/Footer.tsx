@@ -132,6 +132,10 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        <p className="mt-8 max-w-4xl text-xs leading-relaxed text-muted-foreground/80">
+          The information posted on this site does not constitute legal advice, including the work performed by our expert consultants. Please consult with our legal partners or your own counsel if you require the services of an attorney.
+        </p>
       </div>
     </footer>
   );
