@@ -84,12 +84,20 @@ export const riskQuestions: RiskQuestion[] = [
     id: "intake",
     section: "Inventory & intake",
     question: "Is there a required intake and approval step before a new AI use goes live?",
-    options: maturityOptions(
-      "Yes — mandatory intake with documented risk tiering and sign-off",
-      "Yes — intake exists but approval is inconsistent",
-      "Only for large purchases",
-      "No intake process",
-    ),
+    options: [
+      ...maturityOptions(
+        "Yes — mandatory intake with documented risk tiering and sign-off",
+        "Yes — intake exists but approval is inconsistent",
+        "Only for large purchases",
+        "No intake process",
+      ),
+      {
+        value: "sole-practitioner-due-diligence",
+        label:
+          "Yes, I conduct my own due diligence before I use new AI for professional purposes.",
+        score: 1,
+      },
+    ],
   },
   {
     id: "shadow-ai",
