@@ -75,7 +75,7 @@ function JurisdictionTagInput({ id, value, onChange }: JurisdictionTagInputProps
     onChange(value.filter((existing) => existing !== tag));
   };
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" || event.key === ",") {
       event.preventDefault();
       add(draft);
