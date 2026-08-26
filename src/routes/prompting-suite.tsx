@@ -204,19 +204,7 @@ function PromptingSuitePage() {
 
       <section className="border-t border-border bg-secondary/30 py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm italic text-muted-foreground">
-            Use case library and prompting principles adapted from{" "}
-            <strong className="not-italic text-foreground">The L Suite</strong> · "Mastering AI Legal Prompts: Best
-            Practices & Examples" · August 2025. Panelists: Alex Rindels (GC, Jasper) · Jason Sitomer (GC, TIFIN).{" "}
-            <a
-              href="https://www.lsuite.co"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-primary hover:underline"
-            >
-              lsuite.co ↗
-            </a>
-          </p>
+          <p className="text-sm italic text-muted-foreground">{"\n"}</p>
         </div>
       </section>
 
