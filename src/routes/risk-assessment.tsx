@@ -80,7 +80,8 @@ function JurisdictionTagInput({ id, value, onChange }: JurisdictionTagInputProps
       event.preventDefault();
       add(draft);
     } else if (event.key === "Backspace" && !draft && value.length > 0) {
-      remove(value[value.length - 1]);
+      const last = value[value.length - 1];
+      if (last) remove(last);
     }
   };
 
