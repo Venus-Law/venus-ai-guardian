@@ -103,12 +103,20 @@ export const riskQuestions: RiskQuestion[] = [
     id: "shadow-ai",
     section: "Inventory & intake",
     question: "How well do you control unapproved (\u201cshadow\u201d) AI tool use?",
-    options: maturityOptions(
-      "Approved-tool list plus technical controls and monitoring",
-      "Approved-tool list with periodic checks",
-      "Guidance only, no enforcement",
-      "Unknown — employees use what they want",
-    ),
+    options: [
+      ...maturityOptions(
+        "Approved-tool list plus technical controls and monitoring",
+        "Approved-tool list with periodic checks",
+        "Guidance only, no enforcement",
+        "Unknown — employees use what they want",
+      ),
+      {
+        value: "sole-practitioner-approved-tools",
+        label:
+          "As a sole practitioner, I only use tools approved by my clients or those for which I have enterprise or business terms in place that restrict how data may be collected or processed by third parties.",
+        score: 0,
+      },
+    ],
   },
   {
     id: "training-data",
