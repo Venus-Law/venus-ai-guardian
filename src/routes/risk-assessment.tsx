@@ -404,6 +404,21 @@ function RiskAssessmentPage() {
                 </Button>
               )}
             </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-2 text-xs">
+              {["Your organization", ...steps, "Report"].map((label, index) => (
+                <span
+                  key={label}
+                  className={`rounded-full border px-3 py-1 ${
+                    index === step
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
