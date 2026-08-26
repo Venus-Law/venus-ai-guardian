@@ -170,7 +170,7 @@ export const riskQuestions: RiskQuestion[] = [
       "Yes — standard AI terms in a negotiated fallback playbook",
       "Yes — negotiated case by case",
       "Only in some contracts",
-      "Not addressed",
+      "Not addressed/unsure",
     ),
   },
   {
