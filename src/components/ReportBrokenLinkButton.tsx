@@ -7,8 +7,8 @@ import { reportBrokenLink } from "@/lib/broken-link.functions";
 
 type ReportBrokenLinkButtonProps = {
   toolName: string;
-  href?: string;
-  className?: string;
+  href?: string | undefined;
+  className?: string | undefined;
 };
 
 /**
