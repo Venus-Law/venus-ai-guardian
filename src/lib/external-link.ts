@@ -1,7 +1,14 @@
 /**
- * Utilities for validating and probing external tool links (e.g. Perplexity
- * computer pages) so the UI can show a graceful fallback when a link is
- * missing, malformed, or unreachable.
+ * Utilities for validating external tool links (e.g. Perplexity computer
+ * pages) so the UI can show a graceful fallback when a link is missing or
+ * malformed.
+ *
+ * Note: a live reachability probe for a third-party HTML page is not reliable
+ * from our origin — cross-origin `no-cors` requests to hosts that send
+ * restrictive response headers (e.g. Perplexity) are blocked by the browser
+ * even when the page is fine, producing false negatives, and an opaque
+ * success cannot distinguish a 200 from a 404. So we validate the URL shape
+ * and surface a user-facing helper for the "fails to load" case instead.
  */
 
 /** A non-empty https URL with a resolvable hostname. */
@@ -12,36 +19,5 @@ export function isValidExternalUrl(href?: string): boolean {
     return Boolean(url.hostname);
   } catch {
     return false;
-  }
-}
-
-/**
- * Best-effort reachability probe for an external URL.
- *
- * Uses a `no-cors` request so it works against third-party hosts that do not
- * send CORS headers. A resolved (opaque) response means the host answered;
- * a network error or timeout means the link is unreachable. A 404 on a
- * cross-origin page still resolves opaquely, so this catches host/network
- * failures rather than per-page errors — the UI treats an unreachable host
- * as "link not responding" and offers a fallback.
- */
-export async function probeExternalUrl(
-  href: string,
-  timeoutMs = 6000,
-): Promise<boolean> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    await fetch(href, {
-      method: "GET",
-      mode: "no-cors",
-      cache: "no-store",
-      signal: controller.signal,
-    });
-    return true;
-  } catch {
-    return false;
-  } finally {
-    clearTimeout(timer);
   }
 }
