@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ChevronDown,
   ClipboardCopy,
+  Download,
   Loader2,
   Scale,
 } from "lucide-react";
@@ -11,6 +12,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { downloadMarketingReviewPdf } from "@/lib/marketing-review-pdf";
 
 export const Route = createFileRoute("/marketing-review")({
   head: () => ({
