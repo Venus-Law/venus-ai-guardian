@@ -29,6 +29,7 @@ import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VendorAssessmentRouteImport } from './routes/vendor-assessment'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -38,6 +39,7 @@ import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
+import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -144,6 +146,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VendorAssessmentRoute = VendorAssessmentRouteImport.update({
+  id: '/vendor-assessment',
+  path: '/vendor-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
@@ -190,6 +197,11 @@ const ApiPromptingSuiteRoute = ApiPromptingSuiteRouteImport.update({
 const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
   id: '/api/risk-report',
   path: '/api/risk-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVendorReportRoute = ApiVendorReportRouteImport.update({
+  id: '/api/vendor-report',
+  path: '/api/vendor-report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
@@ -244,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -253,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -280,6 +294,7 @@ export interface FileRoutesByTo {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -289,6 +304,7 @@ export interface FileRoutesByTo {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
@@ -318,6 +334,7 @@ export interface FileRoutesById {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -327,6 +344,7 @@ export interface FileRoutesById {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -356,6 +374,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -365,6 +384,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -392,6 +412,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -401,6 +422,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters'
@@ -429,6 +451,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -438,6 +461,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -467,6 +491,7 @@ export interface RootRouteChildren {
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
+  VendorAssessmentRoute: typeof VendorAssessmentRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
@@ -474,6 +499,7 @@ export interface RootRouteChildren {
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
+  ApiVendorReportRoute: typeof ApiVendorReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
@@ -624,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vendor-assessment': {
+      id: '/vendor-assessment'
+      path: '/vendor-assessment'
+      fullPath: '/vendor-assessment'
+      preLoaderRoute: typeof VendorAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.mcp/list-tools': {
       id: '/.mcp/list-tools'
       path: '/.mcp/list-tools'
@@ -685,6 +718,13 @@ declare module '@tanstack/react-router' {
       path: '/api/risk-report'
       fullPath: '/api/risk-report'
       preLoaderRoute: typeof ApiRiskReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vendor-report': {
+      id: '/api/vendor-report'
+      path: '/api/vendor-report'
+      fullPath: '/api/vendor-report'
+      preLoaderRoute: typeof ApiVendorReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/matters/': {
@@ -766,6 +806,7 @@ const rootRouteChildren: RootRouteChildren = {
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
+  VendorAssessmentRoute: VendorAssessmentRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
@@ -774,6 +815,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
+  ApiVendorReportRoute: ApiVendorReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
