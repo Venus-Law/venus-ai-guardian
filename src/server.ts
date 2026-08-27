@@ -44,13 +44,33 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// A canceled navigation (user navigates away, reload, closed tab) aborts the
+// request mid-render. That is not an application failure: never log it and
+// never render the 500 error page, which would blank an otherwise fine page.
+function isAbortError(error: unknown): boolean {
+  if (error == null || typeof error !== "object") return false;
+  const e = error as { name?: string; code?: string; message?: string };
+  return (
+    e.name === "AbortError" ||
+    e.code === "ECONNRESET" ||
+    e.code === "ABORT_ERR" ||
+    e.message === "aborted" ||
+    e.message === "The operation was aborted." ||
+    e.message === "The user aborted a request."
+  );
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
+      if (request.signal?.aborted) return new Response(null, { status: 499 });
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
+      if (isAbortError(error) || request.signal?.aborted) {
+        return new Response(null, { status: 499 });
+      }
       console.error(error);
       return new Response(renderErrorPage(), {
         status: 500,
