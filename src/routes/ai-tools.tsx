@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-import { gcToolRows, gcToolCaveats } from "@/lib/gc-tool-table";
+
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const THIRD_PARTY_TOOLS_DOC_URL =
@@ -57,62 +57,7 @@ function AiToolsPage() {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
-            <table className="w-full min-w-[64rem] border-collapse text-left text-sm">
-              <caption className="sr-only">AI tools and models for in-house general counsel</caption>
-              <thead>
-                <tr className="bg-secondary/60">
-                  {["Tool / Model", "Category", "Key capabilities", "Best use cases for in-house GCs", "Vendor / access note"].map(
-                    (heading) => (
-                      <th
-                        key={heading}
-                        scope="col"
-                        className="border-b border-border px-5 py-4 font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                      >
-                        {heading}
-                      </th>
-                    ),
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {gcToolRows.map((row) => (
-                  <tr key={row.tool} className="align-top even:bg-secondary/20">
-                    <th
-                      scope="row"
-                      className="border-b border-border px-5 py-5 text-left font-display text-base font-semibold text-card-foreground"
-                    >
-                      {row.tool}
-                    </th>
-                    <td className="border-b border-border px-5 py-5 text-muted-foreground">{row.category}</td>
-                    <td className="border-b border-border px-5 py-5 leading-relaxed text-muted-foreground">
-                      {row.capabilities}
-                    </td>
-                    <td className="border-b border-border px-5 py-5 leading-relaxed text-muted-foreground">
-                      {row.useCases}
-                    </td>
-                    <td className="border-b border-border px-5 py-5 leading-relaxed text-muted-foreground">
-                      {row.vendorNote}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-12 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Notes and caveats</h2>
-            <ul className="mt-5 space-y-3 text-muted-foreground">
-              {gcToolCaveats.map((note) => (
-                <li key={note} className="flex gap-3 leading-relaxed">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-12 flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link
               to="/tools"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
