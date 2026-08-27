@@ -211,7 +211,7 @@ export const legalDevNotifier = {
   name: "Legal Development Notification Tool",
   summary:
     "A monitoring and alerting tool that tracks regulatory, statutory, and case-law developments across intellectual property, data privacy, and AI governance — and pushes curated, practice-area-specific notifications so nothing material slips past counsel.",
-  href: "https://sentry-5nenck97a-micah-s-playground.vercel.app/",
+  href: "https://www.perplexity.ai/computer/a/f8d9d7f0-e274-4a40-a167-88b01a9178a9",
   features: [
     {
       title: "Targeted monitoring",
