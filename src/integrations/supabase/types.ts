@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      broken_link_reports: {
+        Row: {
+          created_at: string
+          id: string
+          note: string | null
+          page_url: string
+          reported_url: string | null
+          status: string
+          tool_name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          note?: string | null
+          page_url: string
+          reported_url?: string | null
+          status?: string
+          tool_name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string | null
+          page_url?: string
+          reported_url?: string | null
+          status?: string
+          tool_name?: string
+        }
+        Relationships: []
+      }
       contact_inquiries: {
         Row: {
           company: string | null
