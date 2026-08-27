@@ -279,8 +279,8 @@ function buildGuidance(materialType: string) {
 }
 
 function MarketingReviewPage() {
-  const [materialType, setMaterialType] = useState(MATERIAL_TYPES[0]);
-  const [jurisdiction, setJurisdiction] = useState(JURISDICTIONS[0]);
+  const [materialType, setMaterialType] = useState<string>("Ad Copy");
+  const [jurisdiction, setJurisdiction] = useState<string>("US Federal (FTC)");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -379,13 +379,7 @@ function MarketingReviewPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { name: "AI Tools", path: "/ai-tools" },
-            { name: "Tool Directory", path: "/tools" },
-            { name: "Marketing Legal Review", path: "/marketing-review" },
-          ]}
-        />
+        <Breadcrumbs />
       </div>
 
       <section className="py-10 sm:py-14">

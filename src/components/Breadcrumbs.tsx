@@ -14,6 +14,7 @@ const groupOf: Record<string, { label: string; to: string }> = {
   "/policy-generator": { label: "AI Tools", to: "/tools" },
   "/risk-assessment": { label: "AI Tools", to: "/tools" },
   "/knowledge": { label: "AI Tools", to: "/tools" },
+  "/marketing-review": { label: "AI Tools", to: "/tools" },
   "/ai-tools": { label: "Firm", to: "/ai-tools" },
   "/matters": { label: "Firm", to: "/ai-tools" },
   "/fees": { label: "Firm", to: "/ai-tools" },
