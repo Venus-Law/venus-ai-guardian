@@ -343,7 +343,7 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("Specialized Legal AI vs. Generic Models"),
+    slug: toolSlug("The AI Landscape for Legal Professionals"),
     overview: [
       "A decision guide for when a purpose-built legal tool earns its cost and when a general model is the right answer — judged on grounding, confidentiality posture, workflow fit, and reviewability.",
       "It saves teams from buying a platform for a task a general model handles, and from using a general model where citations must hold up.",
