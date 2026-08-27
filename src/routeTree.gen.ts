@@ -21,6 +21,7 @@ import { Route as DraftingAssistantRouteImport } from './routes/drafting-assista
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
+import { Route as MarketingReviewRouteImport } from './routes/marketing-review'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NeedsAssessmentRouteImport } from './routes/needs-assessment'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
@@ -105,6 +106,11 @@ const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
 const KnowledgeRoute = KnowledgeRouteImport.update({
   id: '/knowledge',
   path: '/knowledge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingReviewRoute = MarketingReviewRouteImport.update({
+  id: '/marketing-review',
+  path: '/marketing-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -254,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
+  '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
@@ -293,6 +300,7 @@ export interface FileRoutesByTo {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
+  '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
@@ -334,6 +342,7 @@ export interface FileRoutesById {
   '/fees': typeof FeesRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
+  '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
   '/policy-generator': typeof PolicyGeneratorRoute
@@ -375,6 +384,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
+    | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
     | '/policy-generator'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
+    | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
     | '/policy-generator'
@@ -454,6 +465,7 @@ export interface FileRouteTypes {
     | '/fees'
     | '/intellectual-property'
     | '/knowledge'
+    | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
     | '/policy-generator'
@@ -495,6 +507,7 @@ export interface RootRouteChildren {
   FeesRoute: typeof FeesRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
+  MarketingReviewRoute: typeof MarketingReviewRoute
   McpRoute: typeof McpRoute
   NeedsAssessmentRoute: typeof NeedsAssessmentRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
@@ -605,6 +618,13 @@ declare module '@tanstack/react-router' {
       path: '/knowledge'
       fullPath: '/knowledge'
       preLoaderRoute: typeof KnowledgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing-review': {
+      id: '/marketing-review'
+      path: '/marketing-review'
+      fullPath: '/marketing-review'
+      preLoaderRoute: typeof MarketingReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -818,6 +838,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeesRoute: FeesRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
+  MarketingReviewRoute: MarketingReviewRoute,
   McpRoute: McpRoute,
   NeedsAssessmentRoute: NeedsAssessmentRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,

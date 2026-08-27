@@ -255,7 +255,7 @@ export const marketingContentReviewer = {
   name: "Marketing Content Review Tool",
   summary:
     "An AI review tool that screens client-facing marketing and product copy for legal risk before publication — flagging IP, advertising, privacy, and AI-disclosure exposure so communications go out counsel-reviewed, not counsel-blind.",
-  href: "https://claude.ai/share/f446abc2-a509-4955-9f63-d8810f483ab4",
+  href: "/marketing-review",
   checks: [
     {
       title: "Trademark & IP scan",
