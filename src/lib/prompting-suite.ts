@@ -199,4 +199,4 @@ export const SUPER_PROMPT_PARTS = [
 
 export const SUITE_FRAMEWORKS = ["EU AI Act", "IMDA Jan 2026", "NIST AI RMF", "UK AI Reg", "GDPR/CCPA", "DMCA §512", "NYC LL 144", "CO CADMA"];
 
-export const SUITE_ENGAGEMENT_TYPES = ["Embedded Secondment", "Fractional Retainer", "Project Sprint", "Stage Zero Package", "Advisory Session"];
+export const SUITE_ENGAGEMENT_TYPES = ["\n", "\n", "\n", "\n", "\n"];
