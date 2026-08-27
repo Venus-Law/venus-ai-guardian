@@ -129,15 +129,7 @@ function ToolsDirectoryPage() {
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : tool.href ? (
-                    <a
-                      href={tool.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                    >
-                      Open the tool
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+                    <ExternalToolLink href={tool.href} />
                   ) : (
                     <p className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
                       Coming soon
