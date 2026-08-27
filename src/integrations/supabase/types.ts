@@ -74,6 +74,42 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_reviews: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          jurisdiction: string
+          material_type: string
+          result: Json
+          risk_level: string
+          risk_score: number
+          summary: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          jurisdiction: string
+          material_type: string
+          result: Json
+          risk_level: string
+          risk_score: number
+          summary: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          jurisdiction?: string
+          material_type?: string
+          result?: Json
+          risk_level?: string
+          risk_score?: number
+          summary?: string
+        }
+        Relationships: []
+      }
       site_media: {
         Row: {
           content_type: string | null
