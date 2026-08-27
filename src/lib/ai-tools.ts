@@ -564,7 +564,7 @@ export const teamHandbook = {
   name: "Legal Team Handbook",
   summary:
     "An AI-assisted handbook generator that builds a living operations manual for an in-house legal team — codifying intake paths, escalation rules, matter ownership, and approval thresholds so institutional knowledge survives staff turnover and new hires ramp in days, not months.",
-  href: "",
+  href: "https://onboarding-employee-playbook.base44.app",
   sections: [
     {
       title: "Team & ownership map",
