@@ -2,9 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight } from "lucide-react";
 
 import { isValidExternalUrl } from "@/lib/external-link";
+import { ReportBrokenLinkButton } from "@/components/ReportBrokenLinkButton";
 
 type ExternalToolLinkProps = {
   href?: string;
+  /** Name of the tool, used when a visitor reports the link as broken. */
+  toolName?: string;
   label?: string;
   buttonClassName?: string;
   /**
@@ -28,6 +31,7 @@ const DEFAULT_BUTTON_CLASS =
  */
 export function ExternalToolLink({
   href,
+  toolName,
   label = "Open the tool",
   buttonClassName = DEFAULT_BUTTON_CLASS,
   helper = false,
@@ -47,6 +51,7 @@ export function ExternalToolLink({
           </Link>{" "}
           for direct access.
         </p>
+        {toolName && <ReportBrokenLinkButton toolName={toolName} href={href} />}
       </div>
     );
   }
@@ -69,6 +74,7 @@ export function ExternalToolLink({
           </p>
         </div>
       )}
+      {toolName && <ReportBrokenLinkButton toolName={toolName} href={href} />}
     </div>
   );
 }
