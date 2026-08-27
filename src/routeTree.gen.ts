@@ -29,6 +29,7 @@ import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VendorAssessmentRouteImport } from './routes/vendor-assessment'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -145,6 +146,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VendorAssessmentRoute = VendorAssessmentRouteImport.update({
+  id: '/vendor-assessment',
+  path: '/vendor-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotmcpChar93ListToolsRoute =
   Char91DotmcpChar93ListToolsRouteImport.update({
     id: '/.mcp/list-tools',
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -287,6 +294,7 @@ export interface FileRoutesByTo {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
+  '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -365,6 +374,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -402,6 +412,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -440,6 +451,7 @@ export interface FileRouteTypes {
     | '/risk-assessment'
     | '/search'
     | '/terms'
+    | '/vendor-assessment'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -479,6 +491,7 @@ export interface RootRouteChildren {
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
+  VendorAssessmentRoute: typeof VendorAssessmentRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
@@ -637,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vendor-assessment': {
+      id: '/vendor-assessment'
+      path: '/vendor-assessment'
+      fullPath: '/vendor-assessment'
+      preLoaderRoute: typeof VendorAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.mcp/list-tools': {
       id: '/.mcp/list-tools'
       path: '/.mcp/list-tools'
@@ -786,6 +806,7 @@ const rootRouteChildren: RootRouteChildren = {
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
+  VendorAssessmentRoute: VendorAssessmentRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
