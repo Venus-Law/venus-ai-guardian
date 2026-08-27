@@ -693,10 +693,10 @@ export type ToolComparisonAxis = {
 };
 
 export const legalAiToolComparison = {
-  name: "Specialized Legal AI vs. Generic Models",
+  name: "The AI Landscape for Legal Professionals",
   summary:
     "A decision guide that maps when to use purpose-built legal AI tools versus general-purpose foundation models — and what each is actually good for — so the team reaches for the right engine the first time: specialized tools for governed, playbook-bound work, and general models for exploration, synthesis, and first drafts that an attorney then reviews.",
-  href: "",
+  href: "https://www.perplexity.ai/computer/a/8f672b81-a008-483c-a2f0-5290b7362d3b",
   axes: [
     {
       title: "Purpose-built legal tools",
