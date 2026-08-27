@@ -29,6 +29,7 @@ const pageLabels: Record<string, string> = {
   "/policy-generator": "Policy Draft Generator",
   "/risk-assessment": "AI Risk Assessment",
   "/knowledge": "Knowledge Assistant",
+  "/marketing-review": "Marketing Legal Review",
   "/ai-tools": "Overview",
   "/matters": "Representative Matters",
   "/fees": "Fee Structures",
