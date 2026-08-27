@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { getToolSection } from "@/lib/tool-sections";
 import { getToolDetail } from "@/lib/tool-details";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ExternalToolLink } from "@/components/ExternalToolLink";
 
 export const Route = createFileRoute("/tools/$slug")({
   loader: ({ params }) => {
@@ -89,15 +90,11 @@ function ToolDetailPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : section.href ? (
-              <a
+              <ExternalToolLink
                 href={section.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
-              >
-                Open the tool
-                <ArrowRight className="h-4 w-4" />
-              </a>
+                helper={section.href.includes("perplexity.ai")}
+                buttonClassName="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+              />
             ) : (
               <p className="inline-flex items-center rounded-md bg-primary-foreground/10 px-6 py-3 text-sm font-semibold text-primary-foreground ring-1 ring-inset ring-primary-foreground/30">
                 Coming soon
