@@ -134,6 +134,24 @@ export const Route = createFileRoute("/api/marketing-review")({
 
           const clean = result.text.replace(/```json|```/g, "").trim();
           const parsed = JSON.parse(clean);
+
+          // Persist the run so it can be revisited from the review history page.
+          try {
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const { error: saveError } = await supabaseAdmin.from("marketing_reviews").insert({
+              material_type: input.materialType,
+              jurisdiction: input.jurisdiction,
+              content: input.content,
+              risk_level: String(parsed.riskLevel ?? "low"),
+              risk_score: Number(parsed.riskScore ?? 0),
+              summary: String(parsed.summary ?? ""),
+              result: parsed,
+            });
+            if (saveError) console.error("[marketing-review] save failed", saveError);
+          } catch (saveError) {
+            console.error("[marketing-review] save failed", saveError);
+          }
+
           return Response.json(parsed);
         } catch (error) {
           console.error("[marketing-review]", error);

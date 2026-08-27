@@ -35,6 +35,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
+import { Route as AuthenticatedMarketingHistoryRouteImport } from './routes/_authenticated/marketing-history'
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiMarketingReviewRouteImport } from './routes/api/marketing-review'
@@ -181,6 +182,12 @@ const AuthenticatedKnowledgeBaseRoute =
     path: '/knowledge-base',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMarketingHistoryRoute =
+  AuthenticatedMarketingHistoryRouteImport.update({
+    id: '/marketing-history',
+    path: '/marketing-history',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiDraftingDraftRoute = ApiDraftingDraftRouteImport.update({
   id: '/api/drafting-draft',
   path: '/api/drafting-draft',
@@ -274,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -314,6 +322,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -356,6 +365,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
+  '/_authenticated/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
+    | '/marketing-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -438,6 +449,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/knowledge-base'
+    | '/marketing-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -479,6 +491,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/_authenticated/knowledge-base'
+    | '/_authenticated/marketing-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -718,6 +731,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKnowledgeBaseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/marketing-history': {
+      id: '/_authenticated/marketing-history'
+      path: '/marketing-history'
+      fullPath: '/marketing-history'
+      preLoaderRoute: typeof AuthenticatedMarketingHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/drafting-draft': {
       id: '/api/drafting-draft'
       path: '/api/drafting-draft'
@@ -815,11 +835,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedKnowledgeBaseRoute: typeof AuthenticatedKnowledgeBaseRoute
+  AuthenticatedMarketingHistoryRoute: typeof AuthenticatedMarketingHistoryRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedKnowledgeBaseRoute: AuthenticatedKnowledgeBaseRoute,
+  AuthenticatedMarketingHistoryRoute: AuthenticatedMarketingHistoryRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

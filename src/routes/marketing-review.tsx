@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ChevronDown,
   ClipboardCopy,
@@ -475,6 +475,17 @@ function MarketingReviewPage() {
             </button>
 
             {error && <p className="mt-3 text-sm font-medium text-red-700">{error}</p>}
+
+            <p className="mt-4 text-xs text-muted-foreground">
+              Every run is saved automatically.{" "}
+              <Link
+                to="/marketing-history"
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                View review history
+              </Link>
+              .
+            </p>
 
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               This tool provides preliminary legal risk analysis grounded in FTC guidance,
