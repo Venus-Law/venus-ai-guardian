@@ -36,6 +36,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
+import { Route as ApiMarketingReviewRouteImport } from './routes/api/marketing-review'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
@@ -184,6 +185,11 @@ const ApiKbAskRoute = ApiKbAskRouteImport.update({
   path: '/api/kb-ask',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMarketingReviewRoute = ApiMarketingReviewRouteImport.update({
+  id: '/api/marketing-review',
+  path: '/api/marketing-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPolicyDraftRoute = ApiPolicyDraftRouteImport.update({
   id: '/api/policy-draft',
   path: '/api/policy-draft',
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/marketing-review': typeof ApiMarketingReviewRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByTo {
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/marketing-review': typeof ApiMarketingReviewRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
+  '/api/marketing-review': typeof ApiMarketingReviewRoute
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
@@ -381,6 +390,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/api/drafting-draft'
     | '/api/kb-ask'
+    | '/api/marketing-review'
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
@@ -419,6 +429,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/api/drafting-draft'
     | '/api/kb-ask'
+    | '/api/marketing-review'
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/_authenticated/knowledge-base'
     | '/api/drafting-draft'
     | '/api/kb-ask'
+    | '/api/marketing-review'
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
@@ -496,6 +508,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiDraftingDraftRoute: typeof ApiDraftingDraftRoute
   ApiKbAskRoute: typeof ApiKbAskRoute
+  ApiMarketingReviewRoute: typeof ApiMarketingReviewRoute
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
@@ -699,6 +712,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiKbAskRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/marketing-review': {
+      id: '/api/marketing-review'
+      path: '/api/marketing-review'
+      fullPath: '/api/marketing-review'
+      preLoaderRoute: typeof ApiMarketingReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/policy-draft': {
       id: '/api/policy-draft'
       path: '/api/policy-draft'
@@ -812,6 +832,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiDraftingDraftRoute: ApiDraftingDraftRoute,
   ApiKbAskRoute: ApiKbAskRoute,
+  ApiMarketingReviewRoute: ApiMarketingReviewRoute,
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
