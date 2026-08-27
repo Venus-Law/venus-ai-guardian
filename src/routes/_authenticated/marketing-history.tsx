@@ -181,10 +181,26 @@ function MarketingHistoryPage() {
                     <span className="text-xs text-muted-foreground">
                       {formatDate(selected.created_at)}
                     </span>
+                    {selected.result ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadMarketingReviewPdf(selected.result!, {
+                            materialType: selected.material_type,
+                            jurisdiction: selected.jurisdiction,
+                            createdAt: selected.created_at,
+                            content: selected.content,
+                          })
+                        }
+                        className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                      >
+                        <Download className="h-3.5 w-3.5" /> Export PDF
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => handleDelete(selected.id)}
-                      className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-red-300 hover:text-red-700"
+                      className={`${selected.result ? "" : "ml-auto "}inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-red-300 hover:text-red-700`}
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
