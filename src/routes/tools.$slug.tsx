@@ -92,7 +92,7 @@ function ToolDetailPage() {
             ) : section.href ? (
               <ExternalToolLink
                 href={section.href}
-                probe={section.href.includes("perplexity.ai")}
+                helper={section.href.includes("perplexity.ai")}
                 buttonClassName="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
               />
             ) : (
