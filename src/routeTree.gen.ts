@@ -38,6 +38,7 @@ import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
+import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -192,6 +193,11 @@ const ApiRiskReportRoute = ApiRiskReportRouteImport.update({
   path: '/api/risk-report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiVendorReportRoute = ApiVendorReportRouteImport.update({
+  id: '/api/vendor-report',
+  path: '/api/vendor-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
   id: '/matters/',
   path: '/matters/',
@@ -253,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -289,6 +296,7 @@ export interface FileRoutesByTo {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
@@ -327,6 +335,7 @@ export interface FileRoutesById {
   '/api/policy-draft': typeof ApiPolicyDraftRoute
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
+  '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
@@ -365,6 +374,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -401,6 +411,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters'
@@ -438,6 +449,7 @@ export interface FileRouteTypes {
     | '/api/policy-draft'
     | '/api/prompting-suite'
     | '/api/risk-report'
+    | '/api/vendor-report'
     | '/matters/$slug'
     | '/tools/$slug'
     | '/matters/'
@@ -474,6 +486,7 @@ export interface RootRouteChildren {
   ApiPolicyDraftRoute: typeof ApiPolicyDraftRoute
   ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
+  ApiVendorReportRoute: typeof ApiVendorReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiRiskReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/vendor-report': {
+      id: '/api/vendor-report'
+      path: '/api/vendor-report'
+      fullPath: '/api/vendor-report'
+      preLoaderRoute: typeof ApiVendorReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/matters/': {
       id: '/matters/'
       path: '/matters'
@@ -774,6 +794,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPolicyDraftRoute: ApiPolicyDraftRoute,
   ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
+  ApiVendorReportRoute: ApiVendorReportRoute,
   MattersSlugRoute: MattersSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,

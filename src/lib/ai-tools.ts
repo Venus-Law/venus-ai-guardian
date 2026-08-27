@@ -828,7 +828,7 @@ export const vendorAssessment = {
   name: "Vendor AI Assessment",
   summary:
     "A structured assessment that screens third-party AI vendors before they touch client data — covering data handling, model governance, security, and contractual protections — so the team can clear or block a tool with a defensible, repeatable record instead of a rubber-stamp and a shrug.",
-  href: "https://l-insight-copy-913327e9.base44.app",
+  href: "/vendor-assessment",
   dimensions: [
     {
       title: "Data handling & residency",
