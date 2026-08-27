@@ -605,7 +605,7 @@ export type TrainingModule = {
 };
 
 export const trainingModules = {
-  name: "Charts, Cheatsheets, Prompting, AI Concepts",
+  name: "AI Mitigation Strategies for the Legal Profession",
   summary:
     "A modular training suite that gives in-house lawyers practical, scenario-based instruction on AI tools, privacy, IP, and governance — turning policy and playbooks into working knowledge through short, role-targeted modules with comprehension checks and completion records legal can point to as evidence of a trained team.",
   href: "https://docs.google.com/presentation/d/1EX2dok8L2gcXseWc_QNxI6tIyaUg0lff/edit?usp=sharing&ouid=111221990642383580625&rtpof=true&sd=true",
