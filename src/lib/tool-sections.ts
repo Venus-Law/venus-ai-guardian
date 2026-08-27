@@ -9,7 +9,6 @@ import {
   roiTool,
   legalDraftingAssistant,
   teamHandbook,
-  policyReviewBrief,
   trainingModules,
   legalAiToolComparison,
   dailyTaskAutomations,
@@ -96,13 +95,6 @@ const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
     summary: teamHandbook.summary,
     href: teamHandbook.href,
     items: teamHandbook.sections,
-  },
-  {
-    eyebrow: "Policy Review",
-    name: policyReviewBrief.name,
-    summary: policyReviewBrief.summary,
-    href: policyReviewBrief.href,
-    items: policyReviewBrief.checks,
   },
   {
     eyebrow: "Training",
