@@ -31,7 +31,7 @@ export async function downloadMarketingReviewPdf(
   let y = margin;
 
   const ensure = (needed: number) => {
-    if (y + needed > pageH - margin) {
+    if (y + needed > pageH - 72) {
       doc.addPage();
       y = margin;
     }
