@@ -58,8 +58,6 @@ function AiToolsPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-4">
-
-          <div className="mt-12 flex flex-wrap gap-4">
             <Link
               to="/tools"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
