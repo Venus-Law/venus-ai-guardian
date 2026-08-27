@@ -313,36 +313,6 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("Public Statement & Policy Review Brief"),
-    overview: [
-      "A structured review for anything the company says publicly that carries legal weight — policy updates, incident statements, regulatory responses, and executive commentary.",
-      "It checks exposure and substantiation before a statement becomes a commitment.",
-    ],
-    inputs: [
-      { title: "Draft statement", description: "The text as it would be published." },
-      { title: "Underlying facts", description: "What is actually known, and what is still uncertain." },
-      { title: "Existing commitments", description: "Prior public statements, policies, and filings to stay consistent with." },
-      { title: "Audience and channel", description: "Regulator, customers, press, or investors." },
-    ],
-    outputs: [
-      {
-        title: "Exposure assessment",
-        description: "Where the statement creates enforceable or reputational commitments.",
-        example: "\"We never share data with third parties\" conflicts with sub-processor list; creates FTC exposure.",
-      },
-      {
-        title: "Substantiation gaps",
-        description: "Claims not currently supported by evidence in hand.",
-        example: "Uptime figure unverified for Q2; remove or qualify.",
-      },
-      {
-        title: "Sign-off routing",
-        description: "Who must approve before release, in order.",
-        example: "Privacy Counsel → GC → Comms lead; regulator copy requires GC only.",
-      },
-    ],
-  },
-  {
     slug: toolSlug("Charts, Cheatsheets, Prompting, AI Concepts"),
     overview: [
       "Short, practical training built for lawyers rather than engineers — what these systems do, where they fail, what may and may not be put into them, and how to review output responsibly.",
