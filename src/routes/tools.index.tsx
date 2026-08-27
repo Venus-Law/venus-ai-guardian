@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 
 import { toolSections } from "@/lib/tool-sections";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ExternalToolLink } from "@/components/ExternalToolLink";
 
 export const Route = createFileRoute("/tools/")({
   head: () => ({
