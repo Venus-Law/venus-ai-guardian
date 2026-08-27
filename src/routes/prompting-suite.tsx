@@ -164,7 +164,7 @@ function PromptingSuitePage() {
                 </div>
                 <div>
                   <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Engagement Types
+                    {"\n"}
                   </p>
                   <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
                     {SUITE_ENGAGEMENT_TYPES.map((type) => (
