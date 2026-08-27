@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, Loader2, Search, Trash2 } from "lucide-react";
+import { ArrowLeft, Download, Loader2, Search, Trash2 } from "lucide-react";
+import { downloadMarketingReviewPdf } from "@/lib/marketing-review-pdf";
 
 import {
   listMarketingReviews,
