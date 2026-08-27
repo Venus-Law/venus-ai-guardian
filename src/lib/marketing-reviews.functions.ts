@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { ReviewResult } from "./marketing-review-types";
 
 export type MarketingReviewRow = {
   id: string;
@@ -9,7 +10,7 @@ export type MarketingReviewRow = {
   risk_level: string;
   risk_score: number;
   summary: string;
-  result: unknown;
+  result: ReviewResult;
   created_at: string;
 };
 
