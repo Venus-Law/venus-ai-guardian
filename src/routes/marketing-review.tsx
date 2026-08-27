@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ChevronDown,
   ClipboardCopy,
+  Download,
   Loader2,
   Scale,
 } from "lucide-react";
@@ -11,6 +12,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { downloadMarketingReviewPdf } from "@/lib/marketing-review-pdf";
 
 export const Route = createFileRoute("/marketing-review")({
   head: () => ({
@@ -568,6 +570,20 @@ function MarketingReviewPage() {
                     >
                       <ClipboardCopy className="h-3.5 w-3.5" />
                       {copied ? "Copied" : "Copy report"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadMarketingReviewPdf(result, {
+                          materialType,
+                          jurisdiction,
+                          content,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Export PDF
                     </button>
                   </div>
                 </div>
