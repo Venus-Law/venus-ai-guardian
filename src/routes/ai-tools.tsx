@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-import { gcToolRows, gcToolCaveats } from "@/lib/gc-tool-table";
+
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const THIRD_PARTY_TOOLS_DOC_URL =
