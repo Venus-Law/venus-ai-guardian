@@ -123,7 +123,7 @@ export const riskQuestions: RiskQuestion[] = [
     section: "Data & privacy",
     question: "Do you know what data is sent to, or used to train, your AI systems?",
     options: maturityOptions(
-      "Documented data flows and contractual no-training commitments",
+      "Yes, dataDocumented data flows and contractual no-training commitments",
       "Documented for major systems only",
       "Assumed but not verified",
       "No visibility",
