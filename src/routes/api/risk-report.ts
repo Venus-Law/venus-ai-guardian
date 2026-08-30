@@ -64,6 +64,29 @@ export const Route = createFileRoute("/api/risk-report")({
               "Questionnaire responses:",
               responses,
             ].join("\n"),
+            onFinish: async ({ text }) => {
+              // Persist the completed assessment so it can be revisited later.
+              try {
+                const { supabaseAdmin } = await import(
+                  "@/integrations/supabase/client.server"
+                );
+                const { error: saveError } = await supabaseAdmin
+                  .from("risk_assessments")
+                  .insert({
+                    organization: input.organization,
+                    industry: input.industry,
+                    jurisdictions: input.jurisdictions,
+                    answers: input.answers,
+                    score,
+                    risk_tier: score.tier,
+                    risk_percent: score.percent,
+                    report: text,
+                  });
+                if (saveError) console.error("[risk-report] save failed", saveError);
+              } catch (saveError) {
+                console.error("[risk-report] save failed", saveError);
+              }
+            },
           });
 
           return result.toTextStreamResponse();
