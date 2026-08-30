@@ -108,7 +108,7 @@ export const riskQuestions: RiskQuestion[] = [
         "Approved-tool list plus technical controls and monitoring",
         "Approved-tool list with periodic checks",
         "Guidance only, no enforcement",
-        "Unknown — employees use what they want",
+        "Unknown — I and/or my employees use whatever tools may be needed",
       ),
       {
         value: "sole-practitioner-approved-tools",
