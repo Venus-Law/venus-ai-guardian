@@ -36,6 +36,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
 import { Route as AuthenticatedMarketingHistoryRouteImport } from './routes/_authenticated/marketing-history'
+import { Route as AuthenticatedRiskAssessmentHistoryRouteImport } from './routes/_authenticated/risk-assessment-history'
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
 import { Route as ApiMarketingReviewRouteImport } from './routes/api/marketing-review'
@@ -188,6 +189,12 @@ const AuthenticatedMarketingHistoryRoute =
     path: '/marketing-history',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRiskAssessmentHistoryRoute =
+  AuthenticatedRiskAssessmentHistoryRouteImport.update({
+    id: '/risk-assessment-history',
+    path: '/risk-assessment-history',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiDraftingDraftRoute = ApiDraftingDraftRouteImport.update({
   id: '/api/drafting-draft',
   path: '/api/drafting-draft',
@@ -282,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -323,6 +331,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -366,6 +375,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/_authenticated/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/_authenticated/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
   '/api/marketing-review': typeof ApiMarketingReviewRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/knowledge-base'
     | '/marketing-history'
+    | '/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/knowledge-base'
     | '/marketing-history'
+    | '/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -492,6 +504,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/knowledge-base'
     | '/_authenticated/marketing-history'
+    | '/_authenticated/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
     | '/api/marketing-review'
@@ -738,6 +751,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMarketingHistoryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/risk-assessment-history': {
+      id: '/_authenticated/risk-assessment-history'
+      path: '/risk-assessment-history'
+      fullPath: '/risk-assessment-history'
+      preLoaderRoute: typeof AuthenticatedRiskAssessmentHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/drafting-draft': {
       id: '/api/drafting-draft'
       path: '/api/drafting-draft'
@@ -836,12 +856,15 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedKnowledgeBaseRoute: typeof AuthenticatedKnowledgeBaseRoute
   AuthenticatedMarketingHistoryRoute: typeof AuthenticatedMarketingHistoryRoute
+  AuthenticatedRiskAssessmentHistoryRoute: typeof AuthenticatedRiskAssessmentHistoryRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedKnowledgeBaseRoute: AuthenticatedKnowledgeBaseRoute,
   AuthenticatedMarketingHistoryRoute: AuthenticatedMarketingHistoryRoute,
+  AuthenticatedRiskAssessmentHistoryRoute:
+    AuthenticatedRiskAssessmentHistoryRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
