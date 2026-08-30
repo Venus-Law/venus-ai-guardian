@@ -140,6 +140,45 @@ export type Database = {
         }
         Relationships: []
       }
+      risk_assessments: {
+        Row: {
+          answers: Json
+          created_at: string
+          id: string
+          industry: string
+          jurisdictions: string
+          organization: string
+          report: string
+          risk_percent: number
+          risk_tier: string
+          score: Json
+        }
+        Insert: {
+          answers?: Json
+          created_at?: string
+          id?: string
+          industry?: string
+          jurisdictions?: string
+          organization?: string
+          report?: string
+          risk_percent?: number
+          risk_tier?: string
+          score?: Json
+        }
+        Update: {
+          answers?: Json
+          created_at?: string
+          id?: string
+          industry?: string
+          jurisdictions?: string
+          organization?: string
+          report?: string
+          risk_percent?: number
+          risk_tier?: string
+          score?: Json
+        }
+        Relationships: []
+      }
       site_media: {
         Row: {
           content_type: string | null
