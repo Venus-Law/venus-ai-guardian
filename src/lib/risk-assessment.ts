@@ -42,7 +42,7 @@ export const riskQuestions: RiskQuestion[] = [
     help: "Named accountability is the single strongest predictor of a program that holds up under scrutiny.",
     options: maturityOptions(
       "A named executive owner with a cross-functional committee",
-      "A named owner, but no formal committee",
+      "A named owner, but no formal committee (for solo practitioners, choose this option if you decide which AI tools to use when performing work for clients)",
       "Shared informally across legal, IT, and security",
       "No one owns it yet",
     ),
