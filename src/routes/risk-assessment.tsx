@@ -1,6 +1,6 @@
 import { useMemo, useState, type KeyboardEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, Loader2, X } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, History, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Header } from "@/components/Header";
