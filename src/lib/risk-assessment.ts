@@ -123,10 +123,10 @@ export const riskQuestions: RiskQuestion[] = [
     section: "Data & privacy",
     question: "Do you know what data is sent to, or used to train, your AI systems?",
     options: maturityOptions(
-      "Yes, dataDocumented data flows and contractual no-training commitments",
-      "Documented for major systems only",
-      "Assumed but not verified",
-      "No visibility",
+      "Yes, any data sent or used to AI systems is documented",
+      "Data is documented when sent to or used by major systems only",
+      "I assume this is documented throughout my organization, but this needs to be verified",
+      "No, I'm not sure",
     ),
   },
   {
