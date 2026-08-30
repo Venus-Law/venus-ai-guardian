@@ -179,9 +179,9 @@ export const riskQuestions: RiskQuestion[] = [
     question: "Do you test AI systems for accuracy, bias, and misuse before deployment?",
     options: maturityOptions(
       "Yes — documented pre-deployment evaluation with acceptance criteria",
-      "Yes — informal testing by the business owner",
-      "Only vendor-provided claims",
-      "No testing",
+       "Yes — informal testing by the business owner (or me, as a sole practitioner)",
+       "I/we rely on vendor-provided claims",
+       "No testing or checking of vendor-provided information",
     ),
   },
   {
