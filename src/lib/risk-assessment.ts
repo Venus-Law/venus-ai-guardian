@@ -154,7 +154,7 @@ export const riskQuestions: RiskQuestion[] = [
   {
     id: "vendor-diligence",
     section: "Vendors & contracts",
-    question: "How do you diligence AI vendors before onboarding?",
+    question: "How do you conduct due diligence on AI vendors before onboarding?",
     options: maturityOptions(
       "Standard AI questionnaire plus security and legal review",
       "Security review with some AI-specific questions",
