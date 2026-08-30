@@ -367,7 +367,15 @@ function RiskAssessmentPage() {
                       <Button variant="outline" size="sm" onClick={download}>
                         <Download className="mr-2 h-4 w-4" /> Download .md
                       </Button>
+                      <Button variant="outline" size="sm" asChild>
+                        <Link to="/risk-assessment-history">
+                          <History className="mr-2 h-4 w-4" /> Past assessments
+                        </Link>
+                      </Button>
                     </div>
+                    <p className="mb-6 text-xs text-muted-foreground">
+                      This assessment has been saved to your internal results archive.
+                    </p>
                     <MarkdownView text={text} />
                   </div>
                 )}
