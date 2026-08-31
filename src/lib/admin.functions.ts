@@ -38,3 +38,70 @@ export const listInquiries = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     return { inquiries: data ?? [] };
   });
+
+export type BrokenLinkRow = {
+  id: string;
+  tool_name: string;
+  reported_url: string | null;
+  page_url: string;
+  note: string | null;
+  created_at: string;
+};
+
+export const listBrokenLinkReports = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    // RLS restricts these rows to admins.
+    const { data, error } = await context.supabase
+      .from("broken_link_reports")
+      .select("id, tool_name, reported_url, page_url, note, created_at")
+      .order("created_at", { ascending: false })
+      .limit(200)
+      .returns<BrokenLinkRow[]>();
+
+    if (error) throw new Error(error.message);
+    return { reports: data ?? [] };
+  });
+
+export type AdminOverview = {
+  inquiries: number;
+  riskAssessments: number;
+  marketingReviews: number;
+  brokenLinks: number;
+  recentInquiries: { id: string; name: string; practice_area: string; created_at: string }[];
+};
+
+export const getAdminOverview = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<AdminOverview> => {
+    const count = async (table: "contact_inquiries" | "risk_assessments" | "marketing_reviews" | "broken_link_reports") => {
+      const { count: total, error } = await context.supabase
+        .from(table)
+        .select("id", { count: "exact", head: true });
+      if (error) throw new Error(error.message);
+      return total ?? 0;
+    };
+
+    const [inquiries, riskAssessments, marketingReviews, brokenLinks] = await Promise.all([
+      count("contact_inquiries"),
+      count("risk_assessments"),
+      count("marketing_reviews"),
+      count("broken_link_reports"),
+    ]);
+
+    const { data: recent, error: recentError } = await context.supabase
+      .from("contact_inquiries")
+      .select("id, name, practice_area, created_at")
+      .order("created_at", { ascending: false })
+      .limit(5)
+      .returns<{ id: string; name: string; practice_area: string; created_at: string }[]>();
+    if (recentError) throw new Error(recentError.message);
+
+    return {
+      inquiries,
+      riskAssessments,
+      marketingReviews,
+      brokenLinks,
+      recentInquiries: recent ?? [],
+    };
+  });
