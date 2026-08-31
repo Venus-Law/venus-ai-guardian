@@ -129,7 +129,7 @@ function PrivacyPage() {
           heading: "12. Your rights and choices",
           paragraphs: [
             "You may ask us to access, correct, or delete the information you submitted through this site, ask for a copy of it, or ask us to stop contacting you. Depending on where you live, you may have additional rights under laws such as the GDPR, the UK GDPR, or the CCPA/CPRA — including the right to know what we collect, to request deletion, to correct inaccuracies, and to be free from discrimination for exercising those rights.",
-            "To make a request, email mthorner@venuslaw.com with enough detail for us to locate your information. We will verify your request and respond within the time required by the law that applies to you. Some information must be retained where professional or legal obligations require it. If you are in the EU or UK, you also have the right to complain to your local supervisory authority.",
+            "To make a request, email mthorner@venusaiconsulting.com with enough detail for us to locate your information. We will verify your request and respond within the time required by the law that applies to you. Some information must be retained where professional or legal obligations require it. If you are in the EU or UK, you also have the right to complain to your local supervisory authority.",
           ],
         },
         {
@@ -153,7 +153,7 @@ function PrivacyPage() {
         {
           heading: "16. Contact us",
           paragraphs: [
-            "Questions, requests, or complaints about this policy can be sent to Venus Consultants at mthorner@venuslaw.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions, requests, or complaints about this policy can be sent to Venus Consultants at mthorner@venusaiconsulting.com or +1 (224) 830-3120, Silicon Valley, CA.",
           ],
         },
       ]}
