@@ -259,7 +259,7 @@ function Index() {
                 Representative Matters
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Selected work, described plainly.
+                Selected projects, customizable to your organization's unique needs.
               </h2>
             </div>
             <Link to="/matters" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
