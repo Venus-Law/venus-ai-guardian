@@ -7,8 +7,8 @@ export function Footer() {
     <footer className="dark border-t border-border bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Link to="/" className="inline-block">
+          <div className="overflow-visible">
+            <Link to="/" className="inline-block pt-2">
               <img
                 src={logo.url}
                 alt="Venus Consultants"
@@ -16,7 +16,7 @@ export function Footer() {
                 height={764}
                 loading="lazy"
                 decoding="async"
-                className="h-24 w-auto"
+                className="h-28 w-auto"
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
