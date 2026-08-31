@@ -12,8 +12,8 @@ export function Footer() {
               <img
                 src={logo}
                 alt="Venus AI Consulting"
-                width={830}
-                height={710}
+                width={635}
+                height={628}
                 loading="lazy"
                 decoding="async"
                 className="h-32 w-auto object-contain object-left"
