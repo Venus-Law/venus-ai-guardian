@@ -29,17 +29,51 @@ export const submitInquiry = createServerFn({ method: "POST" })
       );
     }
 
-    const { error } = await supabaseAdmin.from("contact_inquiries").insert({
-      name: data.name,
-      email: data.email,
-      company: data.company || null,
-      practice_area: data.practiceArea,
-      message: data.message,
-    });
+    const { data: inserted, error } = await supabaseAdmin
+      .from("contact_inquiries")
+      .insert({
+        name: data.name,
+        email: data.email,
+        company: data.company || null,
+        practice_area: data.practiceArea,
+        message: data.message,
+      })
+      .select("id")
+      .single();
 
     if (error) {
       console.error("[contact] failed to store inquiry", error);
       throw new Error("We could not submit your inquiry. Please try again or email us directly.");
+    }
+
+    const inquiryId = inserted?.id ?? crypto.randomUUID();
+    const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+    const templateData = {
+      name: data.name,
+      email: data.email,
+      company: data.company || "",
+      serviceArea: data.practiceArea,
+      message: data.message,
+    };
+
+    try {
+      await sendTemplateEmail("inquiry-notification", "mthorner@venusaiconsulting.com", {
+        templateData,
+        idempotencyKey: `inquiry-notification-${inquiryId}`,
+        replyTo: data.email,
+      });
+    } catch (emailError) {
+      console.error("[contact] failed to send inquiry notification", emailError);
+    }
+
+    try {
+      await sendTemplateEmail("inquiry-confirmation", data.email, {
+        templateData,
+        idempotencyKey: `inquiry-confirmation-${inquiryId}`,
+        replyTo: "mthorner@venusaiconsulting.com",
+      });
+    } catch (emailError) {
+      console.error("[contact] failed to send inquiry confirmation", emailError);
     }
 
     return { ok: true as const };
