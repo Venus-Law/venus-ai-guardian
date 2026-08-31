@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { template as inquiryNotification } from './inquiry-notification'
+import { template as inquiryConfirmation } from './inquiry-confirmation'
 
 export interface TemplateEntry {
   component: ComponentType<any>
