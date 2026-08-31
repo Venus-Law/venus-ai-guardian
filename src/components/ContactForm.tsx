@@ -32,7 +32,7 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: { name: "", email: "", company: "", message: "" },
+    defaultValues: { name: "", email: "", company: "", message: "", website: "" },
   });
 
   const practiceArea = watch("practiceArea");
@@ -78,7 +78,13 @@ export function ContactForm() {
       className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 text-left sm:p-8"
       noValidate
     >
+      {/* Honeypot: hidden from users, catches automated submissions. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
+
         <div className="space-y-2">
           <Label htmlFor="name" className="text-primary-foreground/90">
             Name
