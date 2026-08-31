@@ -1,22 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/venus-lockup.png.asset.json";
+import logo from "@/assets/venus-lockup-clean.png";
 
 export function Footer() {
   return (
     <footer className="dark border-t border-border bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div className="overflow-visible">
-            <Link to="/" className="inline-block pt-2">
+          <div>
+            <Link to="/" className="inline-block">
               <img
-                src={logo.url}
-                alt="Venus Consultants"
-                width={1000}
-                height={764}
+                src={logo}
+                alt="Venus AI Consulting"
+                width={635}
+                height={628}
                 loading="lazy"
                 decoding="async"
-                className="h-28 w-auto"
+                className="h-32 w-auto object-contain object-left"
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
