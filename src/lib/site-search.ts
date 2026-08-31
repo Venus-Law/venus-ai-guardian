@@ -24,14 +24,14 @@ const staticPages: SearchEntry[] = [
     path: "/ai-tools",
     group: "Pages",
     summary:
-      "The AI tools Venus Consultants uses and vets for contract review, research, privacy compliance, and AI governance.",
+      "The AI tools Venus AI Consulting uses and vets for contract review, research, privacy compliance, and AI governance.",
     keywords: "ai tools overview legal ai safeguards confidentiality",
   },
   {
     title: "Tool Directory",
     path: "/tools",
     group: "Pages",
-    summary: "Every Venus Consultants tool in one place, with a summary and a direct link for each.",
+    summary: "Every Venus AI Consulting tool in one place, with a summary and a direct link for each.",
     keywords: "directory index list of tools",
   },
   {
@@ -54,7 +54,7 @@ const staticPages: SearchEntry[] = [
     title: "Knowledge Assistant",
     path: "/knowledge",
     group: "Pages",
-    summary: "Ask questions across Venus Consultants pages and uploaded materials and get cited answers.",
+    summary: "Ask questions across Venus AI Consulting pages and uploaded materials and get cited answers.",
     keywords: "knowledge base q&a assistant search citations retrieval",
   },
   {

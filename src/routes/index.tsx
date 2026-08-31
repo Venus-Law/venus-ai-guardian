@@ -12,13 +12,13 @@ import { HomepageVideo } from "@/components/HomepageVideo";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
+      { title: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
       {
         name: "description",
         content:
-          "Venus Consultants is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
+          "Venus AI Consulting is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
       },
-      { property: "og:title", content: "Venus Consultants | IP, Privacy & AI Governance Consulting" },
+      { property: "og:title", content: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
       {
         property: "og:description",
         content:
@@ -124,7 +124,7 @@ function Index() {
             </p>
             <h1 className="mt-6 font-display tracking-tight text-primary-foreground">
               <span className="block text-5xl font-semibold sm:text-7xl lg:text-8xl">
-                Venus Consultants
+                Venus AI Consulting
               </span>
               <span className="mt-2 block h-px w-24 bg-gold" aria-hidden="true" />
               <span className="mt-4 block text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
@@ -159,7 +159,7 @@ function Index() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Why engage Venus Consultants
+              Why engage Venus AI Consulting
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               One partner across the three things that keep technology leaders up at night.

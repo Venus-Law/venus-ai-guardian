@@ -18,10 +18,10 @@ import {
 export const Route = createFileRoute("/_authenticated/inquiries")({
   head: () => ({
     meta: [
-      { title: "Inquiries | Venus Consultants" },
-      { name: "description", content: "Internal Venus Consultants console to review, search, and export contact inquiries." },
+      { title: "Inquiries | Venus AI Consulting" },
+      { name: "description", content: "Internal Venus AI Consulting console to review, search, and export contact inquiries." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Inquiries | Venus Consultants" },
+      { property: "og:title", content: "Inquiries | Venus AI Consulting" },
       { property: "og:description", content: "Internal console for contact inquiries." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

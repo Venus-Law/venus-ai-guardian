@@ -6,7 +6,7 @@ export default defineTool({
   name: "list_matters",
   title: "List representative matters",
   description:
-    "List Venus Consultants's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
+    "List Venus AI Consulting's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
   inputSchema: {
     category: z.string().optional().describe("Filter by matter category."),
   },

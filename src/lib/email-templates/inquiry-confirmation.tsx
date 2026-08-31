@@ -20,7 +20,7 @@ interface Props {
 const Email = ({ name, serviceArea, message }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>We received your inquiry — Venus Consultants</Preview>
+    <Preview>We received your inquiry — Venus AI Consulting</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={eyebrow}>Venus AI and Data Protection Legal Consultants</Text>
@@ -52,7 +52,7 @@ const Email = ({ name, serviceArea, message }: Props) => (
 
 export const template = {
   component: Email,
-  subject: 'We received your inquiry — Venus Consultants',
+  subject: 'We received your inquiry — Venus AI Consulting',
   displayName: 'Inquiry confirmation',
   previewData: {
     name: 'Jane Rivera',

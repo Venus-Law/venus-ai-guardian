@@ -6,7 +6,7 @@ export default defineTool({
   name: "get_practice_area",
   title: "Get service area details",
   description:
-    "Get Venus Consultants practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+    "Get Venus AI Consulting practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
   inputSchema: {
     slug: z
       .enum(["/intellectual-property", "/data-privacy", "/ai-governance"])

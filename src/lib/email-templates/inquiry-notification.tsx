@@ -26,7 +26,7 @@ const Email = ({ name, email, company, serviceArea, message }: Props) => (
     <Preview>{`New inquiry from ${name || 'a website visitor'}`}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={eyebrow}>Venus Consultants</Text>
+        <Text style={eyebrow}>Venus AI Consulting</Text>
         <Heading style={heading}>New website inquiry</Heading>
         <Section style={card}>
           <Text style={row}>

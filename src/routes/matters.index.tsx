@@ -10,17 +10,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/matters/")({
   head: () => ({
     meta: [
-      { title: "Representative Matters | Venus Consultants" },
+      { title: "Representative Matters | Venus AI Consulting" },
       {
         name: "description",
         content:
           "Selected engagements in intellectual property, data privacy, and AI governance — the challenge, the approach, and the outcome for each.",
       },
-      { property: "og:title", content: "Representative Matters | Venus Consultants" },
+      { property: "og:title", content: "Representative Matters | Venus AI Consulting" },
       {
         property: "og:description",
         content:
-          "Selected IP, data privacy, and AI governance engagements handled by Venus Consultants, with the approach and outcome for each.",
+          "Selected IP, data privacy, and AI governance engagements handled by Venus AI Consulting, with the approach and outcome for each.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

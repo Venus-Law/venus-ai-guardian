@@ -19,7 +19,7 @@
       {
         "name": "list_inquiries",
         "title": "List contact inquiries",
-        "description": "List contact form inquiries submitted to Venus Consultants, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
+        "description": "List contact form inquiries submitted to Venus AI Consulting, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -51,7 +51,7 @@
       {
         "name": "get_inquiry",
         "title": "Get contact inquiry",
-        "description": "Fetch a single Venus Consultants contact inquiry by its id. Requires an admin account.",
+        "description": "Fetch a single Venus AI Consulting contact inquiry by its id. Requires an admin account.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -77,7 +77,7 @@
       {
         "name": "list_matters",
         "title": "List representative matters",
-        "description": "List Venus Consultants's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
+        "description": "List Venus AI Consulting's published representative matters (anonymized engagements), optionally filtered by category such as Intellectual Property, Data Privacy, or AI Governance.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -99,7 +99,7 @@
       {
         "name": "get_practice_area",
         "title": "Get service area details",
-        "description": "Get Venus Consultants practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+        "description": "Get Venus AI Consulting practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
