@@ -77,7 +77,7 @@ export async function downloadMarketingReviewPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
   doc.setTextColor(180, 195, 220);
-  doc.text("VENUS CONSULTANTS", margin, 40);
+  doc.text("VENUS AI CONSULTING", margin, 40);
   doc.setFontSize(20);
   doc.setTextColor(255, 255, 255);
   doc.text("Marketing Legal Review", margin, 68);
