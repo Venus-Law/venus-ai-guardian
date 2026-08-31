@@ -43,13 +43,13 @@ import {
 export const Route = createFileRoute("/drafting-assistant")({
   head: () => ({
     meta: [
-      { title: "AI Drafting Assistant | Venus Consultants" },
+      { title: "AI Drafting Assistant | Venus AI Consulting" },
       {
         name: "description",
         content:
           "Turn an intake brief into a structured first draft of contracts, policies, and governance documents — precedent-based, clause-standard driven, and routed to an attorney for review.",
       },
-      { property: "og:title", content: "AI Drafting Assistant | Venus Consultants" },
+      { property: "og:title", content: "AI Drafting Assistant | Venus AI Consulting" },
       {
         property: "og:description",
         content:

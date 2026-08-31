@@ -22,13 +22,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/vendor-assessment")({
   head: () => ({
     meta: [
-      { title: "Vendor AI Assessment | Venus Consultants" },
+      { title: "Vendor AI Assessment | Venus AI Consulting" },
       {
         name: "description",
         content:
           "A guided vendor AI assessment that scores an AI vendor across six risk dimensions and returns a structured scorecard, top priority, and contract requirements before approval.",
       },
-      { property: "og:title", content: "Vendor AI Assessment | Venus Consultants" },
+      { property: "og:title", content: "Vendor AI Assessment | Venus AI Consulting" },
       {
         property: "og:description",
         content:

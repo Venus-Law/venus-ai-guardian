@@ -24,7 +24,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
     headline: "Protect the ideas your business is built on.",
     intro:
       "From first filing to enforcement, we help technology and life-sciences companies build IP portfolios that support real commercial strategy — not just paperwork.",
-    metaTitle: "Intellectual Property Consulting | Venus Consultants",
+    metaTitle: "Intellectual Property Consulting | Venus AI Consulting",
     metaDescription:
       "Patent and trademark strategy, trade-secret protection, licensing, and enforcement strategy for technology and life-sciences companies.",
     services: [
@@ -117,7 +117,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
     headline: "Privacy programs your teams can actually run.",
     intro:
       "We design privacy compliance that fits how your product handles data — covering GDPR, CCPA/CPRA, sectoral rules, vendor risk, and incident readiness.",
-    metaTitle: "Data Privacy & Protection Consulting | Venus Consultants",
+    metaTitle: "Data Privacy & Protection Consulting | Venus AI Consulting",
     metaDescription:
       "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response advisory.",
     services: [
@@ -210,7 +210,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
     headline: "Deploy AI with governance that stands up to scrutiny.",
     intro:
       "We help companies adopt and ship AI responsibly — governance frameworks, risk assessments, vendor diligence, and regulatory strategy for a fast-moving landscape.",
-    metaTitle: "AI Governance & Strategy Consulting | Venus Consultants",
+    metaTitle: "AI Governance & Strategy Consulting | Venus AI Consulting",
     metaDescription:
       "AI governance frameworks, EU AI Act readiness, model risk assessments, vendor diligence, and strategic advisory on deploying AI responsibly.",
     services: [

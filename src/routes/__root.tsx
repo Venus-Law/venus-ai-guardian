@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": "https://venus-ai-guardian.lovable.app/#website",
-          name: "Venus Consultants",
+          name: "Venus AI Consulting",
           url: "https://venus-ai-guardian.lovable.app",
           publisher: { "@id": "https://venus-ai-guardian.lovable.app/#organization" },
           potentialAction: {
@@ -116,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "ProfessionalService",
           "@id": "https://venus-ai-guardian.lovable.app/#organization",
           name: "Venus AI and Data Protection Legal Consultants, LLC",
-          alternateName: "Venus Consultants",
+          alternateName: "Venus AI Consulting",
           description:
             "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
           url: "https://venus-ai-guardian.lovable.app",

@@ -30,7 +30,7 @@ export function AdminShell({ title, children }: { title: string; children: React
       <header className="border-b border-white/10 bg-primary">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="font-display text-lg font-semibold text-primary-foreground">
-            Venus Consultants <span className="text-primary-foreground/60">· {title}</span>
+            Venus AI Consulting <span className="text-primary-foreground/60">· {title}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={handleSignOut}>
             <LogOut className="mr-2 h-4 w-4" /> Sign out
