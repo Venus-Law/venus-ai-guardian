@@ -95,8 +95,8 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0" />
-                <a href="mailto:mthorner@venuslaw.com" className="hover:text-foreground">
-                  mthorner@venuslaw.com
+                <a href="mailto:mthorner@venusaiconsulting.com" className="hover:text-foreground">
+                  mthorner@venusaiconsulting.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
