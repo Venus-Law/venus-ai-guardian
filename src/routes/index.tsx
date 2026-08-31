@@ -131,7 +131,7 @@ function Index() {
               </span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">
-              We advise founders, enterprises, and investors on intellectual property strategy, data privacy and
+              We advise legal professionals, in-house teams, founders, enterprises, and investors on intellectual property strategy, data privacy and
               protection, and the governance, deployment, and technical strategy of artificial intelligence.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
