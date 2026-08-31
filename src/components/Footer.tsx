@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/venus-law-logo.webp.asset.json";
+import logo from "@/assets/venus-lockup.png.asset.json";
 
 export function Footer() {
   return (
-    <footer className="border-t border-foreground/10 bg-background">
+    <footer className="dark border-t border-border bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -12,11 +12,11 @@ export function Footer() {
               <img
                 src={logo.url}
                 alt="Venus Consultants"
-                width={182}
-                height={384}
+                width={1000}
+                height={764}
                 loading="lazy"
                 decoding="async"
-                className="h-32 w-auto"
+                className="h-24 w-auto"
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
@@ -113,7 +113,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-foreground/10 pt-8 text-sm text-muted-foreground sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Venus AI LLC. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-foreground">

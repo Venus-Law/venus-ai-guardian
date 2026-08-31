@@ -119,13 +119,14 @@ function Index() {
 
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8 lg:pb-40 lg:pt-40">
           <div className="max-w-3xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Governance, privacy & AI consulting
+            <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+              AI strategy · Compliance · Innovation · Results
             </p>
             <h1 className="mt-6 font-display tracking-tight text-primary-foreground">
               <span className="block text-5xl font-semibold sm:text-7xl lg:text-8xl">
                 Venus Consultants
               </span>
+              <span className="mt-2 block h-px w-24 bg-gold" aria-hidden="true" />
               <span className="mt-4 block text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
                 Consulting at the intersection of ideas, data, and intelligent systems.
               </span>
@@ -137,7 +138,7 @@ function Index() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 to="/" hash="contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
                 Schedule a consultation
                 <ArrowRight className="h-4 w-4" />
@@ -242,7 +243,7 @@ function Index() {
               </div>
               <Link
                 to="/risk-assessment"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
                 Take the assessment
                 <ArrowRight className="h-4 w-4" />
