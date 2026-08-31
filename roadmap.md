@@ -1,4 +1,5 @@
 # Roadmap
 
 - [x] Full admin dashboard: overview + inquiries, risk assessments, marketing reviews, broken links
-- [ ] Email the homepage contact form inquiries to mthorner@venusaiconsulting.com (blocked: sender email domain not yet set up)
+- [ ] Email homepage contact inquiries to mthorner@venusaiconsulting.com (blocked: no sender email domain set up yet)
+- [ ] Publish site for venusaiconsulting.com; verify footer email + risk-assessment history externally
