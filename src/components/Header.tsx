@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
-import logoMark from "@/assets/venus-mark.png.asset.json";
+import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
 const practiceLinks = [
   { label: "Intellectual Property", to: "/intellectual-property" as const },
@@ -47,8 +47,8 @@ export function Header() {
           <img
             src={logoMark.url}
             alt="Venus AI Consulting"
-            width={512}
-            height={541}
+            width={971}
+            height={947}
             decoding="async"
             fetchPriority="high"
             className="h-14 w-auto"
