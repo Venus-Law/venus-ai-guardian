@@ -70,7 +70,7 @@ export const template = {
     serviceArea: 'AI Governance',
     message: 'We are deploying an internal LLM assistant and need a governance review.',
   },
-  to: 'mthorner@venusaiconsulting.com',
+  to: 'mthorner@legalvenus.com',
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Helvetica, Arial, sans-serif' }

@@ -57,7 +57,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
     };
 
     try {
-      await sendTemplateEmail("inquiry-notification", "mthorner@venusaiconsulting.com", {
+      await sendTemplateEmail("inquiry-notification", "mthorner@legalvenus.com", {
         templateData,
         idempotencyKey: `inquiry-notification-${inquiryId}`,
         replyTo: data.email,
