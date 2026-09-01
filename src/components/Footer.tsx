@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/venus-lockup-clean.png";
+import logo from "@/assets/venus-flagship-logo.png.asset.json";
 
 export function Footer() {
   return (
@@ -10,14 +10,17 @@ export function Footer() {
           <div>
             <Link to="/" className="inline-block">
               <img
-                src={logo}
+                src={logo.url}
                 alt="Venus AI Consulting"
-                width={635}
-                height={628}
+                width={971}
+                height={947}
                 loading="lazy"
                 decoding="async"
-                className="h-32 w-auto object-contain object-left"
+                className="h-20 w-auto object-contain object-left"
               />
+              <span className="mt-2 block font-display text-lg font-semibold tracking-tight text-foreground">
+                Venus AI Consulting
+              </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               Consulting and technical advisory for intellectual property, data privacy, and AI governance and deployment.
