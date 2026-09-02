@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { AiProgramAssessment } from "@/components/AiProgramAssessment";
 import {
   Accordion,
   AccordionContent,
@@ -40,10 +41,10 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#services"
+                href="#assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                What we handle
+                Start an AI Program Assessment
               </a>
             </div>
           </div>
@@ -146,6 +147,32 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
               get in touch
             </a>
             .
+          </p>
+        </div>
+      </section>
+
+      {/* AI Program Assessment */}
+      <section id="assessment" className="border-t border-border py-24 sm:py-28">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            AI Program Assessment
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Assess your own program.
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            Answer sixteen questions across governance, inventory, data, vendors, testing, and
+            people. You get a scored risk profile by domain and a written report with sequenced
+            next steps — no account required.
+          </p>
+
+          <div className="mt-10">
+            <AiProgramAssessment idPrefix={content.slug.replace("/", "")} showHistoryLink={false} />
+          </div>
+
+          <p className="mt-6 text-xs text-muted-foreground">
+            This assessment produces general information for planning purposes and is not legal
+            advice. Nothing you enter creates a consultant-client relationship.
           </p>
         </div>
       </section>
