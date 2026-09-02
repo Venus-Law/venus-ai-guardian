@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ClipboardCheck, Copy, Download, History, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAiStream } from "@/lib/use-ai-stream";
+import { saveRiskAssessment } from "@/lib/risk-assessments.functions";
 import {
   riskQuestions,
   riskSections,
@@ -144,6 +145,28 @@ export function AiProgramAssessment({
     setStep(steps.length + 1);
     void run({ organization, industry, jurisdictions: jurisdictions.join(", "), answers });
   };
+
+  // Archive the run once streaming finishes. Saving from the client (rather
+  // than the streaming endpoint) guarantees the write completes.
+  const [saved, setSaved] = useState(false);
+  const savedForRef = useRef<string>("");
+  useEffect(() => {
+    if (!isReportStep || isStreaming || !text || savedForRef.current === text) return;
+    savedForRef.current = text;
+    setSaved(false);
+    saveRiskAssessment({
+      data: {
+        organization,
+        industry,
+        jurisdictions: jurisdictions.join(", "),
+        answers,
+        score,
+        report: text,
+      },
+    })
+      .then(() => setSaved(true))
+      .catch(() => toast.error("Could not archive this assessment."));
+  }, [isReportStep, isStreaming, text, organization, industry, jurisdictions, answers, score]);
 
   const download = () => {
     const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
@@ -317,9 +340,11 @@ export function AiProgramAssessment({
                   </Button>
                 )}
               </div>
-              <p className="mb-6 text-xs text-muted-foreground">
-                This assessment has been saved to your internal results archive.
-              </p>
+              {saved && (
+                <p className="mb-6 text-xs text-muted-foreground">
+                  This assessment has been saved to your internal results archive.
+                </p>
+              )}
               <MarkdownView text={text} />
             </div>
           )}

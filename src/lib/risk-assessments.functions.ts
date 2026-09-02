@@ -32,6 +32,49 @@ export const listRiskAssessments = createServerFn({ method: "GET" })
     return { assessments: data ?? [] };
   });
 
+const MAX_TEXT = 200_000;
+
+export const saveRiskAssessment = createServerFn({ method: "POST" })
+  .inputValidator((data: {
+    organization?: string;
+    industry?: string;
+    jurisdictions?: string;
+    answers?: RiskAnswers;
+    score?: RiskScore;
+    report?: string;
+  }) => {
+    if (!data || typeof data !== "object") throw new Error("Invalid payload");
+    const answers = data.answers && typeof data.answers === "object" ? data.answers : {};
+    if (Object.keys(answers).length === 0) throw new Error("Missing answers");
+    if (!data.score || typeof data.score.percent !== "number") throw new Error("Missing score");
+    const report = typeof data.report === "string" ? data.report.slice(0, MAX_TEXT) : "";
+    return {
+      organization: String(data.organization ?? "").slice(0, 200),
+      industry: String(data.industry ?? "").slice(0, 200),
+      jurisdictions: String(data.jurisdictions ?? "").slice(0, 500),
+      answers,
+      score: data.score,
+      report,
+    };
+  })
+  .handler(async ({ data }) => {
+    // Public by design: any visitor completing the wizard archives their run.
+    // RLS denies client writes, so this goes through the privileged client.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("risk_assessments").insert({
+      organization: data.organization,
+      industry: data.industry,
+      jurisdictions: data.jurisdictions,
+      answers: data.answers,
+      score: data.score,
+      risk_tier: data.score.tier,
+      risk_percent: data.score.percent,
+      report: data.report,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true as const };
+  });
+
 export const deleteRiskAssessment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { id: string }) => {
