@@ -9,7 +9,7 @@ import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
-const SITE_NAME = "Guarded Intellect"
+const SITE_NAME = "Venus AI Consulting"
 const SENDER_DOMAIN = "notify.venusaiconsulting.com"
 const ROOT_DOMAIN = "venusaiconsulting.com"
 const FROM_DOMAIN = "notify.venusaiconsulting.com"
