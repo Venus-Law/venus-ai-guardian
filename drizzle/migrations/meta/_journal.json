@@ -8,6 +8,13 @@
       "when": 1788129915502,
       "tag": "0000_create_risk_assessments",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1788314792146,
+      "tag": "0001_grant_execute_has_role",
+      "breakpoints": true
     }
   ]
 }
