@@ -87,7 +87,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/connect" className="hover:text-foreground">
-                  
+                  Connect an AI Assistant
                 </Link>
               </li>
             </ul>
