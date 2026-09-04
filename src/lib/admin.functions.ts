@@ -68,13 +68,23 @@ export type AdminOverview = {
   riskAssessments: number;
   marketingReviews: number;
   brokenLinks: number;
+  clients: number;
+  proposals: number;
   recentInquiries: { id: string; name: string; practice_area: string; created_at: string }[];
 };
 
 export const getAdminOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AdminOverview> => {
-    const count = async (table: "contact_inquiries" | "risk_assessments" | "marketing_reviews" | "broken_link_reports") => {
+    const count = async (
+      table:
+        | "contact_inquiries"
+        | "risk_assessments"
+        | "marketing_reviews"
+        | "broken_link_reports"
+        | "clients"
+        | "proposals",
+    ) => {
       const { count: total, error } = await context.supabase
         .from(table)
         .select("id", { count: "exact", head: true });
@@ -82,12 +92,15 @@ export const getAdminOverview = createServerFn({ method: "GET" })
       return total ?? 0;
     };
 
-    const [inquiries, riskAssessments, marketingReviews, brokenLinks] = await Promise.all([
-      count("contact_inquiries"),
-      count("risk_assessments"),
-      count("marketing_reviews"),
-      count("broken_link_reports"),
-    ]);
+    const [inquiries, riskAssessments, marketingReviews, brokenLinks, clients, proposals] =
+      await Promise.all([
+        count("contact_inquiries"),
+        count("risk_assessments"),
+        count("marketing_reviews"),
+        count("broken_link_reports"),
+        count("clients"),
+        count("proposals"),
+      ]);
 
     const { data: recent, error: recentError } = await context.supabase
       .from("contact_inquiries")
