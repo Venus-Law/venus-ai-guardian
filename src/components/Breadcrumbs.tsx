@@ -69,7 +69,8 @@ function buildTrail(pathname: string): Crumb[] {
     trail.push({ label, to: base });
     const slug = segments[segments.length - 1] ?? "";
     const tool = toolSections.find((section) => section.slug === slug);
-    trail.push({ label: tool?.name ?? titleize(slug) });
+    const isId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    trail.push({ label: tool?.name ?? (isId ? "Profile" : titleize(slug)) });
   } else {
     trail.push({ label });
   }
