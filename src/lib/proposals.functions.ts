@@ -47,13 +47,13 @@ export const listProposals = createServerFn({ method: "GET" })
 export const saveProposal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: {
-    id?: string;
-    clientId?: string;
-    title?: string;
-    feeStructure?: string;
-    scope?: string;
-    body?: string;
-    recipientEmail?: string;
+    id?: string | undefined;
+    clientId?: string | undefined;
+    title?: string | undefined;
+    feeStructure?: string | undefined;
+    scope?: string | undefined;
+    body?: string | undefined;
+    recipientEmail?: string | undefined;
   }) => {
     if (!data?.id && !data?.clientId) throw new Error("Missing client");
     return {
