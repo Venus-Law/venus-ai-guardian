@@ -115,6 +115,8 @@ export const getAdminOverview = createServerFn({ method: "GET" })
       riskAssessments,
       marketingReviews,
       brokenLinks,
+      clients,
+      proposals,
       recentInquiries: recent ?? [],
     };
   });
