@@ -128,7 +128,11 @@ export function Footer() {
             <Link to="/terms" className="hover:text-foreground">
               Terms of Use
             </Link>
+            <Link to="/auth" className="hover:text-foreground">
+              Administrator Sign In
+            </Link>
           </div>
+
         </div>
 
         <p className="mt-8 max-w-4xl text-xs leading-relaxed text-muted-foreground/80">
