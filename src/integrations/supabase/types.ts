@@ -44,6 +44,48 @@ export type Database = {
         }
         Relationships: []
       }
+      clients: {
+        Row: {
+          company: string
+          created_at: string
+          email: string
+          id: string
+          industry: string
+          jurisdictions: string
+          name: string
+          notes: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          industry?: string
+          jurisdictions?: string
+          name: string
+          notes?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          industry?: string
+          jurisdictions?: string
+          name?: string
+          notes?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contact_inquiries: {
         Row: {
           company: string | null
@@ -139,6 +181,56 @@ export type Database = {
           summary?: string
         }
         Relationships: []
+      }
+      proposals: {
+        Row: {
+          body: string
+          client_id: string
+          created_at: string
+          fee_structure: string
+          id: string
+          recipient_email: string
+          scope: string
+          sent_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body?: string
+          client_id: string
+          created_at?: string
+          fee_structure?: string
+          id?: string
+          recipient_email?: string
+          scope?: string
+          sent_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          client_id?: string
+          created_at?: string
+          fee_structure?: string
+          id?: string
+          recipient_email?: string
+          scope?: string
+          sent_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposals_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       risk_assessments: {
         Row: {
