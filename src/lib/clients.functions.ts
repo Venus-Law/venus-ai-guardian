@@ -165,18 +165,21 @@ export const getClientActivity = createServerFn({ method: "GET" })
       .single<ClientRow>();
     if (error) throw new Error(error.message);
 
-    const inquiriesQuery = context.supabase
+    const { data: allInquiries } = await context.supabase
       .from("contact_inquiries")
       .select("id, name, email, company, practice_area, message, created_at")
       .order("created_at", { ascending: false })
-      .limit(50);
+      .limit(500);
 
-    const filters: string[] = [];
-    if (client.email) filters.push(`email.ilike.${client.email}`);
-    if (client.company) filters.push(`company.ilike.${client.company}`);
-    const { data: inquiries } = filters.length
-      ? await inquiriesQuery.or(filters.join(","))
-      : { data: [] as ClientActivity["inquiries"] };
+    const clientEmail = client.email.toLowerCase();
+    const clientCompany = client.company.toLowerCase();
+    const inquiries = (allInquiries ?? []).filter((row) => {
+      const email = (row.email ?? "").toLowerCase();
+      const company = (row.company ?? "").toLowerCase();
+      return (
+        (clientEmail && email === clientEmail) || (clientCompany && company === clientCompany)
+      );
+    });
 
     const org = client.company || client.name;
     const { data: assessments } = await context.supabase
