@@ -38,6 +38,7 @@ import { Route as AuthenticatedBrokenLinksRouteImport } from './routes/_authenti
 import { Route as AuthenticatedInquiriesRouteImport } from './routes/_authenticated/inquiries'
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
 import { Route as AuthenticatedMarketingHistoryRouteImport } from './routes/_authenticated/marketing-history'
+import { Route as AuthenticatedProposalsRouteImport } from './routes/_authenticated/proposals'
 import { Route as AuthenticatedRiskAssessmentHistoryRouteImport } from './routes/_authenticated/risk-assessment-history'
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
 import { Route as ApiKbAskRouteImport } from './routes/api/kb-ask'
@@ -52,6 +53,8 @@ import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
+import { Route as AuthenticatedClientsIdRouteImport } from './routes/_authenticated/clients.$id'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -205,6 +208,11 @@ const AuthenticatedMarketingHistoryRoute =
     path: '/marketing-history',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedProposalsRoute = AuthenticatedProposalsRouteImport.update({
+  id: '/proposals',
+  path: '/proposals',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRiskAssessmentHistoryRoute =
   AuthenticatedRiskAssessmentHistoryRouteImport.update({
     id: '/risk-assessment-history',
@@ -277,6 +285,17 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedClientsIndexRoute =
+  AuthenticatedClientsIndexRouteImport.update({
+    id: '/clients/',
+    path: '/clients/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedClientsIdRoute = AuthenticatedClientsIdRouteImport.update({
+  id: '/clients/$id',
+  path: '/clients/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -323,6 +342,7 @@ export interface FileRoutesByFullPath {
   '/inquiries': typeof AuthenticatedInquiriesRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/proposals': typeof AuthenticatedProposalsRoute
   '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
@@ -337,6 +357,8 @@ export interface FileRoutesByFullPath {
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/clients/$id': typeof AuthenticatedClientsIdRoute
+  '/clients/': typeof AuthenticatedClientsIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -370,6 +392,7 @@ export interface FileRoutesByTo {
   '/inquiries': typeof AuthenticatedInquiriesRoute
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/proposals': typeof AuthenticatedProposalsRoute
   '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
@@ -384,6 +407,8 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/clients/$id': typeof AuthenticatedClientsIdRoute
+  '/clients': typeof AuthenticatedClientsIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -419,6 +444,7 @@ export interface FileRoutesById {
   '/_authenticated/inquiries': typeof AuthenticatedInquiriesRoute
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/_authenticated/marketing-history': typeof AuthenticatedMarketingHistoryRoute
+  '/_authenticated/proposals': typeof AuthenticatedProposalsRoute
   '/_authenticated/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
   '/api/kb-ask': typeof ApiKbAskRoute
@@ -433,6 +459,8 @@ export interface FileRoutesById {
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/_authenticated/clients/$id': typeof AuthenticatedClientsIdRoute
+  '/_authenticated/clients/': typeof AuthenticatedClientsIndexRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -468,6 +496,7 @@ export interface FileRouteTypes {
     | '/inquiries'
     | '/knowledge-base'
     | '/marketing-history'
+    | '/proposals'
     | '/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
@@ -482,6 +511,8 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/clients/$id'
+    | '/clients/'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -515,6 +546,7 @@ export interface FileRouteTypes {
     | '/inquiries'
     | '/knowledge-base'
     | '/marketing-history'
+    | '/proposals'
     | '/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
@@ -529,6 +561,8 @@ export interface FileRouteTypes {
     | '/tools'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/clients/$id'
+    | '/clients'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -563,6 +597,7 @@ export interface FileRouteTypes {
     | '/_authenticated/inquiries'
     | '/_authenticated/knowledge-base'
     | '/_authenticated/marketing-history'
+    | '/_authenticated/proposals'
     | '/_authenticated/risk-assessment-history'
     | '/api/drafting-draft'
     | '/api/kb-ask'
@@ -577,6 +612,8 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/_authenticated/clients/$id'
+    | '/_authenticated/clients/'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -830,6 +867,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMarketingHistoryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/proposals': {
+      id: '/_authenticated/proposals'
+      path: '/proposals'
+      fullPath: '/proposals'
+      preLoaderRoute: typeof AuthenticatedProposalsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/risk-assessment-history': {
       id: '/_authenticated/risk-assessment-history'
       path: '/risk-assessment-history'
@@ -928,6 +972,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/clients/': {
+      id: '/_authenticated/clients/'
+      path: '/clients'
+      fullPath: '/clients/'
+      preLoaderRoute: typeof AuthenticatedClientsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/clients/$id': {
+      id: '/_authenticated/clients/$id'
+      path: '/clients/$id'
+      fullPath: '/clients/$id'
+      preLoaderRoute: typeof AuthenticatedClientsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -958,7 +1016,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInquiriesRoute: typeof AuthenticatedInquiriesRoute
   AuthenticatedKnowledgeBaseRoute: typeof AuthenticatedKnowledgeBaseRoute
   AuthenticatedMarketingHistoryRoute: typeof AuthenticatedMarketingHistoryRoute
+  AuthenticatedProposalsRoute: typeof AuthenticatedProposalsRoute
   AuthenticatedRiskAssessmentHistoryRoute: typeof AuthenticatedRiskAssessmentHistoryRoute
+  AuthenticatedClientsIdRoute: typeof AuthenticatedClientsIdRoute
+  AuthenticatedClientsIndexRoute: typeof AuthenticatedClientsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -967,8 +1028,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInquiriesRoute: AuthenticatedInquiriesRoute,
   AuthenticatedKnowledgeBaseRoute: AuthenticatedKnowledgeBaseRoute,
   AuthenticatedMarketingHistoryRoute: AuthenticatedMarketingHistoryRoute,
+  AuthenticatedProposalsRoute: AuthenticatedProposalsRoute,
   AuthenticatedRiskAssessmentHistoryRoute:
     AuthenticatedRiskAssessmentHistoryRoute,
+  AuthenticatedClientsIdRoute: AuthenticatedClientsIdRoute,
+  AuthenticatedClientsIndexRoute: AuthenticatedClientsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { FileText, Inbox, LinkIcon, ShieldCheck } from "lucide-react";
+import { FileText, Inbox, LinkIcon, Send, ShieldCheck, Users } from "lucide-react";
 import { getAdminOverview, getAdminStatus } from "@/lib/admin.functions";
 import { AccessRestricted, AdminShell } from "@/components/AdminShell";
 
@@ -25,6 +25,20 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 const cards = [
+  {
+    key: "clients" as const,
+    label: "Client profiles",
+    to: "/clients",
+    icon: Users,
+    description: "Profiles, activity history, and proposal drafting.",
+  },
+  {
+    key: "proposals" as const,
+    label: "Proposals",
+    to: "/proposals",
+    icon: Send,
+    description: "Drafted, sent, accepted, and declined proposals.",
+  },
   {
     key: "inquiries" as const,
     label: "Contact inquiries",
@@ -91,7 +105,7 @@ function AdminDashboard() {
             Everything submitted through the site, in one place.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card) => {
               const Icon = card.icon;
               const count = overview.data?.[card.key];
