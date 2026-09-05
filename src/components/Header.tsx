@@ -3,27 +3,32 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
-const practiceLinks = [
-  { label: "Intellectual Property", to: "/intellectual-property" as const },
-  { label: "Data Privacy", to: "/data-privacy" as const },
-  { label: "AI Governance", to: "/ai-governance" as const },
+const serviceLinks = [
+  { label: "All services", to: "/services" as const },
+  { label: "Implementation", to: "/services/implementation" as const },
+  { label: "Legal Tech & Tools", to: "/services/legal-tech" as const },
+  { label: "Governance", to: "/services/governance" as const },
+  { label: "Strategy", to: "/services/strategy" as const },
 ];
 
 const aiToolsLinks = [
   { label: "Tool Directory", to: "/tools" as const },
-  { label: "Drafting Assistant", to: "/drafting-assistant" as const },
-  { label: "Policy Draft Generator", to: "/policy-generator" as const },
+  { label: "Contract Builder", to: "/drafting-assistant" as const },
+  { label: "Policy Builder", to: "/policy-generator" as const },
+  { label: "Marketing Content Review", to: "/marketing-review" as const },
+  { label: "AI Program Assessment", to: "/risk-assessment" as const },
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
 const firmLinks = [
   { label: "Overview", to: "/ai-tools" as const },
+  { label: "Data Privacy", to: "/data-privacy" as const },
   { label: "Matters", to: "/matters" as const },
   { label: "Fees", to: "/fees" as const },
 ];
 
 const navGroups = [
-  { label: "Service Areas", links: practiceLinks },
+  { label: "Services", links: serviceLinks },
   { label: "AI Tools", links: aiToolsLinks },
   { label: "About Us", links: firmLinks },
 ];

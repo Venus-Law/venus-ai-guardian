@@ -74,7 +74,7 @@ function CookiePolicyPage() {
         {
           heading: "6. AI tools and local storage",
           paragraphs: [
-            "Features such as the policy draft generator, AI governance risk assessment, and knowledge assistant may use browser storage to hold the text you enter and the output you receive while you work. This stays on your device and is not sent anywhere except to generate the result you requested. Clearing your browser storage removes it.",
+            "Features such as the policy builder, AI governance risk assessment, and knowledge assistant may use browser storage to hold the text you enter and the output you receive while you work. This stays on your device and is not sent anywhere except to generate the result you requested. Clearing your browser storage removes it.",
             "Do not enter confidential or privileged information into these tools. See our Privacy Policy for details.",
           ],
         },

@@ -23,9 +23,10 @@ export type ToolSectionEntry = {
   summary: string;
   href: string;
   items: { title: string; description: string }[];
+  level: SkillLevel;
 };
 
-const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
+const baseToolSections: Omit<ToolSectionEntry, "slug" | "level">[] = [
   {
     eyebrow: "Playbook",
     name: negotiationPlaybook.name,
@@ -126,9 +127,36 @@ const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
   },
 ];
 
+export const skillLevels = ["Beginner", "Intermediate", "Advanced"] as const;
+export type SkillLevel = (typeof skillLevels)[number];
+
+export const skillLevelBlurbs: Record<SkillLevel, string> = {
+  Beginner: "Start here if your team is new to AI — learning, comparing, and building habits.",
+  Intermediate: "For teams already using AI who want repeatable drafting and review workflows.",
+  Advanced: "For programs with governance in place that need monitoring and oversight depth.",
+};
+
+const LEVEL_BY_EYEBROW: Record<string, SkillLevel> = {
+  Training: "Beginner",
+  Handbook: "Beginner",
+  "Prompting Suite": "Beginner",
+  Comparison: "Beginner",
+  ROI: "Beginner",
+  Playbook: "Intermediate",
+  Review: "Intermediate",
+  Drafting: "Intermediate",
+  Analyzer: "Intermediate",
+  Automation: "Intermediate",
+  Escalation: "Intermediate",
+  "Thought Leadership": "Intermediate",
+  Monitoring: "Advanced",
+  "Vendor Assessment": "Advanced",
+};
+
 export const toolSections: ToolSectionEntry[] = baseToolSections.map((section) => ({
   ...section,
   slug: toolSlug(section.name),
+  level: LEVEL_BY_EYEBROW[section.eyebrow] ?? "Intermediate",
 }));
 
 export const getToolSection = (slug: string) => toolSections.find((s) => s.slug === slug);

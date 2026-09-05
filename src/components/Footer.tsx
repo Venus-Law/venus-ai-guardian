@@ -23,28 +23,33 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Consulting and technical advisory for intellectual property, data privacy, and AI governance and deployment.
+              AI implementation, legal tech, governance, and strategy advisory for teams putting AI to work responsibly.
             </p>
           </div>
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
-              Service Areas
+              Services
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link to="/intellectual-property" className="hover:text-foreground">
-                  Intellectual Property
+                <Link to="/services/implementation" className="hover:text-foreground">
+                  Implementation
                 </Link>
               </li>
               <li>
-                <Link to="/data-privacy" className="hover:text-foreground">
-                  Data Privacy &amp; Protection
+                <Link to="/services/legal-tech" className="hover:text-foreground">
+                  Legal Tech &amp; Tools
                 </Link>
               </li>
               <li>
-                <Link to="/ai-governance" className="hover:text-foreground">
-                  AI Operations &amp; Governance
+                <Link to="/services/governance" className="hover:text-foreground">
+                  Governance
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/strategy" className="hover:text-foreground">
+                  Strategy
                 </Link>
               </li>
               <li>
@@ -77,7 +82,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/policy-generator" className="hover:text-foreground">
-                  Policy Draft Generator
+                  Policy Builder
                 </Link>
               </li>
               <li>

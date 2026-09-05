@@ -49,6 +49,11 @@ import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesGovernanceRouteImport } from './routes/services.governance'
+import { Route as ServicesImplementationRouteImport } from './routes/services.implementation'
+import { Route as ServicesLegalTechRouteImport } from './routes/services.legal-tech'
+import { Route as ServicesStrategyRouteImport } from './routes/services.strategy'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -264,6 +269,31 @@ const MattersSlugRoute = MattersSlugRouteImport.update({
   path: '/matters/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesGovernanceRoute = ServicesGovernanceRouteImport.update({
+  id: '/services/governance',
+  path: '/services/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesImplementationRoute = ServicesImplementationRouteImport.update({
+  id: '/services/implementation',
+  path: '/services/implementation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesLegalTechRoute = ServicesLegalTechRouteImport.update({
+  id: '/services/legal-tech',
+  path: '/services/legal-tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesStrategyRoute = ServicesStrategyRouteImport.update({
+  id: '/services/strategy',
+  path: '/services/strategy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -352,8 +382,13 @@ export interface FileRoutesByFullPath {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -402,8 +437,13 @@ export interface FileRoutesByTo {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/tools': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -454,8 +494,13 @@ export interface FileRoutesById {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -506,8 +551,13 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters/'
+    | '/services/'
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -556,8 +606,13 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters'
+    | '/services'
     | '/tools'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -607,8 +662,13 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters/'
+    | '/services/'
     | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -652,8 +712,13 @@ export interface RootRouteChildren {
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   ApiVendorReportRoute: typeof ApiVendorReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
+  ServicesGovernanceRoute: typeof ServicesGovernanceRoute
+  ServicesImplementationRoute: typeof ServicesImplementationRoute
+  ServicesLegalTechRoute: typeof ServicesLegalTechRoute
+  ServicesStrategyRoute: typeof ServicesStrategyRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -944,6 +1009,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MattersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/governance': {
+      id: '/services/governance'
+      path: '/services/governance'
+      fullPath: '/services/governance'
+      preLoaderRoute: typeof ServicesGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/implementation': {
+      id: '/services/implementation'
+      path: '/services/implementation'
+      fullPath: '/services/implementation'
+      preLoaderRoute: typeof ServicesImplementationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/legal-tech': {
+      id: '/services/legal-tech'
+      path: '/services/legal-tech'
+      fullPath: '/services/legal-tech'
+      preLoaderRoute: typeof ServicesLegalTechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/strategy': {
+      id: '/services/strategy'
+      path: '/services/strategy'
+      fullPath: '/services/strategy'
+      preLoaderRoute: typeof ServicesStrategyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -1072,8 +1172,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskReportRoute: ApiRiskReportRoute,
   ApiVendorReportRoute: ApiVendorReportRoute,
   MattersSlugRoute: MattersSlugRoute,
+  ServicesGovernanceRoute: ServicesGovernanceRoute,
+  ServicesImplementationRoute: ServicesImplementationRoute,
+  ServicesLegalTechRoute: ServicesLegalTechRoute,
+  ServicesStrategyRoute: ServicesStrategyRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,

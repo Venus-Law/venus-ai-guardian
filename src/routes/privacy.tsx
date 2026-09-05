@@ -82,7 +82,7 @@ function PrivacyPage() {
         {
           heading: "6. AI tools on this site",
           paragraphs: [
-            "Features such as the policy draft generator, AI governance risk assessment, and knowledge assistant send the text you enter to a third-party AI model provider so it can generate a response. That provider processes your input to return the result.",
+            "Features such as the policy builder, AI governance risk assessment, and knowledge assistant send the text you enter to a third-party AI model provider so it can generate a response. That provider processes your input to return the result.",
             "Do not enter confidential, privileged, trade secret, or sensitive personal information into these tools. If you have been given access to the internal knowledge base, only upload materials you are authorized to upload.",
             "Output from these tools is an automated draft for informational purposes. It is not legal advice, and it is not reviewed by a consultant or an attorney unless you engage us to do so.",
           ],

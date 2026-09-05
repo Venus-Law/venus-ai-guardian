@@ -54,7 +54,7 @@ export const policyStandards = [
   "Colorado AI Act (SB 24-205)",
   "GDPR",
   "UK GDPR / Data Protection Act 2018",
-  "CCPA / CPRA",
+  "US state privacy laws",
   "Other US state privacy laws (VA, CO, CT, TX)",
   "HIPAA",
   "GLBA",

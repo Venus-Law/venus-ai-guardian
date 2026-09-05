@@ -65,7 +65,7 @@ function TermsPage() {
         {
           heading: "5. Using the AI tools",
           paragraphs: [
-            "This site offers automated tools including a policy draft generator, an AI governance risk assessment, a knowledge assistant, and a tool directory. They exist to help you organize your thinking, not to replace professional judgment. By using them you agree to the following:",
+            "This site offers automated tools including a policy builder, an AI governance risk assessment, a knowledge assistant, and a tool directory. They exist to help you organize your thinking, not to replace professional judgment. By using them you agree to the following:",
           ],
           bullets: [
             "Every output is an unreviewed first draft that a qualified professional must review, edit, and validate before you rely on it or publish it.",

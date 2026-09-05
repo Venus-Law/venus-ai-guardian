@@ -197,6 +197,6 @@ export const SUPER_PROMPT_PARTS = [
   { num: "03", title: "Response Format Instructions", desc: "Specify the structure: begin with a 3–5 bullet executive summary, use clear headers and subheaders, bold key findings and recommendations, use predefined risk categories for document review, and conclude with a 'Next Steps' section containing actionable specific recommendations." },
 ];
 
-export const SUITE_FRAMEWORKS = ["EU AI Act", "IMDA Jan 2026", "NIST AI RMF", "UK AI Reg", "GDPR/CCPA", "DMCA §512", "NYC LL 144", "CO CADMA"];
+export const SUITE_FRAMEWORKS = ["EU AI Act", "IMDA Jan 2026", "NIST AI RMF", "UK AI Reg", "GDPR / US state privacy", "DMCA §512", "NYC LL 144", "CO CADMA"];
 
 export const SUITE_ENGAGEMENT_TYPES = ["\n", "\n", "\n", "\n", "\n"];

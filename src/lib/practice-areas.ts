@@ -116,10 +116,10 @@ export const practiceAreaPages: PracticeAreaContent[] = [
     title: "Data Privacy & Protection",
     headline: "Privacy programs your teams can actually run.",
     intro:
-      "We design privacy compliance that fits how your product handles data — covering GDPR, CCPA/CPRA, sectoral rules, vendor risk, and incident readiness.",
+      "We design privacy compliance that fits how your product handles data — covering GDPR, US state privacy laws, sectoral rules, vendor risk, and incident readiness.",
     metaTitle: "Data Privacy & Protection Consulting | Venus AI Consulting",
     metaDescription:
-      "GDPR and CCPA compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response advisory.",
+      "GDPR and US state privacy compliance, privacy program design, data-processing agreements, cross-border transfers, and incident response advisory.",
     services: [
       {
         title: "Privacy program design",
@@ -127,7 +127,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
           "Data mapping, records of processing, lawful-basis analysis, retention schedules, and governance that scales with headcount.",
       },
       {
-        title: "GDPR & CCPA/CPRA compliance",
+        title: "GDPR & US state privacy compliance",
         description:
           "Gap assessments, notices, consent and opt-out mechanics, DPIAs, and responses to regulator inquiries.",
       },
@@ -183,7 +183,7 @@ export const practiceAreaPages: PracticeAreaContent[] = [
           "It can. GDPR reaches organizations that offer goods or services to people in the EU or monitor their behavior, regardless of where the company is incorporated. We assess your actual data flows and marketing footprint rather than assuming based on where you're headquartered.",
       },
       {
-        question: "What triggers CCPA/CPRA obligations?",
+        question: "What triggers US state privacy obligations?",
         answer:
           "California's thresholds turn on revenue, the volume of consumer personal information processed, and whether you derive significant revenue from sharing or selling it. Several other US states now have their own thresholds, so we review multi-state exposure together.",
       },

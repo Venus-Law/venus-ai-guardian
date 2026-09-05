@@ -49,7 +49,7 @@ export const Route = createFileRoute("/api/risk-report")({
               "In 'Top findings', give each finding a heading, a one-line 'Why it matters', and a concrete remediation.",
               "Every next step must have an owner role and a rough effort level (light / moderate / heavy).",
               "Reference NIST AI RMF, ISO/IEC 42001, the EU AI Act, and applicable US state privacy laws only where genuinely relevant to the answers given.",
-              "When the jurisdiction is 'US' (without a specific state), treat it as covering all US federal and state jurisdictions, including but not limited to California (CCPA/CPRA), Colorado (CPA), Virginia (VCDPA), Connecticut (CTDPA), Utah (UCPA), Texas, New York, Illinois (BIPA), and any other emerging state AI or privacy laws. Discuss the full US regulatory landscape rather than a single state.",
+              "When the jurisdiction is 'US' (without a specific state), treat it as covering all US federal and state jurisdictions, including but not limited to California, Colorado (CPA), Virginia (VCDPA), Connecticut (CTDPA), Utah (UCPA), Texas, New York, Illinois (BIPA), and any other emerging state AI or privacy laws. Discuss the full US regulatory landscape rather than a single state.",
               "Be candid about weak areas; do not soften them. End with one line noting this is an assessment, not legal advice.",
             ].join(" "),
             prompt: [

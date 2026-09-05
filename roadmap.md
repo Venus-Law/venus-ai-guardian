@@ -9,3 +9,12 @@
 - [x] Client profiles with activity, assessments, inquiries
 - [x] AI-drafted proposals, edit, save, email send with history
 - [x] Proposals list + dashboard cards
+
+## Meeting follow-ups (Oct)
+- [x] Restructure navigation into Services (Implementation, Legal Tech & Tools, Governance, Strategy) + AI Tools
+- [x] Remove CCPA/CPRA naming from public-facing tools and templates
+- [x] Rename Drafting Assistant -> Contract Builder, Policy Draft Generator -> Policy Builder
+- [x] Group the tool directory by skill level
+- [x] Add Product Specs review category to Marketing Content Review
+- [x] Capture AI competency + legal-advice interest on the contact form
+- [ ] Out of scope here: paywall/trial + pricing model, Zoho CRM sync, YC platform onboarding, UPL memo (Phil)

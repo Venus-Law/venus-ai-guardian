@@ -5,7 +5,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-import { toolSections } from "@/lib/tool-sections";
+import { skillLevelBlurbs, skillLevels, toolSections } from "@/lib/tool-sections";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 import { ExternalToolLink } from "@/components/ExternalToolLink";
 
@@ -92,8 +92,16 @@ function ToolsDirectoryPage() {
               No tools match “{query}”. Try a different search.
             </p>
           ) : (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((tool) => (
+          <div className="space-y-16">
+          {skillLevels.map((level) => {
+            const group = filtered.filter((tool) => tool.level === level);
+            if (group.length === 0) return null;
+            return (
+              <div key={level}>
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">{level}</h2>
+                <p className="mt-2 max-w-2xl text-muted-foreground">{skillLevelBlurbs[level]}</p>
+                <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {group.map((tool) => (
               <article
                 key={tool.name}
                 className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
@@ -138,6 +146,10 @@ function ToolsDirectoryPage() {
                 </div>
               </article>
             ))}
+                </div>
+              </div>
+            );
+          })}
           </div>
           )}
 

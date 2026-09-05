@@ -35,11 +35,11 @@ const staticPages: SearchEntry[] = [
     keywords: "directory index list of tools",
   },
   {
-    title: "Policy Draft Generator",
+    title: "Policy Builder",
     path: "/policy-generator",
     group: "Pages",
     summary:
-      "Generate a first-draft AI governance or data privacy policy aligned to NIST AI RMF, ISO 42001, the EU AI Act, GDPR, or CCPA.",
+      "Generate a first-draft AI governance or data privacy policy aligned to NIST AI RMF, ISO 42001, the EU AI Act, GDPR, or US state privacy laws.",
     keywords: "policy generator draft nist iso 42001 eu ai act gdpr ccpa privacy policy template",
   },
   {

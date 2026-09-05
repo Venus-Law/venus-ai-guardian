@@ -88,28 +88,34 @@ export type Database = {
       }
       contact_inquiries: {
         Row: {
+          ai_competency: string | null
           company: string | null
           created_at: string
           email: string
           id: string
+          legal_advice_interest: string | null
           message: string
           name: string
           practice_area: string
         }
         Insert: {
+          ai_competency?: string | null
           company?: string | null
           created_at?: string
           email: string
           id?: string
+          legal_advice_interest?: string | null
           message: string
           name: string
           practice_area: string
         }
         Update: {
+          ai_competency?: string | null
           company?: string | null
           created_at?: string
           email?: string
           id?: string
+          legal_advice_interest?: string | null
           message?: string
           name?: string
           practice_area?: string
