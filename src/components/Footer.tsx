@@ -29,22 +29,27 @@ export function Footer() {
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
-              Service Areas
+              Services
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link to="/intellectual-property" className="hover:text-foreground">
-                  Intellectual Property
+                <Link to="/services/implementation" className="hover:text-foreground">
+                  Implementation
                 </Link>
               </li>
               <li>
-                <Link to="/data-privacy" className="hover:text-foreground">
-                  Data Privacy &amp; Protection
+                <Link to="/services/legal-tech" className="hover:text-foreground">
+                  Legal Tech &amp; Tools
                 </Link>
               </li>
               <li>
-                <Link to="/ai-governance" className="hover:text-foreground">
-                  AI Operations &amp; Governance
+                <Link to="/services/governance" className="hover:text-foreground">
+                  Governance
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/strategy" className="hover:text-foreground">
+                  Strategy
                 </Link>
               </li>
               <li>

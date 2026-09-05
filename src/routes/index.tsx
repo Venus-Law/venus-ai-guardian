@@ -33,25 +33,32 @@ export const Route = createFileRoute("/")({
 
 const practiceAreas = [
   {
-    icon: FileText,
-    title: "Intellectual Property",
-    to: "/intellectual-property",
+    icon: Gauge,
+    title: "Implementation",
+    to: "/services/implementation",
     description:
-      "Patent and trademark strategy, trade-secret protection, licensing, portfolio management, and enforcement strategy for technology and life-sciences companies.",
+      "Tool selection, configuration, secure rollout, training, and workflow automation so AI actually gets used well inside your business.",
+  },
+  {
+    icon: FileText,
+    title: "Legal Tech & Tools",
+    to: "/services/legal-tech",
+    description:
+      "Contract and policy builders, marketing content review, and vendor assessment — configured around your own templates and risk tolerance.",
   },
   {
     icon: Shield,
-    title: "Data Privacy & Protection",
-    to: "/data-privacy",
+    title: "Governance",
+    to: "/services/governance",
     description:
-      "Privacy-program design, GDPR and US state privacy compliance, incident response, data-processing agreements, and cross-border data-transfer strategy.",
+      "System inventories, plain-English policies, risk tiering, vendor oversight, and reporting your leadership and customers can read.",
   },
   {
     icon: Brain,
-    title: "AI Operations & Governance",
-    to: "/ai-governance",
+    title: "Strategy",
+    to: "/services/strategy",
     description:
-      "AI governance frameworks, risk assessments, vendor diligence, regulatory readiness, and deployment strategy for shipping AI responsibly.",
+      "Where AI is worth the investment, what to build versus buy, and a twelve-month roadmap you can take to your board.",
   },
 ] as const;
 
@@ -198,14 +205,14 @@ function Index() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Service Areas
+              Services
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Where technology becomes a strategic solution.
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {practiceAreas.map((area) => (
               <Link
                 key={area.title}
@@ -269,7 +276,7 @@ function Index() {
             </Link>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {matters.slice(0, 3).map((matter) => (
               <Link
                 key={matter.slug}
