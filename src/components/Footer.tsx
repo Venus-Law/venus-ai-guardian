@@ -23,7 +23,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Consulting and technical advisory for intellectual property, data privacy, and AI governance and deployment.
+              AI implementation, legal tech, governance, and strategy advisory for teams putting AI to work responsibly.
             </p>
           </div>
 

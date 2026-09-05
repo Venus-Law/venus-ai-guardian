@@ -252,7 +252,7 @@ export function ContactForm() {
 
       <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-primary-foreground/60">
-          Submitting an inquiry does not create a consulting engagement or an attorney-client relationship.
+          Submitting an inquiry does not create a consulting engagement or a consultant-client relationship.
         </p>
         <Button
           type="submit"
