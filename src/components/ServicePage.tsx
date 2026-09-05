@@ -181,8 +181,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             {others.map((page) => (
               <Link
                 key={page.slug}
-                to="/services/$slug"
-                params={{ slug: page.slug }}
+                to={page.path}
                 className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
               >
                 <div>
