@@ -1,5 +1,6 @@
 export type ServiceContent = {
   slug: "implementation" | "legal-tech" | "governance" | "strategy";
+  path: "/services/implementation" | "/services/legal-tech" | "/services/governance" | "/services/strategy";
   level: string;
   eyebrow: string;
   title: string;
@@ -19,6 +20,7 @@ export type ServiceContent = {
 export const servicePages: ServiceContent[] = [
   {
     slug: "implementation",
+    path: "/services/implementation",
     level: "Start here",
     eyebrow: "Services",
     navLabel: "Implementation",
@@ -109,6 +111,7 @@ export const servicePages: ServiceContent[] = [
   },
   {
     slug: "legal-tech",
+    path: "/services/legal-tech",
     level: "Build",
     eyebrow: "Services",
     navLabel: "Legal Tech & Tools",
@@ -187,6 +190,7 @@ export const servicePages: ServiceContent[] = [
   },
   {
     slug: "governance",
+    path: "/services/governance",
     level: "Control",
     eyebrow: "Services",
     navLabel: "Governance",
@@ -265,6 +269,7 @@ export const servicePages: ServiceContent[] = [
   },
   {
     slug: "strategy",
+    path: "/services/strategy",
     level: "Advise",
     eyebrow: "Services",
     navLabel: "Strategy",
