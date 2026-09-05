@@ -253,7 +253,7 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("Legal Document Drafting Assistant"),
+    slug: toolSlug("Contract Builder"),
     overview: [
       "Assembles first drafts from your own precedent and clause library rather than generating language from nothing, then flags the provisions that need a human decision.",
       "The output is a starting draft with visible open questions — never a document to send as-is.",

@@ -77,7 +77,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/policy-generator" className="hover:text-foreground">
-                  Policy Draft Generator
+                  Policy Builder
                 </Link>
               </li>
               <li>

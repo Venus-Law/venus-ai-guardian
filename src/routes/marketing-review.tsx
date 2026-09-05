@@ -56,7 +56,7 @@ const MATERIAL_TYPES = [
 
 const JURISDICTIONS = [
   "US Federal (FTC)",
-  "US California (CCPA/CPRA)",
+  "US state privacy laws",
   "European Union (GDPR / EU Consumer Law)",
   "United Kingdom (ASA / CAP / ICO / PECR)",
   "Canada (CASL / Competition Act)",
@@ -204,7 +204,7 @@ function buildGuidance(materialType: string) {
       intro: isSms
         ? "The Telephone Consumer Protection Act (TCPA) imposes some of the most stringent consent requirements in marketing law. Class action exposure under TCPA can reach $500–$1,500 per message, making compliance non-negotiable."
         : isPush
-          ? "Push notifications occupy a relatively uncodified legal space, but GDPR, CCPA, and platform policies (Apple/Google) impose meaningful obligations. Deceptive or unauthorized push campaigns generate both regulatory and platform enforcement risk."
+          ? "Push notifications occupy a relatively uncodified legal space, but GDPR, US state privacy laws, and platform policies (Apple/Google) impose meaningful obligations. Deceptive or unauthorized push campaigns generate both regulatory and platform enforcement risk."
           : "Email marketing is governed by the CAN-SPAM Act at the federal level and by CASL in Canada, with GDPR imposing additional consent requirements for EU recipients. These frameworks share core principles but differ significantly on consent.",
       cards: isSms
         ? [
@@ -228,7 +228,7 @@ function buildGuidance(materialType: string) {
           ? [
               {
                 title: "Consent Basis",
-                law: "GDPR Art. 6(1)(a); CCPA",
+                law: "GDPR Art. 6(1)(a); US state privacy laws",
                 body: "Push notifications require explicit, informed opt-in consent obtained through the OS permission dialog. This consent must be granular (separate from other notification types), freely given (not conditioned on app access), and withdrawable at any time. Document and timestamp all consents.",
               },
               {
@@ -263,16 +263,16 @@ function buildGuidance(materialType: string) {
     {
       h: "Privacy & Data Obligations",
       intro:
-        "Marketing materials frequently create implied representations about data collection, use, and sharing. These representations — even when informal — can give rise to FTC enforcement, GDPR violations, or CCPA/CPRA liability.",
+        "Marketing materials frequently create implied representations about data collection, use, and sharing. These representations — even when informal — can give rise to FTC enforcement, GDPR violations, or US state privacy liability.",
       cards: [
         {
           title: "Data Minimization & Purpose Limitation",
-          law: "GDPR Art. 5; CCPA",
+          law: "GDPR Art. 5; US state privacy laws",
           body: "Marketing that implies broad data collection or use for undisclosed purposes may constitute a deceptive trade practice. Ensure that any data practices described or implied in marketing materials are accurately reflected in your privacy policy and that consent scope matches stated use.",
         },
         {
           title: "Tracking & Cookie Representations",
-          law: "GDPR; ePrivacy; CCPA/CPRA",
+          law: "GDPR; ePrivacy; US state privacy laws",
           body: 'Statements about anonymized data, "no tracking," or "privacy-first" processing create substantive legal obligations. Any such claim must be technically accurate across all third-party integrations, including analytics, ad tech, and CRM platforms.',
         },
       ],
@@ -513,7 +513,7 @@ function MarketingReviewPage() {
                   {[
                     ["Claims Substantiation", "Unsubstantiated superlatives, guarantees, and comparative claims"],
                     ["Disclosure Obligations", "Endorsement, sponsorship, and material connection requirements"],
-                    ["Privacy & Consent", "GDPR, CCPA, TCPA, CAN-SPAM, and CASL compliance"],
+                    ["Privacy & Consent", "GDPR, US state privacy, TCPA, CAN-SPAM, and CASL compliance"],
                     ["Channel Rules", "Platform policies for SMS, push, email, social, and ads"],
                   ].map(([title, body]) => (
                     <div

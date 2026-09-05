@@ -281,7 +281,7 @@ export const draftStandards = [
   "EU AI Act",
   "GDPR",
   "UK GDPR / Data Protection Act 2018",
-  "CCPA / CPRA",
+  "US state privacy laws",
   "HIPAA",
   "SOC 2 / ISO 27001 control expectations",
   "Sector regulator guidance (financial services)",

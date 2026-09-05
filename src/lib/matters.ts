@@ -60,12 +60,12 @@ export const matters: Matter[] = [
     category: "Data Privacy",
     title: "Global Privacy Program",
     summary:
-      "Designed a GDPR and CCPA compliance program for a SaaS platform expanding into the EU and California markets.",
+      "Designed a GDPR and US state privacy compliance program for a SaaS platform expanding into the EU and California markets.",
     client: "B2B SaaS platform",
     practiceArea: { label: "Data Privacy & Protection", to: "/data-privacy" },
     metaTitle: "Global Privacy Program | Representative Matters | Venus AI Consulting",
     metaDescription:
-      "A GDPR and CCPA privacy program designed by Venus AI Consulting for a SaaS platform expanding into European and Californian markets.",
+      "A GDPR and US state privacy program designed by Venus AI Consulting for a SaaS platform expanding into European and Californian markets.",
     challenge:
       "Enterprise buyers were stalling deals over privacy questionnaires the company could not answer, and data flows had never been formally mapped.",
     approach: [
@@ -92,7 +92,7 @@ export const matters: Matter[] = [
     ],
     facts: [
       { label: "Engagement", value: "Program build" },
-      { label: "Scope", value: "GDPR, CCPA" },
+      { label: "Scope", value: "GDPR, US state privacy laws" },
       { label: "Regions", value: "EU, US" },
     ],
   },

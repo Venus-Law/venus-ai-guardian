@@ -43,13 +43,13 @@ import {
 export const Route = createFileRoute("/drafting-assistant")({
   head: () => ({
     meta: [
-      { title: "AI Drafting Assistant | Venus AI Consulting" },
+      { title: "Contract Builder | Venus AI Consulting" },
       {
         name: "description",
         content:
           "Turn an intake brief into a structured first draft of contracts, policies, and governance documents — precedent-based, clause-standard driven, and routed to an attorney for review.",
       },
-      { property: "og:title", content: "AI Drafting Assistant | Venus AI Consulting" },
+      { property: "og:title", content: "Contract Builder | Venus AI Consulting" },
       {
         property: "og:description",
         content:
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/drafting-assistant")({
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/tools" },
-        { name: "Drafting Assistant", path: "/drafting-assistant" },
+        { name: "Contract Builder", path: "/drafting-assistant" },
       ]),
     ],
   }),
@@ -165,7 +165,7 @@ function DraftingAssistantPage() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Drafting Assistant
+              Contract Builder
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
               From intake brief to a defensible first draft.

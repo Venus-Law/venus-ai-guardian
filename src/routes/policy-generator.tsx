@@ -32,13 +32,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/policy-generator")({
   head: () => ({
     meta: [
-      { title: "AI & Privacy Policy Draft Generator | Venus AI Consulting" },
+      { title: "AI & Privacy Policy Builder | Venus AI Consulting" },
       {
         name: "description",
         content:
-          "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, CCPA and more.",
+          "Generate a first-draft AI governance or data privacy policy from your own inputs and the standards you need to meet — NIST AI RMF, ISO 42001, EU AI Act, GDPR, US state privacy laws and more.",
       },
-      { property: "og:title", content: "AI & Privacy Policy Draft Generator | Venus AI Consulting" },
+      { property: "og:title", content: "AI & Privacy Policy Builder | Venus AI Consulting" },
       {
         property: "og:description",
         content:
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/policy-generator")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Policy Draft Generator", path: "/policy-generator" }])],
+    scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Policy Builder", path: "/policy-generator" }])],
   }),
   component: PolicyGeneratorPage,
 });
@@ -105,7 +105,7 @@ function PolicyGeneratorPage() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Policy Draft Generator
+              Policy Builder
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
               A structured policy draft, built from your facts and your standards.

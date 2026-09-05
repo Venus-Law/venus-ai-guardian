@@ -66,7 +66,7 @@ ENDORSEMENTS & DISCLOSURES (FTC 16 CFR Part 255, updated 2023):
 - Consumer testimonials not representative of typical results
 - Social media influencer material connection disclosures
 
-PRIVACY & DATA (GDPR Art. 6, 13; CCPA/CPRA; general):
+PRIVACY & DATA (GDPR Art. 6, 13; US state privacy laws; general):
 - Implied data collection without disclosed legal basis
 - Consent language that is pre-ticked, bundled, or coercive
 - Tracking/cookie representations

@@ -44,7 +44,7 @@ const practiceAreas = [
     title: "Data Privacy & Protection",
     to: "/data-privacy",
     description:
-      "Privacy-program design, GDPR and CCPA compliance, incident response, data-processing agreements, and cross-border data-transfer strategy.",
+      "Privacy-program design, GDPR and US state privacy compliance, incident response, data-processing agreements, and cross-border data-transfer strategy.",
   },
   {
     icon: Brain,
@@ -88,7 +88,7 @@ const whyEngagePoints = [
     icon: Compass,
     title: "Regulatory foresight",
     description:
-      "We track emerging EU AI Act, NIST AI RMF, GDPR, and CCPA developments so your roadmap stays ahead of the rules.",
+      "We track emerging EU AI Act, NIST AI RMF, and global privacy developments so your roadmap stays ahead of the rules.",
   },
   {
     icon: Shield,
