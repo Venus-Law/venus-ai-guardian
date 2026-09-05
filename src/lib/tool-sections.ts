@@ -26,7 +26,7 @@ export type ToolSectionEntry = {
   level: SkillLevel;
 };
 
-const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [
+const baseToolSections: Omit<ToolSectionEntry, "slug" | "level">[] = [
   {
     eyebrow: "Playbook",
     name: negotiationPlaybook.name,

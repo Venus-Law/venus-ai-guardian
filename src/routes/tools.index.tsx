@@ -5,7 +5,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-import { toolSections } from "@/lib/tool-sections";
+import { skillLevelBlurbs, skillLevels, toolSections } from "@/lib/tool-sections";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 import { ExternalToolLink } from "@/components/ExternalToolLink";
 
