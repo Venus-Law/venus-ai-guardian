@@ -49,6 +49,7 @@ import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -264,6 +265,11 @@ const MattersSlugRoute = MattersSlugRouteImport.update({
   path: '/matters/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -402,6 +409,7 @@ export interface FileRoutesByTo {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -454,6 +462,7 @@ export interface FileRoutesById {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -506,6 +515,7 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/$slug'
     | '/tools/$slug'
     | '/matters/'
     | '/tools/'
@@ -556,6 +566,7 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/$slug'
     | '/tools/$slug'
     | '/matters'
     | '/tools'
@@ -607,6 +618,7 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
+    | '/services/$slug'
     | '/tools/$slug'
     | '/matters/'
     | '/tools/'
@@ -652,6 +664,7 @@ export interface RootRouteChildren {
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   ApiVendorReportRoute: typeof ApiVendorReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -944,6 +957,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MattersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -1072,6 +1092,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskReportRoute: ApiRiskReportRoute,
   ApiVendorReportRoute: ApiVendorReportRoute,
   MattersSlugRoute: MattersSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
