@@ -23,6 +23,7 @@ export type ToolSectionEntry = {
   summary: string;
   href: string;
   items: { title: string; description: string }[];
+  level: SkillLevel;
 };
 
 const baseToolSections: Omit<ToolSectionEntry, "slug">[] = [

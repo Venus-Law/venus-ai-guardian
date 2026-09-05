@@ -207,7 +207,7 @@ export function ContactForm() {
             Do you also want access to legal advice? <span className="text-primary-foreground/50">(optional)</span>
           </Label>
           <Select
-            value={legalAdviceInterest}
+            value={legalAdviceInterest ?? ""}
             onValueChange={(value) =>
               setValue("legalAdviceInterest", value as ContactFormValues["legalAdviceInterest"], {
                 shouldValidate: true,
