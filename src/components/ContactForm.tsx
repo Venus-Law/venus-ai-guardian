@@ -16,7 +16,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { contactFormSchema, practiceAreaOptions, type ContactFormValues } from "@/lib/contact-schema";
+import {
+  aiCompetencyOptions,
+  contactFormSchema,
+  legalAdviceInterestOptions,
+  practiceAreaOptions,
+  type ContactFormValues,
+} from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
 
 export function ContactForm() {
@@ -36,6 +42,8 @@ export function ContactForm() {
   });
 
   const practiceArea = watch("practiceArea");
+  const aiCompetency = watch("aiCompetency");
+  const legalAdviceInterest = watch("legalAdviceInterest");
 
   const onSubmit = async (values: ContactFormValues) => {
     try {
@@ -134,7 +142,7 @@ export function ContactForm() {
 
         <div className="space-y-2">
           <Label htmlFor="practiceArea" className="text-primary-foreground/90">
-            Practice area
+            Service area
           </Label>
           <Select
             value={practiceArea}
@@ -160,6 +168,68 @@ export function ContactForm() {
           </Select>
           {errors.practiceArea && (
             <p className="text-sm text-destructive-foreground">{errors.practiceArea.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="aiCompetency" className="text-primary-foreground/90">
+            Where is your team with AI today?
+          </Label>
+          <Select
+            value={aiCompetency}
+            onValueChange={(value) =>
+              setValue("aiCompetency", value as ContactFormValues["aiCompetency"], {
+                shouldValidate: true,
+              })
+            }
+          >
+            <SelectTrigger
+              id="aiCompetency"
+              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
+            >
+              <SelectValue placeholder="Select your current level" />
+            </SelectTrigger>
+            <SelectContent>
+              {aiCompetencyOptions.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.aiCompetency && (
+            <p className="text-sm text-destructive-foreground">{errors.aiCompetency.message}</p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="legalAdviceInterest" className="text-primary-foreground/90">
+            Do you also want access to legal advice? <span className="text-primary-foreground/50">(optional)</span>
+          </Label>
+          <Select
+            value={legalAdviceInterest}
+            onValueChange={(value) =>
+              setValue("legalAdviceInterest", value as ContactFormValues["legalAdviceInterest"], {
+                shouldValidate: true,
+              })
+            }
+          >
+            <SelectTrigger
+              id="legalAdviceInterest"
+              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
+            >
+              <SelectValue placeholder="Select an option" />
+            </SelectTrigger>
+            <SelectContent>
+              {legalAdviceInterestOptions.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.legalAdviceInterest && (
+            <p className="text-sm text-destructive-foreground">{errors.legalAdviceInterest.message}</p>
           )}
         </div>
 

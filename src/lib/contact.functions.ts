@@ -36,6 +36,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
         email: data.email,
         company: data.company || null,
         practice_area: data.practiceArea,
+        ai_competency: data.aiCompetency,
+        legal_advice_interest: data.legalAdviceInterest || null,
         message: data.message,
       })
       .select("id")
@@ -53,6 +55,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
       email: data.email,
       company: data.company || "",
       serviceArea: data.practiceArea,
+      aiCompetency: data.aiCompetency,
+      legalAdviceInterest: data.legalAdviceInterest || "Not specified",
       message: data.message,
     };
 
