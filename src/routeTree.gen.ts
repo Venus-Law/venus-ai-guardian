@@ -49,7 +49,10 @@ import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ServicesGovernanceRouteImport } from './routes/services.governance'
+import { Route as ServicesImplementationRouteImport } from './routes/services.implementation'
+import { Route as ServicesLegalTechRouteImport } from './routes/services.legal-tech'
+import { Route as ServicesStrategyRouteImport } from './routes/services.strategy'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -265,9 +268,24 @@ const MattersSlugRoute = MattersSlugRouteImport.update({
   path: '/matters/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/services/$slug',
-  path: '/services/$slug',
+const ServicesGovernanceRoute = ServicesGovernanceRouteImport.update({
+  id: '/services/governance',
+  path: '/services/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesImplementationRoute = ServicesImplementationRouteImport.update({
+  id: '/services/implementation',
+  path: '/services/implementation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesLegalTechRoute = ServicesLegalTechRouteImport.update({
+  id: '/services/legal-tech',
+  path: '/services/legal-tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesStrategyRoute = ServicesStrategyRouteImport.update({
+  id: '/services/strategy',
+  path: '/services/strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
@@ -358,7 +376,10 @@ export interface FileRoutesByFullPath {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -409,7 +430,10 @@ export interface FileRoutesByTo {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -462,7 +486,10 @@ export interface FileRoutesById {
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
   '/matters/$slug': typeof MattersSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
+  '/services/governance': typeof ServicesGovernanceRoute
+  '/services/implementation': typeof ServicesImplementationRoute
+  '/services/legal-tech': typeof ServicesLegalTechRoute
+  '/services/strategy': typeof ServicesStrategyRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -515,7 +542,10 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
-    | '/services/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters/'
     | '/tools/'
@@ -566,7 +596,10 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
-    | '/services/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters'
     | '/tools'
@@ -618,7 +651,10 @@ export interface FileRouteTypes {
     | '/api/risk-report'
     | '/api/vendor-report'
     | '/matters/$slug'
-    | '/services/$slug'
+    | '/services/governance'
+    | '/services/implementation'
+    | '/services/legal-tech'
+    | '/services/strategy'
     | '/tools/$slug'
     | '/matters/'
     | '/tools/'
@@ -664,7 +700,10 @@ export interface RootRouteChildren {
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   ApiVendorReportRoute: typeof ApiVendorReportRoute
   MattersSlugRoute: typeof MattersSlugRoute
-  ServicesSlugRoute: typeof ServicesSlugRoute
+  ServicesGovernanceRoute: typeof ServicesGovernanceRoute
+  ServicesImplementationRoute: typeof ServicesImplementationRoute
+  ServicesLegalTechRoute: typeof ServicesLegalTechRoute
+  ServicesStrategyRoute: typeof ServicesStrategyRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -957,11 +996,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MattersSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$slug': {
-      id: '/services/$slug'
-      path: '/services/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
+    '/services/governance': {
+      id: '/services/governance'
+      path: '/services/governance'
+      fullPath: '/services/governance'
+      preLoaderRoute: typeof ServicesGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/implementation': {
+      id: '/services/implementation'
+      path: '/services/implementation'
+      fullPath: '/services/implementation'
+      preLoaderRoute: typeof ServicesImplementationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/legal-tech': {
+      id: '/services/legal-tech'
+      path: '/services/legal-tech'
+      fullPath: '/services/legal-tech'
+      preLoaderRoute: typeof ServicesLegalTechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/strategy': {
+      id: '/services/strategy'
+      path: '/services/strategy'
+      fullPath: '/services/strategy'
+      preLoaderRoute: typeof ServicesStrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/': {
@@ -1092,7 +1152,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskReportRoute: ApiRiskReportRoute,
   ApiVendorReportRoute: ApiVendorReportRoute,
   MattersSlugRoute: MattersSlugRoute,
-  ServicesSlugRoute: ServicesSlugRoute,
+  ServicesGovernanceRoute: ServicesGovernanceRoute,
+  ServicesImplementationRoute: ServicesImplementationRoute,
+  ServicesLegalTechRoute: ServicesLegalTechRoute,
+  ServicesStrategyRoute: ServicesStrategyRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
