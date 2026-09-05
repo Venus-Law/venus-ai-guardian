@@ -146,6 +146,10 @@ function ToolsDirectoryPage() {
                 </div>
               </article>
             ))}
+                </div>
+              </div>
+            );
+          })}
           </div>
           )}
 
