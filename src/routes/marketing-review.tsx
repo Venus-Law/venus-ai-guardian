@@ -52,6 +52,7 @@ const MATERIAL_TYPES = [
   "Landing Page",
   "Press Release",
   "Influencer Brief",
+  "Product Specs / Datasheet",
 ];
 
 const JURISDICTIONS = [
@@ -78,6 +79,14 @@ const HINTS: Record<string, { title: string; items: string[] }> = {
       "Include any CTA button label or deep link text if applicable",
       "Specify platform (iOS / Android) if known",
       "Checks applied: platform policies, GDPR consent basis, COPPA",
+    ],
+  },
+  "Product Specs / Datasheet": {
+    title: "For product spec review, include the full specification text",
+    items: [
+      "Include performance figures, compatibility claims, and units of measure",
+      "Note any certifications, standards, or test conditions you rely on",
+      "Checks applied: claim substantiation, technical accuracy, warranty and safety language",
     ],
   },
   "Email Campaign": {
@@ -121,6 +130,7 @@ const RISK_AREA_LABELS: [string, string][] = [
   ["consumerProtection", "Consumer Protection"],
   ["dataConsent", "Data Consent"],
   ["sweepstakesPromo", "Promotions"],
+  ["productSpecs", "Product Specs"],
 ];
 
 function severityClasses(sev: string) {

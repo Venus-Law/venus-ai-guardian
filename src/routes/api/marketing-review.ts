@@ -32,13 +32,14 @@ Analyze the submitted marketing material and return ONLY a valid JSON object wit
     "channelRules": "none" | "low" | "medium" | "high",
     "consumerProtection": "none" | "low" | "medium" | "high",
     "dataConsent": "none" | "low" | "medium" | "high",
-    "sweepstakesPromo": "none" | "low" | "medium" | "high"
+    "sweepstakesPromo": "none" | "low" | "medium" | "high",
+    "productSpecs": "none" | "low" | "medium" | "high"
   },
   "issues": [
     {
       "severity": "high" | "medium" | "low",
       "title": "<concise professional issue title>",
-      "category": "<one of: Claims Substantiation | Endorsement & Disclosure | Privacy | IP & Trademark | Consumer Protection | CAN-SPAM | GDPR | TCPA | Push Consent | CASL | Comparative Advertising | Sweepstakes & Promotions | Other>",
+      "category": "<one of: Claims Substantiation | Endorsement & Disclosure | Privacy | IP & Trademark | Consumer Protection | CAN-SPAM | GDPR | TCPA | Push Consent | CASL | Comparative Advertising | Sweepstakes & Promotions | Product Specs | Other>",
       "flaggedText": "<exact verbatim excerpt from the content, or empty string>",
       "risk": "<clear, specific explanation of the legal exposure and applicable regulatory standard>",
       "fix": "<concrete, actionable remediation with example language where helpful>",
@@ -105,6 +106,16 @@ CONSUMER PROTECTION (FTC Act Sec. 5; state UDAP statutes):
 - Bait-and-switch or false urgency ("Only 2 left!" when inventory is ample)
 - Misleading fine print that contradicts headline claims
 - Dark patterns in subscription or auto-renewal language
+
+PRODUCT SPECIFICATIONS & TECHNICAL CLAIMS:
+- Performance figures stated without test conditions, methodology, or tolerances
+- Compatibility, interoperability, or "works with" claims that overstate support
+- Certification, standards, or compliance marks asserted without qualification (UL, CE, FCC, ISO, SOC 2)
+- Capacity, speed, battery life, uptime, or accuracy figures presented as guaranteed rather than typical
+- Safety, durability, or environmental resistance claims requiring testing support
+- Warranty and service-level language that conflicts with published terms
+- Materials, origin, and "made in" representations
+- Specification changes not reflected in published documentation ("subject to change" handling)
 
 SWEEPSTAKES & PROMOTIONS:
 - No purchase necessary language
