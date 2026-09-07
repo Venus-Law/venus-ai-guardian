@@ -39,6 +39,7 @@ import { Route as AuthenticatedInquiriesRouteImport } from './routes/_authentica
 import { Route as AuthenticatedKnowledgeBaseRouteImport } from './routes/_authenticated/knowledge-base'
 import { Route as AuthenticatedMarketingHistoryRouteImport } from './routes/_authenticated/marketing-history'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as AuthenticatedPortalSubmissionsRouteImport } from './routes/_authenticated/portal-submissions'
 import { Route as AuthenticatedProposalsRouteImport } from './routes/_authenticated/proposals'
 import { Route as AuthenticatedRiskAssessmentHistoryRouteImport } from './routes/_authenticated/risk-assessment-history'
 import { Route as ApiDraftingDraftRouteImport } from './routes/api/drafting-draft'
@@ -219,6 +220,12 @@ const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPortalSubmissionsRoute =
+  AuthenticatedPortalSubmissionsRouteImport.update({
+    id: '/portal-submissions',
+    path: '/portal-submissions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedProposalsRoute = AuthenticatedProposalsRouteImport.update({
   id: '/proposals',
   path: '/proposals',
@@ -379,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/portal': typeof AuthenticatedPortalRoute
+  '/portal-submissions': typeof AuthenticatedPortalSubmissionsRoute
   '/proposals': typeof AuthenticatedProposalsRoute
   '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
@@ -435,6 +443,7 @@ export interface FileRoutesByTo {
   '/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/portal': typeof AuthenticatedPortalRoute
+  '/portal-submissions': typeof AuthenticatedPortalSubmissionsRoute
   '/proposals': typeof AuthenticatedProposalsRoute
   '/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
@@ -493,6 +502,7 @@ export interface FileRoutesById {
   '/_authenticated/knowledge-base': typeof AuthenticatedKnowledgeBaseRoute
   '/_authenticated/marketing-history': typeof AuthenticatedMarketingHistoryRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
+  '/_authenticated/portal-submissions': typeof AuthenticatedPortalSubmissionsRoute
   '/_authenticated/proposals': typeof AuthenticatedProposalsRoute
   '/_authenticated/risk-assessment-history': typeof AuthenticatedRiskAssessmentHistoryRoute
   '/api/drafting-draft': typeof ApiDraftingDraftRoute
@@ -551,6 +561,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/marketing-history'
     | '/portal'
+    | '/portal-submissions'
     | '/proposals'
     | '/risk-assessment-history'
     | '/api/drafting-draft'
@@ -607,6 +618,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/marketing-history'
     | '/portal'
+    | '/portal-submissions'
     | '/proposals'
     | '/risk-assessment-history'
     | '/api/drafting-draft'
@@ -664,6 +676,7 @@ export interface FileRouteTypes {
     | '/_authenticated/knowledge-base'
     | '/_authenticated/marketing-history'
     | '/_authenticated/portal'
+    | '/_authenticated/portal-submissions'
     | '/_authenticated/proposals'
     | '/_authenticated/risk-assessment-history'
     | '/api/drafting-draft'
@@ -951,6 +964,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portal-submissions': {
+      id: '/_authenticated/portal-submissions'
+      path: '/portal-submissions'
+      fullPath: '/portal-submissions'
+      preLoaderRoute: typeof AuthenticatedPortalSubmissionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/proposals': {
       id: '/_authenticated/proposals'
       path: '/proposals'
@@ -1136,6 +1156,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedKnowledgeBaseRoute: typeof AuthenticatedKnowledgeBaseRoute
   AuthenticatedMarketingHistoryRoute: typeof AuthenticatedMarketingHistoryRoute
   AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedPortalSubmissionsRoute: typeof AuthenticatedPortalSubmissionsRoute
   AuthenticatedProposalsRoute: typeof AuthenticatedProposalsRoute
   AuthenticatedRiskAssessmentHistoryRoute: typeof AuthenticatedRiskAssessmentHistoryRoute
   AuthenticatedClientsIdRoute: typeof AuthenticatedClientsIdRoute
@@ -1149,6 +1170,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedKnowledgeBaseRoute: AuthenticatedKnowledgeBaseRoute,
   AuthenticatedMarketingHistoryRoute: AuthenticatedMarketingHistoryRoute,
   AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+  AuthenticatedPortalSubmissionsRoute: AuthenticatedPortalSubmissionsRoute,
   AuthenticatedProposalsRoute: AuthenticatedProposalsRoute,
   AuthenticatedRiskAssessmentHistoryRoute:
     AuthenticatedRiskAssessmentHistoryRoute,
