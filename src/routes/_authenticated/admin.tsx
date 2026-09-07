@@ -128,6 +128,8 @@ function AdminDashboard() {
             })}
           </div>
 
+          <SubmissionFeed />
+
           <section className="mt-10 rounded-lg border border-border bg-background">
             <header className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 className="font-display text-lg font-semibold text-foreground">Latest inquiries</h2>
@@ -153,6 +155,7 @@ function AdminDashboard() {
               </ul>
             )}
           </section>
+
         </>
       )}
     </AdminShell>
