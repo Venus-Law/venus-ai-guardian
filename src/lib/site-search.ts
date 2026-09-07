@@ -1,9 +1,11 @@
 import { toolSections } from "@/lib/tool-sections";
 import { practiceAreaPages } from "@/lib/practice-areas";
+import { servicePages } from "@/lib/services";
 import { matters } from "@/lib/matters";
 import { feeStructures } from "@/lib/fee-structures";
 
 export type SearchGroup =
+  | "Services"
   | "Service Areas"
   | "AI Tools"
   | "Representative Matters"
@@ -74,6 +76,19 @@ const staticPages: SearchEntry[] = [
 ];
 
 export const searchIndex: SearchEntry[] = [
+  ...servicePages.map((page) => ({
+    title: page.title,
+    path: page.path,
+    group: "Services" as const,
+    summary: page.intro,
+    keywords: [
+      page.headline,
+      page.level,
+      page.navLabel,
+      ...page.services.map((s) => `${s.title} ${s.description}`),
+      ...page.outcomes,
+    ].join(" "),
+  })),
   ...practiceAreaPages.map((area) => ({
     title: area.title,
     path: area.slug,
@@ -106,6 +121,7 @@ export const searchIndex: SearchEntry[] = [
 ];
 
 export const searchGroupOrder: SearchGroup[] = [
+  "Services",
   "Pages",
   "Service Areas",
   "AI Tools",
