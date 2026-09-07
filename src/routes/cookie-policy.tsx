@@ -100,7 +100,7 @@ function CookiePolicyPage() {
         {
           heading: "10. Contact us",
           paragraphs: [
-            "Questions about this Cookie Policy can be sent to Venus AI Consulting at mthorner@venusaiconsulting.com or +1 (224) 830-3120, Silicon Valley, CA. See also our Privacy Policy for how we handle information more broadly.",
+            "Questions about this Cookie Policy can be sent to Venus AI Consulting at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA. See also our Privacy Policy for how we handle information more broadly.",
           ],
         },
       ]}

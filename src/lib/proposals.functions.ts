@@ -223,7 +223,7 @@ export const sendProposal = createServerFn({ method: "POST" })
     const { sendTemplateEmail } = await import("./email-templates/send-email");
     const result = await sendTemplateEmail("consulting-proposal", to, {
       idempotencyKey: `proposal-${proposal.id}-${Date.now()}`,
-      replyTo: "mthorner@legalvenus.com",
+      replyTo: "info@venusaipros.com",
       templateData: {
         recipientName: client?.name ?? "",
         title: proposal.title,
