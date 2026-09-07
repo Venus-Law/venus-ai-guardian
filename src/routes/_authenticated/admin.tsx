@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { FileText, Inbox, LinkIcon, Send, ShieldCheck, Users } from "lucide-react";
+import { FileText, Inbox, LinkIcon, Loader2, Send, ShieldCheck, Users } from "lucide-react";
 import { getAdminOverview, getAdminStatus } from "@/lib/admin.functions";
+import { listSubmissionFeed } from "@/lib/activity-feed.functions";
 import { AccessRestricted, AdminShell } from "@/components/AdminShell";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -79,6 +80,99 @@ function formatDate(value: string) {
   });
 }
 
+const kindLabel: Record<string, string> = {
+  inquiry: "Inquiry",
+  assessment: "Assessment",
+  proposal: "Proposal",
+};
+
+const kindStyle: Record<string, string> = {
+  inquiry: "bg-primary/10 text-primary border-primary/20",
+  assessment: "bg-amber-100 text-amber-800 border-amber-200",
+  proposal: "bg-emerald-100 text-emerald-800 border-emerald-200",
+};
+
+function SubmissionFeed() {
+  const fetchFeed = useServerFn(listSubmissionFeed);
+  const feed = useQuery({
+    queryKey: ["admin-submission-feed"],
+    queryFn: () => fetchFeed({}),
+    refetchInterval: 20_000,
+    refetchOnWindowFocus: true,
+  });
+
+  return (
+    <section className="mt-10 rounded-lg border border-border bg-background">
+      <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+        <div>
+          <h2 className="font-display text-lg font-semibold text-foreground">Live submission feed</h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Inquiries, assessments, and proposals as they come in — refreshes automatically.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {feed.isFetching ? (
+            <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Live
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => feed.refetch()}
+            className="rounded-md border border-border px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted"
+          >
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      {feed.isLoading ? (
+        <p className="p-5 text-sm text-muted-foreground">Loading…</p>
+      ) : feed.error ? (
+        <p className="p-5 text-sm text-destructive">Could not load the feed. Try refreshing.</p>
+      ) : (feed.data?.items.length ?? 0) === 0 ? (
+        <p className="p-5 text-sm text-muted-foreground">Nothing submitted yet.</p>
+      ) : (
+        <ul className="max-h-[32rem] divide-y divide-border overflow-y-auto">
+          {feed.data?.items.map((item) => (
+            <li key={item.id} className="px-5 py-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                    kindStyle[item.kind] ?? "bg-muted text-muted-foreground border-border"
+                  }`}
+                >
+                  {kindLabel[item.kind] ?? item.kind}
+                </span>
+                <span className="text-sm font-semibold text-foreground">{item.title}</span>
+                {item.badge ? (
+                  <span className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                    {item.badge}
+                  </span>
+                ) : null}
+                <span className="ml-auto whitespace-nowrap text-xs text-muted-foreground">
+                  {formatDate(item.created_at)}
+                </span>
+              </div>
+              {item.subtitle ? (
+                <p className="mt-1 text-xs text-muted-foreground">{item.subtitle}</p>
+              ) : null}
+              {item.detail ? (
+                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-foreground/80">
+                  {item.detail}
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+
 function AdminDashboard() {
   const fetchStatus = useServerFn(getAdminStatus);
   const fetchOverview = useServerFn(getAdminOverview);
@@ -128,6 +222,8 @@ function AdminDashboard() {
             })}
           </div>
 
+          <SubmissionFeed />
+
           <section className="mt-10 rounded-lg border border-border bg-background">
             <header className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 className="font-display text-lg font-semibold text-foreground">Latest inquiries</h2>
@@ -153,6 +249,7 @@ function AdminDashboard() {
               </ul>
             )}
           </section>
+
         </>
       )}
     </AdminShell>
