@@ -1,7 +1,6 @@
 # Guarded Intellect
 
-A boutique firm that handles intellectual property, data privacy and protection, and artificial intelligence operation, governance, and strategy.
-
+A consulting firm that helps you develop and implement an optimized AI strategy for your organization.
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://venus-ai-guardian.lovable.app
