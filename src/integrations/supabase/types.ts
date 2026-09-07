@@ -88,6 +88,7 @@ export type Database = {
       }
       contact_inquiries: {
         Row: {
+          admin_note: string | null
           ai_competency: string | null
           company: string | null
           created_at: string
@@ -97,8 +98,12 @@ export type Database = {
           message: string
           name: string
           practice_area: string
+          review_status: string
+          reviewed_at: string | null
+          submitted_by: string | null
         }
         Insert: {
+          admin_note?: string | null
           ai_competency?: string | null
           company?: string | null
           created_at?: string
@@ -108,8 +113,12 @@ export type Database = {
           message: string
           name: string
           practice_area: string
+          review_status?: string
+          reviewed_at?: string | null
+          submitted_by?: string | null
         }
         Update: {
+          admin_note?: string | null
           ai_competency?: string | null
           company?: string | null
           created_at?: string
@@ -119,6 +128,9 @@ export type Database = {
           message?: string
           name?: string
           practice_area?: string
+          review_status?: string
+          reviewed_at?: string | null
+          submitted_by?: string | null
         }
         Relationships: []
       }
@@ -240,6 +252,7 @@ export type Database = {
       }
       risk_assessments: {
         Row: {
+          admin_note: string | null
           answers: Json
           created_at: string
           id: string
@@ -247,11 +260,15 @@ export type Database = {
           jurisdictions: string
           organization: string
           report: string
+          review_status: string
+          reviewed_at: string | null
           risk_percent: number
           risk_tier: string
           score: Json
+          submitted_by: string | null
         }
         Insert: {
+          admin_note?: string | null
           answers?: Json
           created_at?: string
           id?: string
@@ -259,11 +276,15 @@ export type Database = {
           jurisdictions?: string
           organization?: string
           report?: string
+          review_status?: string
+          reviewed_at?: string | null
           risk_percent?: number
           risk_tier?: string
           score?: Json
+          submitted_by?: string | null
         }
         Update: {
+          admin_note?: string | null
           answers?: Json
           created_at?: string
           id?: string
@@ -271,9 +292,12 @@ export type Database = {
           jurisdictions?: string
           organization?: string
           report?: string
+          review_status?: string
+          reviewed_at?: string | null
           risk_percent?: number
           risk_tier?: string
           score?: Json
+          submitted_by?: string | null
         }
         Relationships: []
       }
