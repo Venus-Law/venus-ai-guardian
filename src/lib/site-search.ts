@@ -22,6 +22,14 @@ export type SearchEntry = {
 
 const staticPages: SearchEntry[] = [
   {
+    title: "Services Overview",
+    path: "/services",
+    group: "Pages",
+    summary:
+      "Four ways we help you use AI well: implementation, legal tech and tools, governance, and strategy.",
+    keywords: "services overview implementation legal tech tools governance strategy consulting",
+  },
+  {
     title: "AI Tools Overview",
     path: "/ai-tools",
     group: "Pages",
