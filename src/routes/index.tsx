@@ -351,8 +351,8 @@ function Index() {
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
-            <a href="mailto:mthorner@venusaiconsulting.com" className="hover:text-primary-foreground">
-              mthorner@venusaiconsulting.com
+            <a href="mailto:info@venusaipros.com" className="hover:text-primary-foreground">
+              info@venusaipros.com
             </a>
             <a href="tel:+12248303120" className="hover:text-primary-foreground">
               +1 (224) 830-3120
