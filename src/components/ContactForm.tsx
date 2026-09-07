@@ -25,8 +25,17 @@ import {
 } from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
 
-export function ContactForm() {
-  const send = useServerFn(submitInquiry);
+export function ContactForm({
+  portal = false,
+  onSubmitted,
+}: {
+  /** Portal mode ties the inquiry to the signed-in account. */
+  portal?: boolean;
+  onSubmitted?: () => void;
+} = {}) {
+  const sendPublic = useServerFn(submitInquiry);
+  const sendPortal = useServerFn(submitPortalInquiry);
+  const send = portal ? sendPortal : sendPublic;
   const [submitted, setSubmitted] = useState(false);
 
   const {
