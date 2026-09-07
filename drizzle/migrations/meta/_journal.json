@@ -29,6 +29,13 @@
       "when": 1788583221448,
       "tag": "0003_add_contact_ai_competency",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1788812115058,
+      "tag": "0004_lock_down_write_paths_and_definer_exec",
+      "breakpoints": true
     }
   ]
 }
