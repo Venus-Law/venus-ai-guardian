@@ -31,7 +31,7 @@ const Email = ({ name, serviceArea, message }: Props) => (
         <Text style={body}>
           We received your inquiry{serviceArea ? ` about ${serviceArea}` : ''} and a member of our
           team will follow up shortly. If your matter is time-sensitive, you can reach us directly
-          at mthorner@venusaiconsulting.com or +1 (224) 830-3120.
+          at info@venusaipros.com or +1 (224) 830-3120.
         </Text>
         {message ? (
           <>

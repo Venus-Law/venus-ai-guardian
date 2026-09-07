@@ -10,9 +10,9 @@ import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
 const SITE_NAME = "Venus AI Consulting"
-const SENDER_DOMAIN = "notify.venusaiconsulting.com"
-const ROOT_DOMAIN = "venusaiconsulting.com"
-const FROM_DOMAIN = "notify.venusaiconsulting.com"
+const SENDER_DOMAIN = "notify.venusaipros.com"
+const ROOT_DOMAIN = "venusaipros.com"
+const FROM_DOMAIN = "notify.venusaipros.com"
 const SITE_URL = `https://${ROOT_DOMAIN}`
 
 // The SDK handler owns verification, dispatch, and retry semantics; this file

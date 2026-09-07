@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
           url: "https://venus-ai-guardian.lovable.app",
           telephone: "+1-224-830-3120",
-          email: "mthorner@venusaiconsulting.com",
+          email: "info@venusaipros.com",
           image: "https://venus-ai-guardian.lovable.app/favicon.png",
           address: {
             "@type": "PostalAddress",
