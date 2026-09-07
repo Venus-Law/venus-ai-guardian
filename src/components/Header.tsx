@@ -109,6 +109,12 @@ export function Header() {
             Contact
           </Link>
           <Link
+            to="/portal"
+            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+          >
+            Client Portal
+          </Link>
+          <Link
             to="/search"
             search={{ q: "" }}
             aria-label="Search the site"
