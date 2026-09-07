@@ -18,7 +18,7 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Staff Sign In | Venus AI Consulting" },
+      { title: "Sign In | Venus AI Consulting" },
       { name: "description", content: "Secure sign-in for Venus AI Consulting staff to access internal firm tools." },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Staff Sign In | Venus AI Consulting" },
@@ -58,6 +58,7 @@ function AuthPage() {
         await navigate({ to: "/admin" });
       } else {
         setAdminState("not-admin");
+        await navigate({ to: "/portal" });
       }
     } catch {
       setAdminState("not-admin");
@@ -146,7 +147,7 @@ function AuthPage() {
           <p className="mt-2 text-sm text-muted-foreground">
             Signed in as {sessionEmail}.
             {adminState === "not-admin"
-              ? " This account can sign in, but it has not been given administrator access to firm records. Ask an existing administrator to grant it."
+              ? " This account does not have administrator access, but you can use your client portal to submit inquiries and assessments and follow their status."
               : ""}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -154,9 +155,12 @@ function AuthPage() {
               <Button onClick={() => navigate({ to: "/admin" })}>Go to the admin dashboard</Button>
             ) : null}
             {adminState === "not-admin" ? (
-              <Button variant="outline" onClick={resolveAccess}>
-                Check again
-              </Button>
+              <>
+                <Button onClick={() => navigate({ to: "/portal" })}>Go to your client portal</Button>
+                <Button variant="outline" onClick={resolveAccess}>
+                  Check again
+                </Button>
+              </>
             ) : null}
             <Button variant="ghost" onClick={handleSignOut}>
               Sign out
@@ -174,10 +178,11 @@ function AuthPage() {
           Venus AI Consulting
         </Link>
         <h1 className="mt-6 font-display text-2xl font-semibold text-foreground">
-          {mode === "signin" ? "Administrator sign in" : "Create staff account"}
+          {mode === "signin" ? "Sign in" : "Create your account"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sign in to reach the admin dashboard: inquiries, assessments, marketing reviews and more.
+          Clients: sign in or create an account to submit inquiries and assessments and follow their
+          review status. Staff land on the admin dashboard.
         </p>
 
 

@@ -10,6 +10,7 @@ const nav = [
   { to: "/clients", label: "Clients" },
   { to: "/proposals", label: "Proposals" },
   { to: "/inquiries", label: "Inquiries" },
+  { to: "/portal-submissions", label: "Portal submissions" },
   { to: "/risk-assessment-history", label: "Risk assessments" },
   { to: "/marketing-history", label: "Marketing reviews" },
   { to: "/broken-links", label: "Broken links" },

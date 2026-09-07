@@ -50,6 +50,13 @@
       "when": 1788817282649,
       "tag": "0006_restrict_site_media_select_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1788820275842,
+      "tag": "0007_client_portal_submissions",
+      "breakpoints": true
     }
   ]
 }
