@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAiStream } from "@/lib/use-ai-stream";
 import { saveRiskAssessment } from "@/lib/risk-assessments.functions";
+import { savePortalAssessment } from "@/lib/portal.functions";
 import {
   riskQuestions,
   riskSections,
@@ -115,9 +116,12 @@ function JurisdictionTagInput({ id, value, onChange }: JurisdictionTagInputProps
 export function AiProgramAssessment({
   idPrefix = "assessment",
   showHistoryLink = true,
+  portal = false,
 }: {
   idPrefix?: string;
   showHistoryLink?: boolean;
+  /** Portal mode ties the saved report to the signed-in account. */
+  portal?: boolean;
 }) {
   const [step, setStep] = useState(0);
   const [organization, setOrganization] = useState("");
@@ -154,7 +158,7 @@ export function AiProgramAssessment({
     if (!isReportStep || isStreaming || !text || savedForRef.current === text) return;
     savedForRef.current = text;
     setSaved(false);
-    saveRiskAssessment({
+    (portal ? savePortalAssessment : saveRiskAssessment)({
       data: {
         organization,
         industry,
@@ -166,7 +170,7 @@ export function AiProgramAssessment({
     })
       .then(() => setSaved(true))
       .catch(() => toast.error("Could not archive this assessment."));
-  }, [isReportStep, isStreaming, text, organization, industry, jurisdictions, answers, score]);
+  }, [isReportStep, isStreaming, text, organization, industry, jurisdictions, answers, score, portal]);
 
   const download = () => {
     const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });

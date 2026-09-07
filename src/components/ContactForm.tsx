@@ -24,6 +24,7 @@ import {
   type ContactFormValues,
 } from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
+import { submitPortalInquiry } from "@/lib/portal.functions";
 
 export function ContactForm({
   portal = false,
@@ -59,6 +60,7 @@ export function ContactForm({
       await send({ data: values });
       setSubmitted(true);
       reset();
+      onSubmitted?.();
       toast.success("Inquiry sent. We'll be in touch shortly.");
     } catch (error) {
       console.error(error);
