@@ -43,6 +43,13 @@
       "when": 1788816880915,
       "tag": "0005_has_role_security_invoker",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1788817282649,
+      "tag": "0006_restrict_site_media_select_to_admins",
+      "breakpoints": true
     }
   ]
 }
