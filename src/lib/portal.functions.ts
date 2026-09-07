@@ -180,3 +180,69 @@ export const setSubmissionReview = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true as const };
   });
+
+export type AdminPortalSubmission = PortalSubmission & {
+  submitter: string;
+};
+
+/** Admin-only: submissions made by signed-in portal users. */
+export const listPortalSubmissions = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const supabase = context.supabase;
+
+    const [inquiries, assessments] = await Promise.all([
+      supabase
+        .from("contact_inquiries")
+        .select(
+          "id, name, email, company, practice_area, message, review_status, admin_note, reviewed_at, created_at, submitted_by",
+        )
+        .not("submitted_by", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(100),
+      supabase
+        .from("risk_assessments")
+        .select(
+          "id, organization, industry, risk_tier, risk_percent, review_status, admin_note, reviewed_at, created_at, submitted_by",
+        )
+        .not("submitted_by", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(100),
+    ]);
+
+    const firstError = inquiries.error ?? assessments.error;
+    if (firstError) throw new Error(firstError.message);
+
+    const items: AdminPortalSubmission[] = [];
+
+    for (const row of inquiries.data ?? []) {
+      items.push({
+        id: row.id,
+        kind: "inquiry",
+        title: row.practice_area || "Inquiry",
+        detail: (row.message ?? "").slice(0, 400),
+        submitter: [row.name, row.company, row.email].filter(Boolean).join(" · "),
+        review_status: asStatus(row.review_status),
+        admin_note: row.admin_note ?? null,
+        reviewed_at: row.reviewed_at ?? null,
+        created_at: row.created_at,
+      });
+    }
+
+    for (const row of assessments.data ?? []) {
+      items.push({
+        id: row.id,
+        kind: "assessment",
+        title: row.organization || "AI Program Assessment",
+        detail: `Risk tier ${row.risk_tier} · ${row.risk_percent}%`,
+        submitter: [row.organization, row.industry].filter(Boolean).join(" · ") || "Portal user",
+        review_status: asStatus(row.review_status),
+        admin_note: row.admin_note ?? null,
+        reviewed_at: row.reviewed_at ?? null,
+        created_at: row.created_at,
+      });
+    }
+
+    items.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+    return { items };
+  });
