@@ -9,6 +9,16 @@ import { createMiddleware } from "@tanstack/react-start";
  * Authorization header (server responds 401 "No authorization header
  * provided"). Here we briefly wait for the session to hydrate before giving up.
  */
+function hasPersistedSession(): boolean {
+  try {
+    return Object.keys(localStorage).some(
+      (key) => key.startsWith("sb-") && key.endsWith("-auth-token"),
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function getAccessToken(): Promise<string | null> {
   if (typeof window === "undefined") return null;
   const { supabase } = await import("@/integrations/supabase/client");
@@ -16,7 +26,10 @@ async function getAccessToken(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
   if (data.session?.access_token) return data.session.access_token;
 
-  // Session may still be restoring from storage — wait briefly for it.
+  // Signed-out visitors have nothing stored — don't make them wait.
+  if (!hasPersistedSession()) return null;
+
+  // A session is stored but may still be restoring — wait briefly for it.
   return await new Promise<string | null>((resolve) => {
     let settled = false;
     const finish = (token: string | null) => {
