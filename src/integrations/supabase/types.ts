@@ -100,7 +100,9 @@ export type Database = {
           practice_area: string
           review_status: string
           reviewed_at: string | null
+          role: string | null
           submitted_by: string | null
+          timeline: string | null
         }
         Insert: {
           admin_note?: string | null
@@ -115,7 +117,9 @@ export type Database = {
           practice_area: string
           review_status?: string
           reviewed_at?: string | null
+          role?: string | null
           submitted_by?: string | null
+          timeline?: string | null
         }
         Update: {
           admin_note?: string | null
@@ -130,7 +134,9 @@ export type Database = {
           practice_area?: string
           review_status?: string
           reviewed_at?: string | null
+          role?: string | null
           submitted_by?: string | null
+          timeline?: string | null
         }
         Relationships: []
       }

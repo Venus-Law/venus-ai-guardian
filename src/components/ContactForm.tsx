@@ -19,8 +19,9 @@ import {
 import {
   aiCompetencyOptions,
   contactFormSchema,
-  legalAdviceInterestOptions,
   practiceAreaOptions,
+  roleOptions,
+  timelineOptions,
   type ContactFormValues,
 } from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
@@ -53,7 +54,8 @@ export function ContactForm({
 
   const practiceArea = watch("practiceArea");
   const aiCompetency = watch("aiCompetency");
-  const legalAdviceInterest = watch("legalAdviceInterest");
+  const role = watch("role");
+  const timeline = watch("timeline");
 
   const onSubmit = async (values: ContactFormValues) => {
     try {
@@ -153,7 +155,7 @@ export function ContactForm({
 
         <div className="space-y-2">
           <Label htmlFor="practiceArea" className="text-primary-foreground/90">
-            Service area
+            Primary area of interest
           </Label>
           <Select
             value={practiceArea}
@@ -167,7 +169,7 @@ export function ContactForm({
               id="practiceArea"
               className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
             >
-              <SelectValue placeholder="Select a service area" />
+              <SelectValue placeholder="Select an area" />
             </SelectTrigger>
             <SelectContent>
               {practiceAreaOptions.map((option) => (
@@ -214,44 +216,69 @@ export function ContactForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="legalAdviceInterest" className="text-primary-foreground/90">
-            Do you also want access to legal advice? <span className="text-primary-foreground/50">(optional)</span>
+          <Label htmlFor="role" className="text-primary-foreground/90">
+            Your role
           </Label>
           <Select
-            value={legalAdviceInterest ?? ""}
+            value={role}
             onValueChange={(value) =>
-              setValue("legalAdviceInterest", value as ContactFormValues["legalAdviceInterest"], {
-                shouldValidate: true,
-              })
+              setValue("role", value as ContactFormValues["role"], { shouldValidate: true })
             }
           >
             <SelectTrigger
-              id="legalAdviceInterest"
+              id="role"
               className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
             >
-              <SelectValue placeholder="Select an option" />
+              <SelectValue placeholder="Select your role" />
             </SelectTrigger>
             <SelectContent>
-              {legalAdviceInterestOptions.map((option) => (
+              {roleOptions.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          {errors.legalAdviceInterest && (
-            <p className="text-sm text-destructive-foreground">{errors.legalAdviceInterest.message}</p>
+          {errors.role && <p className="text-sm text-destructive-foreground">{errors.role.message}</p>}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="timeline" className="text-primary-foreground/90">
+            Timeline <span className="text-primary-foreground/50">(optional)</span>
+          </Label>
+          <Select
+            value={timeline ?? ""}
+            onValueChange={(value) =>
+              setValue("timeline", value as ContactFormValues["timeline"], { shouldValidate: true })
+            }
+          >
+            <SelectTrigger
+              id="timeline"
+              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
+            >
+              <SelectValue placeholder="Select a timeline" />
+            </SelectTrigger>
+            <SelectContent>
+              {timelineOptions.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.timeline && (
+            <p className="text-sm text-destructive-foreground">{errors.timeline.message}</p>
           )}
         </div>
 
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="message" className="text-primary-foreground/90">
-            How can we help?
+            What are you looking to accomplish?
           </Label>
           <Textarea
             id="message"
             rows={5}
-            placeholder="Tell us briefly about your matter."
+            placeholder="Tell us briefly what you are trying to achieve."
             className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
             {...register("message")}
           />
@@ -263,14 +290,14 @@ export function ContactForm({
 
       <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-primary-foreground/60">
-          Submitting an inquiry does not create a consulting engagement or a consultant-client relationship.
+          Submitting an inquiry does not create a consulting engagement.
         </p>
         <Button
           type="submit"
           disabled={isSubmitting}
           className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto"
         >
-          {isSubmitting ? "Sending..." : "Send inquiry"}
+          {isSubmitting ? "Sending..." : "Talk With Venus"}
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
       </div>
