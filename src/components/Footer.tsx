@@ -23,43 +23,44 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              AI implementation, legal tech, governance, and strategy advisory for teams putting AI to work responsibly.
+              AI strategy, implementation, governance, and intelligent systems for organizations turning AI into an
+              operating advantage.
             </p>
           </div>
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
-              Services
+              Capabilities
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link to="/services/implementation" className="hover:text-foreground">
-                  Implementation
+                <Link to="/services/strategy" className="hover:text-foreground">
+                  AI Strategy
                 </Link>
               </li>
               <li>
-                <Link to="/services/legal-tech" className="hover:text-foreground">
-                  Legal Tech &amp; Tools
+                <Link to="/services/implementation" className="hover:text-foreground">
+                  AI Implementation
                 </Link>
               </li>
               <li>
                 <Link to="/services/governance" className="hover:text-foreground">
-                  Governance
+                  AI Governance
                 </Link>
               </li>
               <li>
-                <Link to="/services/strategy" className="hover:text-foreground">
-                  Strategy
+                <Link to="/services/tools" className="hover:text-foreground">
+                  AI Tools &amp; Solutions
                 </Link>
               </li>
               <li>
                 <Link to="/matters" className="hover:text-foreground">
-                  Representative Matters
+                  How We Help
                 </Link>
               </li>
               <li>
                 <Link to="/fees" className="hover:text-foreground">
-                  Fee Structures
+                  Pricing
                 </Link>
               </li>
             </ul>

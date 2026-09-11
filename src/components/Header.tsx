@@ -127,7 +127,7 @@ export function Header() {
             to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
           >
-            Schedule a call
+            Talk With Venus
           </Link>
         </nav>
 
@@ -191,7 +191,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
             >
-              Schedule a call
+              Talk With Venus
             </Link>
           </nav>
         </div>
