@@ -67,24 +67,29 @@ const capabilities = [
 
 const executionStages = [
   {
-    title: "Find the value",
+    title: "Strategy",
     description:
-      "We start with the work, not the technology. Where does time leak, where do decisions stall, and which of those is worth automating first.",
+      "Identify the opportunities worth pursuing, define the business case, and sequence the work around measurable value.",
   },
   {
-    title: "Prove it small",
+    title: "Build",
     description:
-      "One workflow, one team, a fixed window. You see real output on real inputs before anyone commits to a platform.",
+      "Design and build a focused system or workflow using real operating requirements, not a generic demonstration.",
   },
   {
-    title: "Put it into operation",
+    title: "Implement",
     description:
       "Configuration, integration, access controls, and training — so the tool becomes part of the job rather than an experiment on the side.",
   },
   {
-    title: "Govern what you run",
+    title: "Govern",
     description:
       "Inventory, risk tiering, review gates, and reporting that hold up in a customer security review or a board conversation.",
+  },
+  {
+    title: "Scale",
+    description:
+      "Measure performance, improve the workflow, and expand what works without losing control of quality, access, or risk.",
   },
 ];
 
@@ -145,7 +150,7 @@ function Index() {
       <Header />
 
       {/* Hero — full-screen landing video */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-primary">
+      <section className="relative flex min-h-[calc(100svh-2rem)] items-center overflow-hidden bg-primary">
         <div className="absolute inset-0">
           <video
             className="h-full w-full object-cover"
@@ -154,6 +159,8 @@ function Index() {
             muted
             loop
             playsInline
+             preload="metadata"
+             poster={shareImage.url}
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-primary/55" />
@@ -171,9 +178,8 @@ function Index() {
             </h1>
             <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-xl">
-              Venus AI helps organizations move from AI experimentation to execution through strategy,
-              implementation, governance, and intelligent systems designed around the way their business actually
-              operates.
+               We help growing and regulated businesses turn scattered AI experimentation into working systems—with
+               the strategy, implementation, and governance needed to scale responsibly.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
@@ -181,14 +187,14 @@ function Index() {
                 hash="contact"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Talk With Venus
+                 Talk With a Founder
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/services"
+                 to="/risk-assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/10"
               >
-                Explore Our Capabilities
+                 Take the AI Assessment
               </Link>
             </div>
           </div>
@@ -246,12 +252,15 @@ function Index() {
                 The Venus approach
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                From experimentation to execution.
+                 Strategy → Build → Implement → Govern → Scale.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 Most companies already have AI somewhere in the building. What they do not have is a decision about
                 where it belongs, a system that runs it, and a way to answer for it. That is the gap we close.
               </p>
+               <p className="mt-6 font-display text-lg font-semibold text-foreground">
+                 Our consulting runs on technology we built.
+               </p>
               <Link
                 to="/services"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary"
@@ -273,6 +282,35 @@ function Index() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div>
+              <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Proof, built into the work
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
+                Every pilot starts with a baseline.
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted-foreground">
+                We agree how success will be measured before implementation, then document what changed. Verified
+                client outcomes and testimonials can be added here only when clients authorize publication.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {["Cycle time", "Quality and exception rates", "Adoption and workflow usage", "Operational effort and cost"].map(
+                (metric) => (
+                  <div key={metric} className="border-l-2 border-gold px-5 py-3">
+                    <h3 className="font-display text-base font-semibold text-foreground">{metric}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">Baseline, target, and post-launch measurement.</p>
+                  </div>
+                ),
+              )}
             </div>
           </div>
         </div>

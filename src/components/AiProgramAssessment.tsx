@@ -350,6 +350,15 @@ export function AiProgramAssessment({
                 </p>
               )}
               <MarkdownView text={text} />
+               <div className="mt-8 border-t border-border pt-6">
+                 <p className="font-display text-lg font-semibold text-foreground">Ready to turn the findings into action?</p>
+                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                   A founder can help prioritize the first pilot, controls, and measures that fit your organization.
+                 </p>
+                 <Button asChild className="mt-4">
+                   <Link to="/" hash="contact">Talk With a Founder <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                 </Button>
+               </div>
             </div>
           )}
         </div>

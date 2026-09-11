@@ -13,30 +13,33 @@ import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 import { downloadMarketingReviewPdf } from "@/lib/marketing-review-pdf";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 
 export const Route = createFileRoute("/marketing-review")({
   head: () => ({
     meta: [
-      { title: "Marketing Legal Review | Venus AI" },
+       { title: "Marketing Content Review | Venus AI" },
       {
         name: "description",
         content:
-          "AI-assisted marketing legal review — screen ad copy, email, SMS, push, and social content for claims, disclosure, privacy, and channel-specific compliance risk.",
+           "AI-assisted marketing content review for claims, disclosures, privacy, and channel-specific compliance risk.",
       },
-      { property: "og:title", content: "Marketing Legal Review | Venus AI" },
+       { property: "og:title", content: "Marketing Content Review | Venus AI" },
       {
         property: "og:description",
         content:
           "Screen marketing content for claims substantiation, disclosure, privacy, and channel compliance risk.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/marketing-review" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/marketing-review" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },
         { name: "Tool Directory", path: "/tools" },
-        { name: "Marketing Legal Review", path: "/marketing-review" },
+         { name: "Marketing Content Review", path: "/marketing-review" },
       ]),
     ],
   }),
@@ -380,7 +383,7 @@ function MarketingReviewPage() {
               AI Tools
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Marketing Legal Review
+               Marketing Content Review
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Screen marketing material for legal risk before publication — claims, disclosures,
@@ -398,9 +401,12 @@ function MarketingReviewPage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,26rem)_1fr] lg:px-8">
           {/* Input panel */}
           <div className="h-fit rounded-xl border border-border bg-card p-6 shadow-sm lg:sticky lg:top-24">
-            <h2 className="font-display text-lg font-semibold text-card-foreground">
+             <h2 className="font-display text-lg font-semibold text-card-foreground">
               Submit material for review
             </h2>
+             <div className="mt-5">
+               <ToolPrivacyNotice stored storedDetail="Your submitted content and generated review are saved for authorized Venus AI review until deleted by an administrator." />
+             </div>
 
             <div className="mt-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -483,7 +489,7 @@ function MarketingReviewPage() {
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              {loading ? "Analyzing…" : "Run Legal Review"}
+               {loading ? "Analyzing…" : "Run Content Review"}
             </button>
 
             {error && <p className="mt-3 text-sm font-medium text-red-700">{error}</p>}

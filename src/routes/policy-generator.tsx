@@ -28,6 +28,7 @@ import {
   riskPostures,
 } from "@/lib/policy-drafter";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 
 export const Route = createFileRoute("/policy-generator")({
   head: () => ({
@@ -45,8 +46,10 @@ export const Route = createFileRoute("/policy-generator")({
           "Answer a short set of questions and get a structured policy draft aligned to the standards you select, ready for internal and legal review.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/policy-generator" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/policy-generator" }],
     scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Policy Builder", path: "/policy-generator" }])],
   }),
   component: PolicyGeneratorPage,
@@ -122,6 +125,7 @@ function PolicyGeneratorPage() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:px-8">
           <div className="space-y-6 rounded-lg border border-border bg-card p-6">
+             <ToolPrivacyNotice stored={false} />
             <div className="space-y-2">
               <Label>Document type</Label>
               <Select value={docType} onValueChange={setDocType}>
