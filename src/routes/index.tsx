@@ -12,21 +12,25 @@ import { HomepageVideo } from "@/components/HomepageVideo";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
+      { title: "Venus AI | IP, Privacy & AI Governance Consulting" },
       {
         name: "description",
         content:
-          "Venus AI Consulting is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
+          "Venus AI is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
       },
-      { property: "og:title", content: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
+      { property: "og:title", content: "Venus AI | IP, Privacy & AI Governance Consulting" },
       {
         property: "og:description",
         content:
           "Consulting on intellectual property strategy, data privacy, and AI governance and deployment.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://venusaipros.com/" },
+      { property: "og:image", content: `https://venusaipros.com${shareImage.url}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `https://venusaipros.com${shareImage.url}` },
     ],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/" }],
   }),
   component: Index,
 });
