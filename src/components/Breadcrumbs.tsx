@@ -15,9 +15,9 @@ const groupOf: Record<string, { label: string; to: string }> = {
   "/risk-assessment": { label: "AI Tools", to: "/tools" },
   "/knowledge": { label: "AI Tools", to: "/tools" },
   "/marketing-review": { label: "AI Tools", to: "/tools" },
-  "/ai-tools": { label: "Firm", to: "/ai-tools" },
-  "/matters": { label: "Firm", to: "/ai-tools" },
-  "/fees": { label: "Firm", to: "/ai-tools" },
+  "/ai-tools": { label: "About Us", to: "/ai-tools" },
+  "/matters": { label: "About Us", to: "/ai-tools" },
+  "/fees": { label: "About Us", to: "/ai-tools" },
 };
 
 const pageLabels: Record<string, string> = {

@@ -16,13 +16,13 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/_authenticated/marketing-history")({
   head: () => ({
     meta: [
-      { title: "Marketing Review History | Venus AI Consulting" },
+      { title: "Marketing Review History | Venus AI" },
       {
         name: "description",
         content: "Internal archive of Marketing Content Review runs and their risk reports.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Marketing Review History | Venus AI Consulting" },
+      { property: "og:title", content: "Marketing Review History | Venus AI" },
       { property: "og:description", content: "Internal archive of marketing legal review runs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

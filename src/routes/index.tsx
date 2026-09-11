@@ -6,27 +6,32 @@ import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
 import heroAbstract from "@/assets/hero-abstract.jpg";
 import { HomepageVideo } from "@/components/HomepageVideo";
+import shareImage from "@/assets/og-share.jpg.asset.json";
 
 
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
+      { title: "Venus AI | IP, Privacy & AI Governance Consulting" },
       {
         name: "description",
         content:
-          "Venus AI Consulting is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
+          "Venus AI is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
       },
-      { property: "og:title", content: "Venus AI Consulting | IP, Privacy & AI Governance Consulting" },
+      { property: "og:title", content: "Venus AI | IP, Privacy & AI Governance Consulting" },
       {
         property: "og:description",
         content:
           "Consulting on intellectual property strategy, data privacy, and AI governance and deployment.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://venusaipros.com/" },
+      { property: "og:image", content: `https://venusaipros.com${shareImage.url}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `https://venusaipros.com${shareImage.url}` },
     ],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/" }],
   }),
   component: Index,
 });
@@ -131,7 +136,7 @@ function Index() {
             </p>
             <h1 className="mt-6 font-display tracking-tight text-primary-foreground">
               <span className="block text-5xl font-semibold sm:text-7xl lg:text-8xl">
-                Venus AI Consulting
+                Venus AI
               </span>
               <span className="mt-2 block h-px w-24 bg-gold" aria-hidden="true" />
               <span className="mt-4 block text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
@@ -166,7 +171,7 @@ function Index() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Why engage Venus AI Consulting
+              Why engage Venus AI
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               One partner across the three things that keep technology leaders up at night.

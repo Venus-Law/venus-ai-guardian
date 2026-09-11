@@ -6,13 +6,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy | Venus AI Consulting" },
+      { title: "Privacy Policy | Venus AI" },
       {
         name: "description",
         content:
-          "How Venus AI Consulting collects, uses, and protects information submitted through this website, including contact inquiries and AI tool inputs.",
+          "How Venus AI collects, uses, and protects information submitted through this website, including contact inquiries and AI tool inputs.",
       },
-      { property: "og:title", content: "Privacy Policy | Venus AI Consulting" },
+      { property: "og:title", content: "Privacy Policy | Venus AI" },
       {
         property: "og:description",
         content:
@@ -31,13 +31,13 @@ function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      intro="This policy explains what information Venus AI Consulting collects through this website, how we use it, and the choices you have. It applies to this site only, not to information exchanged under a signed engagement agreement."
+      intro="This policy explains what information Venus AI collects through this website, how we use it, and the choices you have. It applies to this site only, not to information exchanged under a signed engagement agreement."
       updated="August 21, 2026"
       sections={[
         {
           heading: "1. Scope of this policy",
           paragraphs: [
-            "Venus AI Consulting (\"Venus AI Consulting,\" \"we,\" \"us,\" or \"our\") is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
+            "Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\") is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
             "It does not cover information exchanged with us under a signed statement of work or engagement agreement. Client information is governed by the confidentiality terms of that agreement.",
           ],
         },
@@ -96,14 +96,14 @@ function PrivacyPage() {
             "With service providers who host this website, run our database, deliver email, or supply the AI models behind our tools — limited to what they need to perform that service for us.",
             "With professional advisors, such as accountants or insurers, where reasonably necessary.",
             "Where required by law, court order, subpoena, or a regulatory or professional obligation.",
-            "To protect the rights, safety, or property of Venus AI Consulting, our clients, or the public, including investigating suspected fraud or abuse of the site.",
+            "To protect the rights, safety, or property of Venus AI, our clients, or the public, including investigating suspected fraud or abuse of the site.",
             "In connection with a merger, acquisition, or reorganization of our business, subject to the confidentiality commitments we owe our clients.",
           ],
         },
         {
           heading: "8. International visitors",
           paragraphs: [
-            "Venus AI Consulting is based in the United States, and information submitted through this site is processed in the United States and in other countries where our service providers operate. Privacy laws in those countries may differ from those where you live. If you contact us from outside the United States, you understand that your information will be transferred and processed in the United States.",
+            "Venus AI is based in the United States, and information submitted through this site is processed in the United States and in other countries where our service providers operate. Privacy laws in those countries may differ from those where you live. If you contact us from outside the United States, you understand that your information will be transferred and processed in the United States.",
           ],
         },
         {
@@ -153,7 +153,7 @@ function PrivacyPage() {
         {
           heading: "16. Contact us",
           paragraphs: [
-            "Questions, requests, or complaints about this policy can be sent to Venus AI Consulting at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions, requests, or complaints about this policy can be sent to Venus AI at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
           ],
         },
       ]}

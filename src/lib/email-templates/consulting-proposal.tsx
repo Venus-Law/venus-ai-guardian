@@ -23,10 +23,10 @@ interface Props {
 const Email = ({ recipientName, title, feeStructure, message, body }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>{title || 'Consulting proposal from Venus AI Consulting'}</Preview>
+    <Preview>{title || 'Consulting proposal from Venus AI'}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={eyebrow}>Venus AI Consulting</Text>
+        <Text style={eyebrow}>Venus AI</Text>
         <Heading style={heading}>{title || 'Consulting proposal'}</Heading>
         <Text style={paragraph}>
           {recipientName ? `Hello ${recipientName},` : 'Hello,'}
@@ -41,7 +41,7 @@ const Email = ({ recipientName, title, feeStructure, message, body }: Props) => 
         </Section>
         <Hr style={rule} />
         <Text style={footer}>
-          Venus AI and Data Protection Legal Consultants, LLC · Silicon Valley, CA
+          Venus AI LLC · Silicon Valley, CA
         </Text>
         <Text style={footer}>
           The information in this proposal does not constitute legal advice, including work
@@ -56,7 +56,7 @@ const Email = ({ recipientName, title, feeStructure, message, body }: Props) => 
 export const template = {
   component: Email,
   subject: (data: Record<string, any>) =>
-    data['title'] ? `${data['title']} — Venus AI Consulting` : 'Consulting proposal — Venus AI Consulting',
+    data['title'] ? `${data['title']} — Venus AI` : 'Consulting proposal — Venus AI',
   displayName: 'Consulting proposal',
   previewData: {
     recipientName: 'Jordan Lee',

@@ -10,17 +10,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/matters/")({
   head: () => ({
     meta: [
-      { title: "Representative Matters | Venus AI Consulting" },
+      { title: "Representative Matters | Venus AI" },
       {
         name: "description",
         content:
           "Selected engagements in intellectual property, data privacy, and AI governance — the challenge, the approach, and the outcome for each.",
       },
-      { property: "og:title", content: "Representative Matters | Venus AI Consulting" },
+      { property: "og:title", content: "Representative Matters | Venus AI" },
       {
         property: "og:description",
         content:
-          "Selected IP, data privacy, and AI governance engagements handled by Venus AI Consulting, with the approach and outcome for each.",
+          "Selected IP, data privacy, and AI governance engagements handled by Venus AI, with the approach and outcome for each.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -48,15 +48,18 @@ function MattersIndex() {
               Selected work, described plainly.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              A sample of engagements across intellectual property, data privacy, and AI governance. Client details are
-              anonymized; the challenge, approach, and outcome are not.
+              Illustrative engagements across intellectual property, data privacy, and AI governance, showing the kind
+              of challenge, approach, and outcome we work toward. Each can be tailored to your organization.
+            </p>
+            <p className="mt-4 inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
+              Illustrative examples
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
               <span>{matters.length} featured matters</span>
               <span aria-hidden="true">·</span>
               <span>Three service areas</span>
               <span aria-hidden="true">·</span>
-              <span>Outcome-focused counsel</span>
+              <span>Outcome-focused advisory</span>
             </div>
           </div>
         </div>

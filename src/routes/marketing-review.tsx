@@ -17,13 +17,13 @@ import { downloadMarketingReviewPdf } from "@/lib/marketing-review-pdf";
 export const Route = createFileRoute("/marketing-review")({
   head: () => ({
     meta: [
-      { title: "Marketing Legal Review | Venus AI Consulting" },
+      { title: "Marketing Legal Review | Venus AI" },
       {
         name: "description",
         content:
           "AI-assisted marketing legal review — screen ad copy, email, SMS, push, and social content for claims, disclosure, privacy, and channel-specific compliance risk.",
       },
-      { property: "og:title", content: "Marketing Legal Review | Venus AI Consulting" },
+      { property: "og:title", content: "Marketing Legal Review | Venus AI" },
       {
         property: "og:description",
         content:

@@ -18,14 +18,14 @@ import {
 export const Route = createFileRoute("/_authenticated/portal")({
   head: () => ({
     meta: [
-      { title: "Client Portal | Venus AI Consulting" },
+      { title: "Client Portal | Venus AI" },
       {
         name: "description",
         content:
-          "Submit inquiries and AI program assessments, and follow their review status with Venus AI Consulting.",
+          "Submit inquiries and AI program assessments, and follow their review status with Venus AI.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Client Portal | Venus AI Consulting" },
+      { property: "og:title", content: "Client Portal | Venus AI" },
       { property: "og:description", content: "Track your submissions and their review status." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -154,7 +154,7 @@ function PortalPage() {
                     {item.admin_note && (
                       <div className="mt-4 rounded-md border border-accent/40 bg-accent/10 p-3">
                         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          Note from Venus AI Consulting
+                          Note from Venus AI
                         </p>
                         <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">
                           {item.admin_note}

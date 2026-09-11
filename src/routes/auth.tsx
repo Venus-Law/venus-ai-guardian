@@ -18,11 +18,11 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign In | Venus AI Consulting" },
-      { name: "description", content: "Secure sign-in for Venus AI Consulting staff to access internal firm tools." },
+      { title: "Sign In | Venus AI" },
+      { name: "description", content: "Secure sign-in for Venus AI staff to access internal firm tools." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Staff Sign In | Venus AI Consulting" },
-      { property: "og:description", content: "Secure sign-in for Venus AI Consulting staff." },
+      { property: "og:title", content: "Staff Sign In | Venus AI" },
+      { property: "og:description", content: "Secure sign-in for Venus AI staff." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -135,7 +135,7 @@ function AuthPage() {
       <main className="flex min-h-screen items-center justify-center bg-primary px-4 py-24">
         <div className="w-full max-w-md rounded-lg bg-background p-8 shadow-xl">
           <Link to="/" className="font-display text-xl font-semibold tracking-tight text-primary">
-            Venus AI Consulting
+            Venus AI
           </Link>
           <h1 className="mt-6 font-display text-2xl font-semibold text-foreground">
             {adminState === "checking"
@@ -175,7 +175,7 @@ function AuthPage() {
     <main className="flex min-h-screen items-center justify-center bg-primary px-4 py-24">
       <div className="w-full max-w-md rounded-lg bg-background p-8 shadow-xl">
         <Link to="/" className="font-display text-xl font-semibold tracking-tight text-primary">
-          Venus AI Consulting
+          Venus AI
         </Link>
         <h1 className="mt-6 font-display text-2xl font-semibold text-foreground">
           {mode === "signin" ? "Sign in" : "Create your account"}

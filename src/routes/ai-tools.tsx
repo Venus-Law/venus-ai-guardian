@@ -13,13 +13,13 @@ const THIRD_PARTY_TOOLS_DOC_URL =
 export const Route = createFileRoute("/ai-tools")({
   head: () => ({
     meta: [
-      { title: "The Technology Behind Our Team | Venus AI Consulting" },
+      { title: "The Technology Behind Our Team | Venus AI" },
       {
         name: "description",
         content:
           "A comparison of the AI tools and models most relevant to in-house legal departments — capabilities, best use cases, and vendor notes for each.",
       },
-      { property: "og:title", content: "The Technology Behind Our Team | Venus AI Consulting" },
+      { property: "og:title", content: "The Technology Behind Our Team | Venus AI" },
       {
         property: "og:description",
         content:

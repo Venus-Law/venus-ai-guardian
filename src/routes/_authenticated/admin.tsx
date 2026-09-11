@@ -9,14 +9,14 @@ import { AccessRestricted, AdminShell } from "@/components/AdminShell";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Dashboard | Venus AI Consulting" },
+      { title: "Admin Dashboard | Venus AI" },
       {
         name: "description",
         content:
-          "Internal Venus AI Consulting dashboard for inquiries, risk assessments, marketing reviews, and broken link reports.",
+          "Internal Venus AI dashboard for inquiries, risk assessments, marketing reviews, and broken link reports.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Admin Dashboard | Venus AI Consulting" },
+      { property: "og:title", content: "Admin Dashboard | Venus AI" },
       { property: "og:description", content: "Internal operations dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

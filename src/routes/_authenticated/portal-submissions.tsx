@@ -26,13 +26,13 @@ import {
 export const Route = createFileRoute("/_authenticated/portal-submissions")({
   head: () => ({
     meta: [
-      { title: "Portal Submissions | Venus AI Consulting" },
+      { title: "Portal Submissions | Venus AI" },
       {
         name: "description",
         content: "Internal review queue for inquiries and assessments submitted through the client portal.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Portal Submissions | Venus AI Consulting" },
+      { property: "og:title", content: "Portal Submissions | Venus AI" },
       { property: "og:description", content: "Client portal review queue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

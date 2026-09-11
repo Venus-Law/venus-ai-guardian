@@ -11,10 +11,10 @@ import { AccessRestricted, AdminShell } from "@/components/AdminShell";
 export const Route = createFileRoute("/_authenticated/broken-links")({
   head: () => ({
     meta: [
-      { title: "Broken Link Reports | Venus AI Consulting" },
+      { title: "Broken Link Reports | Venus AI" },
       { name: "description", content: "Internal console to review broken tool link reports submitted from the site." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Broken Link Reports | Venus AI Consulting" },
+      { property: "og:title", content: "Broken Link Reports | Venus AI" },
       { property: "og:description", content: "Internal console for broken link reports." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

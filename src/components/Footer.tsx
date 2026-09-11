@@ -11,15 +11,15 @@ export function Footer() {
             <Link to="/" className="inline-block">
               <img
                 src={logo.url}
-                alt="Venus AI Consulting"
-                width={971}
-                height={947}
+                alt="Venus AI"
+                width={320}
+                height={312}
                 loading="lazy"
                 decoding="async"
                 className="h-20 w-auto object-contain object-left"
               />
               <span className="mt-2 block font-display text-lg font-semibold tracking-tight text-foreground">
-                Venus AI Consulting
+                Venus AI
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">

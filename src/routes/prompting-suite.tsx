@@ -21,13 +21,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/prompting-suite")({
   head: () => ({
     meta: [
-      { title: "AI Use Case & Prompting Suite | Venus AI Consulting" },
+      { title: "AI Use Case & Prompting Suite | Venus AI" },
       {
         name: "description",
         content:
           "Interactive AI tools for contract analysis, risk scoring, and drafting — plus a use case library of 65+ real-world legal prompts and a precision prompting guide.",
       },
-      { property: "og:title", content: "AI Use Case & Prompting Suite | Venus AI Consulting" },
+      { property: "og:title", content: "AI Use Case & Prompting Suite | Venus AI" },
       {
         property: "og:description",
         content:

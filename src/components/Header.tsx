@@ -51,16 +51,16 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logoMark.url}
-            alt="Venus AI Consulting"
-            width={971}
-            height={947}
+            alt="Venus AI"
+            width={320}
+            height={312}
             decoding="async"
             fetchPriority="high"
             className="h-14 w-auto"
           />
           {!isHome && (
             <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
-              Venus AI Consulting
+              Venus AI
             </span>
           )}
         </Link>
