@@ -34,9 +34,9 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
                 href="#inquiry"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Talk to us
+                Talk With Venus
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
@@ -138,10 +138,11 @@ export function ServicePage({ content }: { content: ServiceContent }) {
           </Accordion>
 
           <p className="mt-8 text-sm text-muted-foreground">
-            This page is general information for planning purposes, not legal advice. For guidance on your
-            situation,{" "}
+            Venus AI provides strategic, operational, technology, and governance consulting. When an engagement
+            requires formal legal advice or representation, legal services are provided separately by qualified legal
+            counsel.{" "}
             <a href="#inquiry" className="font-medium text-primary underline underline-offset-4">
-              get in touch
+              Start a conversation
             </a>
             .
           </p>
@@ -175,7 +176,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
       <section className="border-t border-border bg-secondary/50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Other services
+            Other capabilities
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {others.map((page) => (
