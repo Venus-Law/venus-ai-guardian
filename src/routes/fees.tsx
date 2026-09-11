@@ -202,17 +202,21 @@ function FeesPage() {
         </div>
       </section>
 
-      <section id="contact" className="py-20 sm:py-28">
+      <section id="contact" className="bg-primary py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-              Ask for a fee proposal
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
+              Ask for a fee proposal. It's free.
             </h2>
-            <p className="mt-4 text-muted-foreground">
-              Tell us what you are working on and we will propose a structure and price in writing.
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+              Tell us what you are working on. We will propose a structure and price in writing — at
+              no cost and with no obligation.
             </p>
           </div>
-          <ContactForm />
+
+          <div className="mt-12">
+            <ContactForm />
+          </div>
         </div>
       </section>
 
