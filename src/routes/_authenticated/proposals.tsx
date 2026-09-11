@@ -11,13 +11,13 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/proposals")({
   head: () => ({
     meta: [
-      { title: "Proposals | Venus AI Consulting" },
+      { title: "Proposals | Venus AI" },
       {
         name: "description",
-        content: "Internal Venus AI Consulting console for consulting proposals and their status.",
+        content: "Internal Venus AI console for consulting proposals and their status.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Proposals | Venus AI Consulting" },
+      { property: "og:title", content: "Proposals | Venus AI" },
       { property: "og:description", content: "Internal proposal history console." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

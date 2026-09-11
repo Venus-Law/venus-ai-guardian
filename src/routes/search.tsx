@@ -13,17 +13,17 @@ export const Route = createFileRoute("/search")({
   }),
   head: () => ({
     meta: [
-      { title: "Search | Venus AI Consulting" },
+      { title: "Search | Venus AI" },
       {
         name: "description",
         content:
-          "Search Venus AI Consulting tools, policy generators, service areas, representative matters, and fee structures from one place.",
+          "Search Venus AI tools, policy generators, service areas, representative matters, and fee structures from one place.",
       },
-      { property: "og:title", content: "Search | Venus AI Consulting" },
+      { property: "og:title", content: "Search | Venus AI" },
       {
         property: "og:description",
         content:
-          "Find the right Venus AI Consulting tool, service area, matter, or fee structure in a single search.",
+          "Find the right Venus AI tool, service area, matter, or fee structure in a single search.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://venusaipros.com/search" },
@@ -65,7 +65,7 @@ function SearchPage() {
               Site Search
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Search Venus AI Consulting
+              Search Venus AI
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Tools, policy generators, service areas, representative matters, and fee structures — all searchable

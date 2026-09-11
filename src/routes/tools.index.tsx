@@ -12,17 +12,17 @@ import { ExternalToolLink } from "@/components/ExternalToolLink";
 export const Route = createFileRoute("/tools/")({
   head: () => ({
     meta: [
-      { title: "Tool Directory | Venus AI Consulting" },
+      { title: "Tool Directory | Venus AI" },
       {
         name: "description",
         content:
-          "Every Venus AI Consulting tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
+          "Every Venus AI tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
       },
-      { property: "og:title", content: "Tool Directory | Venus AI Consulting" },
+      { property: "og:title", content: "Tool Directory | Venus AI" },
       {
         property: "og:description",
         content:
-          "A single directory of the Venus AI Consulting legal AI tools, with a short summary and an open link for each one.",
+          "A single directory of the Venus AI legal AI tools, with a short summary and an open link for each one.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

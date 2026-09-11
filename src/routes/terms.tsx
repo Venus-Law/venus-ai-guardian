@@ -6,17 +6,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Use | Venus AI Consulting" },
+      { title: "Terms of Use | Venus AI" },
       {
         name: "description",
         content:
-          "The terms that govern your use of the Venus AI Consulting website, including our AI tools, content ownership, and disclaimers.",
+          "The terms that govern your use of the Venus AI website, including our AI tools, content ownership, and disclaimers.",
       },
-      { property: "og:title", content: "Terms of Use | Venus AI Consulting" },
+      { property: "og:title", content: "Terms of Use | Venus AI" },
       {
         property: "og:description",
         content:
-          "Rules for using the Venus AI Consulting website and its AI tools, plus important disclaimers about our consulting services.",
+          "Rules for using the Venus AI website and its AI tools, plus important disclaimers about our consulting services.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,13 +31,13 @@ function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Use"
-      intro="These terms govern your use of the Venus AI Consulting website and the tools available on it. By using the site, you agree to them. If you do not agree, please do not use the site."
+      intro="These terms govern your use of the Venus AI website and the tools available on it. By using the site, you agree to them. If you do not agree, please do not use the site."
       updated="August 21, 2026"
       sections={[
         {
           heading: "1. Acceptance of these terms",
           paragraphs: [
-            "This website is operated by Venus AI Consulting (\"Venus AI Consulting,\" \"we,\" \"us,\" or \"our\"), a consulting firm providing advisory, governance, deployment-strategy, and technical consulting services in intellectual property, data privacy and protection, and AI operations. We are consultants, not your legal counsel, and we do not provide legal representation through this site. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
+            "This website is operated by Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\"), a consulting firm providing advisory, governance, deployment-strategy, and technical consulting services in intellectual property, data privacy and protection, and AI operations. We are consultants, not your legal counsel, and we do not provide legal representation through this site. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
             "If you are using the site on behalf of an organization, you represent that you are authorized to accept these terms for that organization. If you do not agree, please stop using the site.",
           ],
         },
@@ -79,7 +79,7 @@ function TermsPage() {
         {
           heading: "6. Accounts and restricted areas",
           paragraphs: [
-            "Some areas of this site — such as the inquiry console and the knowledge base — are restricted to authorized Venus AI Consulting personnel. Do not attempt to access them without authorization. If you hold credentials, you are responsible for keeping them secure and for activity carried out under your account, and you agree to notify us promptly of any suspected unauthorized use.",
+            "Some areas of this site — such as the inquiry console and the knowledge base — are restricted to authorized Venus AI personnel. Do not attempt to access them without authorization. If you hold credentials, you are responsible for keeping them secure and for activity carried out under your account, and you agree to notify us promptly of any suspected unauthorized use.",
           ],
         },
         {
@@ -97,9 +97,9 @@ function TermsPage() {
         {
           heading: "9. Intellectual property",
           paragraphs: [
-            "The content, text, graphics, layout, and design of this site are owned by Venus AI Consulting or used with permission, and are protected by copyright and other laws. You may view, download, and print pages for your own internal reference.",
-            "Reproducing, republishing, distributing, framing, or creating derivative works from site content for any other purpose requires our prior written permission. Trademarks, logos, and service marks shown on the site belong to Venus AI Consulting or their respective owners, and nothing here grants a license to use them.",
-            "As between you and Venus AI Consulting, you keep whatever rights you hold in the inputs you enter into our tools, and you may use the resulting output subject to these terms.",
+            "The content, text, graphics, layout, and design of this site are owned by Venus AI or used with permission, and are protected by copyright and other laws. You may view, download, and print pages for your own internal reference.",
+            "Reproducing, republishing, distributing, framing, or creating derivative works from site content for any other purpose requires our prior written permission. Trademarks, logos, and service marks shown on the site belong to Venus AI or their respective owners, and nothing here grants a license to use them.",
+            "As between you and Venus AI, you keep whatever rights you hold in the inputs you enter into our tools, and you may use the resulting output subject to these terms.",
           ],
         },
         {
@@ -118,14 +118,14 @@ function TermsPage() {
         {
           heading: "12. Limitation of liability",
           paragraphs: [
-            "To the fullest extent permitted by law, Venus AI Consulting and its consultants, staff, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or business interruption, arising out of or relating to your use of this site or its tools — even if we have been advised of the possibility of such damages.",
+            "To the fullest extent permitted by law, Venus AI and its consultants, staff, and service providers will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, lost data, or business interruption, arising out of or relating to your use of this site or its tools — even if we have been advised of the possibility of such damages.",
             "Nothing in these terms limits any liability that cannot be limited under applicable law.",
           ],
         },
         {
           heading: "13. Indemnification",
           paragraphs: [
-            "You agree to indemnify and hold harmless Venus AI Consulting from claims, losses, and reasonable expenses arising out of your misuse of the site, your violation of these terms, or your infringement of a third party's rights through material you submit.",
+            "You agree to indemnify and hold harmless Venus AI from claims, losses, and reasonable expenses arising out of your misuse of the site, your violation of these terms, or your infringement of a third party's rights through material you submit.",
           ],
         },
         {
@@ -143,7 +143,7 @@ function TermsPage() {
         {
           heading: "16. Severability and entire agreement",
           paragraphs: [
-            "If any provision of these terms is found unenforceable, the remaining provisions stay in force. Our failure to enforce a provision is not a waiver of it. These terms, together with the Privacy Policy, are the entire agreement between you and Venus AI Consulting regarding this website. Where you have signed a statement of work or engagement agreement with us, that agreement controls the consulting services described in it.",
+            "If any provision of these terms is found unenforceable, the remaining provisions stay in force. Our failure to enforce a provision is not a waiver of it. These terms, together with the Privacy Policy, are the entire agreement between you and Venus AI regarding this website. Where you have signed a statement of work or engagement agreement with us, that agreement controls the consulting services described in it.",
           ],
         },
         {
@@ -155,7 +155,7 @@ function TermsPage() {
         {
           heading: "18. Contact us",
           paragraphs: [
-            "Questions about these terms can be sent to Venus AI Consulting at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions about these terms can be sent to Venus AI at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
           ],
         },
       ]}

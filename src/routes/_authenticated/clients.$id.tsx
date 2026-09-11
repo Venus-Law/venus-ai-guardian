@@ -30,13 +30,13 @@ import {
 export const Route = createFileRoute("/_authenticated/clients/$id")({
   head: () => ({
     meta: [
-      { title: "Client profile | Venus AI Consulting" },
+      { title: "Client profile | Venus AI" },
       {
         name: "description",
-        content: "Internal Venus AI Consulting client profile with assessments and proposals.",
+        content: "Internal Venus AI client profile with assessments and proposals.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Client profile | Venus AI Consulting" },
+      { property: "og:title", content: "Client profile | Venus AI" },
       { property: "og:description", content: "Internal client profile console." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

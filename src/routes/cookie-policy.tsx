@@ -6,13 +6,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/cookie-policy")({
   head: () => ({
     meta: [
-      { title: "Cookie Policy | Venus AI Consulting" },
+      { title: "Cookie Policy | Venus AI" },
       {
         name: "description",
         content:
-          "How Venus AI Consulting uses cookies and similar technologies on this website, what each one does, and how to control them.",
+          "How Venus AI uses cookies and similar technologies on this website, what each one does, and how to control them.",
       },
-      { property: "og:title", content: "Cookie Policy | Venus AI Consulting" },
+      { property: "og:title", content: "Cookie Policy | Venus AI" },
       {
         property: "og:description",
         content:
@@ -31,7 +31,7 @@ function CookiePolicyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Cookie Policy"
-      intro="This policy explains the cookies and similar technologies used on the Venus AI Consulting website, why we use them, and the choices you have. It should be read together with our Privacy Policy."
+      intro="This policy explains the cookies and similar technologies used on the Venus AI website, why we use them, and the choices you have. It should be read together with our Privacy Policy."
       updated="August 21, 2026"
       sections={[
         {
@@ -43,7 +43,7 @@ function CookiePolicyPage() {
         {
           heading: "2. How we use cookies",
           paragraphs: [
-            "Venus AI Consulting uses only the cookies needed to make the site work and to keep it secure. We do not use advertising cookies, we do not allow third-party advertising networks to set cookies, and we do not sell or share information for cross-context behavioral advertising.",
+            "Venus AI uses only the cookies needed to make the site work and to keep it secure. We do not use advertising cookies, we do not allow third-party advertising networks to set cookies, and we do not sell or share information for cross-context behavioral advertising.",
             "Most of the cookies on this site are \"essential\" — without them, features such as signing in to internal pages would not function. Where we use any non-essential cookie, we explain it below.",
           ],
         },
@@ -68,7 +68,7 @@ function CookiePolicyPage() {
         {
           heading: "5. First-party and third-party cookies",
           paragraphs: [
-            "First-party cookies are set by Venus AI Consulting. Third-party cookies would be set by another domain, such as an analytics or advertising provider. This site does not use third-party advertising cookies. Where a feature relies on a third-party service — for example, the AI models behind our tools — that provider may set its own cookies on its own domain, governed by its own notice. We recommend reviewing the notice of any embedded or linked service.",
+            "First-party cookies are set by Venus AI. Third-party cookies would be set by another domain, such as an analytics or advertising provider. This site does not use third-party advertising cookies. Where a feature relies on a third-party service — for example, the AI models behind our tools — that provider may set its own cookies on its own domain, governed by its own notice. We recommend reviewing the notice of any embedded or linked service.",
           ],
         },
         {
@@ -100,7 +100,7 @@ function CookiePolicyPage() {
         {
           heading: "10. Contact us",
           paragraphs: [
-            "Questions about this Cookie Policy can be sent to Venus AI Consulting at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA. See also our Privacy Policy for how we handle information more broadly.",
+            "Questions about this Cookie Policy can be sent to Venus AI at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA. See also our Privacy Policy for how we handle information more broadly.",
           ],
         },
       ]}

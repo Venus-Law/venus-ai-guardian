@@ -26,13 +26,13 @@ const faqSchema = {
 export const Route = createFileRoute("/fees")({
   head: () => ({
     meta: [
-      { title: "Alternative Fee Structures | Venus AI Consulting" },
+      { title: "Alternative Fee Structures | Venus AI" },
       {
         name: "description",
         content:
-          "Sample alternative fee arrangements at Venus AI Consulting — flat fees, monthly subscription counsel, phased fixed fees, capped fees, portfolio fees, and success-based components.",
+          "Sample alternative fee arrangements at Venus AI — flat fees, monthly subscription counsel, phased fixed fees, capped fees, portfolio fees, and success-based components.",
       },
-      { property: "og:title", content: "Alternative Fee Structures | Venus AI Consulting" },
+      { property: "og:title", content: "Alternative Fee Structures | Venus AI" },
       {
         property: "og:description",
         content:

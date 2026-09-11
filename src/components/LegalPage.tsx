@@ -67,7 +67,7 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: LegalPag
           <div className="mt-16 rounded-lg border border-border bg-secondary/40 p-6">
             <h2 className="font-display text-lg font-semibold text-foreground">Questions?</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Contact Venus AI Consulting at{" "}
+              Contact Venus AI at{" "}
               <a href="mailto:info@venusaipros.com" className="text-foreground underline underline-offset-4">
                 info@venusaipros.com
               </a>{" "}

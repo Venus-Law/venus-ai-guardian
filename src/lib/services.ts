@@ -28,7 +28,7 @@ export const servicePages: ServiceContent[] = [
     headline: "Get AI working inside your business — safely.",
     intro:
       "We help teams pick the right AI tools, configure them for the way they actually work, and roll them out with the guardrails, training, and documentation that keep everyone comfortable.",
-    metaTitle: "AI Implementation Services | Venus AI Consulting",
+    metaTitle: "AI Implementation Services | Venus AI",
     metaDescription:
       "Hands-on AI implementation: tool selection, configuration, secure rollout, staff training, and adoption support for teams putting AI to work.",
     services: [
@@ -119,7 +119,7 @@ export const servicePages: ServiceContent[] = [
     headline: "Purpose-built tools for contract and compliance work.",
     intro:
       "Contract builders, policy builders, review assistants, and monitoring dashboards — configured for your business, your templates, and your risk tolerance.",
-    metaTitle: "Legal Tech & AI Tools | Venus AI Consulting",
+    metaTitle: "Legal Tech & AI Tools | Venus AI",
     metaDescription:
       "Configured AI tools for contract drafting, policy building, marketing content review, vendor assessment, and regulatory monitoring.",
     services: [
@@ -198,7 +198,7 @@ export const servicePages: ServiceContent[] = [
     headline: "Know who decides, who reviews, and who is accountable.",
     intro:
       "Practical AI and data governance for companies that need a defensible program without a compliance department — policies, inventories, review gates, and reporting that people actually follow.",
-    metaTitle: "AI & Data Governance Consulting | Venus AI Consulting",
+    metaTitle: "AI & Data Governance Consulting | Venus AI",
     metaDescription:
       "AI governance program design: policy, system inventory, risk classification, review gates, vendor oversight, and board-ready reporting.",
     services: [
@@ -277,7 +277,7 @@ export const servicePages: ServiceContent[] = [
     headline: "Decide where AI is worth the investment.",
     intro:
       "Advisory work for leaders deciding what to build, what to buy, what to leave alone, and how to explain the plan to a board, an investor, or a customer.",
-    metaTitle: "AI Strategy Advisory | Venus AI Consulting",
+    metaTitle: "AI Strategy Advisory | Venus AI",
     metaDescription:
       "Executive AI strategy advisory: opportunity assessment, build-versus-buy analysis, roadmap, budget modeling, and board-ready communication.",
     services: [

@@ -43,13 +43,13 @@ import {
 export const Route = createFileRoute("/drafting-assistant")({
   head: () => ({
     meta: [
-      { title: "Contract Builder | Venus AI Consulting" },
+      { title: "Contract Builder | Venus AI" },
       {
         name: "description",
         content:
           "Turn an intake brief into a structured first draft of contracts, policies, and governance documents — precedent-based, clause-standard driven, and routed to an attorney for review.",
       },
-      { property: "og:title", content: "Contract Builder | Venus AI Consulting" },
+      { property: "og:title", content: "Contract Builder | Venus AI" },
       {
         property: "og:description",
         content:
@@ -538,7 +538,7 @@ function DraftingAssistantPage() {
       <section className="border-t border-border bg-secondary/30 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Venus AI and Data Protection Legal Consultants, LLC provides consulting and technical
+            Venus AI LLC provides consulting and technical
             advisory services. Drafts produced here are AI-assisted starting points for attorney
             review and finalization — they are not finished documents and are not legal advice.
           </p>

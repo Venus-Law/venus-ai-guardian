@@ -9,17 +9,17 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/needs-assessment")({
   head: () => ({
     meta: [
-      { title: "AI Program Needs Assessment | Venus AI Consulting" },
+      { title: "AI Program Needs Assessment | Venus AI" },
       {
         name: "description",
         content:
           "A guided assessment that benchmarks your in-house legal team's AI maturity across adoption, governance, risk, training, and measurement — and produces a board-ready findings report with a prioritized, funded roadmap.",
       },
-      { property: "og:title", content: "AI Program Needs Assessment | Venus AI Consulting" },
+      { property: "og:title", content: "AI Program Needs Assessment | Venus AI" },
       {
         property: "og:description",
         content:
-          "Turn 'we should do something with AI' into a staged, funded plan with clear owners — a board-ready findings report from Venus AI Consulting.",
+          "Turn 'we should do something with AI' into a staged, funded plan with clear owners — a board-ready findings report from Venus AI.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

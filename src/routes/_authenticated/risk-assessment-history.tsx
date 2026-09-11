@@ -17,13 +17,13 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/_authenticated/risk-assessment-history")({
   head: () => ({
     meta: [
-      { title: "Risk Assessment History | Venus AI Consulting" },
+      { title: "Risk Assessment History | Venus AI" },
       {
         name: "description",
         content: "Internal archive of AI Program Assessment runs, scores, and generated reports.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Risk Assessment History | Venus AI Consulting" },
+      { property: "og:title", content: "Risk Assessment History | Venus AI" },
       {
         property: "og:description",
         content: "Internal archive of AI Program Assessment runs and their risk reports.",

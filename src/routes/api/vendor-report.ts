@@ -44,7 +44,7 @@ export const Route = createFileRoute("/api/vendor-report")({
           const result = streamText({
             model: gateway(CHAT_MODEL),
             system: [
-              "You are a senior AI governance counsel at Venus AI Consulting writing a vendor AI assessment report for a client's in-house legal and procurement team.",
+              "You are a senior AI governance counsel at Venus AI writing a vendor AI assessment report for a client's in-house legal and procurement team.",
               "Write in Markdown, plain professional English, no filler.",
               "Use exactly these sections: ## Executive summary; ## Vendor risk scorecard; ## Top findings; ## Top priority; ## Contract requirements before approval; ## Recommended next steps; ## Decision record.",
               "In 'Top findings', give each finding a heading, a one-line 'Why it matters', and a concrete remediation.",

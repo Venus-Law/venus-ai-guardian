@@ -6,7 +6,7 @@ export default defineTool({
   name: "list_inquiries",
   title: "List contact inquiries",
   description:
-    "List contact form inquiries submitted to Venus AI Consulting, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
+    "List contact form inquiries submitted to Venus AI, newest first. Requires an admin account; optionally filter by service area or a search term matching name, email, company, or message.",
   inputSchema: {
     practice_area: z
       .string()
