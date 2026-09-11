@@ -57,6 +57,7 @@ import { Route as ServicesGovernanceRouteImport } from './routes/services.govern
 import { Route as ServicesImplementationRouteImport } from './routes/services.implementation'
 import { Route as ServicesLegalTechRouteImport } from './routes/services.legal-tech'
 import { Route as ServicesStrategyRouteImport } from './routes/services.strategy'
+import { Route as ServicesToolsRouteImport } from './routes/services.tools'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -313,6 +314,11 @@ const ServicesStrategyRoute = ServicesStrategyRouteImport.update({
   path: '/services/strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesToolsRoute = ServicesToolsRouteImport.update({
+  id: '/services/tools',
+  path: '/services/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -408,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -466,6 +473,7 @@ export interface FileRoutesByTo {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -526,6 +534,7 @@ export interface FileRoutesById {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -586,6 +595,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters/'
     | '/services/'
@@ -644,6 +654,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters'
     | '/services'
@@ -703,6 +714,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters/'
     | '/services/'
@@ -754,6 +766,7 @@ export interface RootRouteChildren {
   ServicesImplementationRoute: typeof ServicesImplementationRoute
   ServicesLegalTechRoute: typeof ServicesLegalTechRoute
   ServicesStrategyRoute: typeof ServicesStrategyRoute
+  ServicesToolsRoute: typeof ServicesToolsRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -1103,6 +1116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesStrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tools': {
+      id: '/services/tools'
+      path: '/services/tools'
+      fullPath: '/services/tools'
+      preLoaderRoute: typeof ServicesToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -1240,6 +1260,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesImplementationRoute: ServicesImplementationRoute,
   ServicesLegalTechRoute: ServicesLegalTechRoute,
   ServicesStrategyRoute: ServicesStrategyRoute,
+  ServicesToolsRoute: ServicesToolsRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
