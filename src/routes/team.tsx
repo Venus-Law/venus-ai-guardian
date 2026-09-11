@@ -5,6 +5,7 @@ import { ArrowRight, Mail, UserRound, Plus, Minus } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import philipHeadshot from "@/assets/philip-obermeyer.jpg.asset.json";
+import micahHeadshot from "@/assets/micah-thorner.jpg.asset.json";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
