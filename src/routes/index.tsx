@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
-import heroAbstract from "@/assets/hero-abstract.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import { HomepageVideo } from "@/components/HomepageVideo";
 import shareImage from "@/assets/og-share.jpg.asset.json";
 
@@ -146,16 +146,18 @@ function Index() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-primary pt-16">
-        <div className="absolute inset-0 opacity-40">
-          <img
-            src={heroAbstract}
-            alt=""
+        <div className="absolute inset-0">
+          <video
             className="h-full w-full object-cover"
-            width={1920}
-            height={1080}
-            loading="eager"
+            src={heroVideo.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/60" />
+          <div className="absolute inset-0 bg-primary/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-primary/30" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8 lg:pb-40 lg:pt-40">
