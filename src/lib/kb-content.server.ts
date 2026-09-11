@@ -1,4 +1,4 @@
-import { practiceAreaPages } from "@/lib/practice-areas";
+import { servicePages } from "@/lib/services";
 import { matters } from "@/lib/matters";
 import { feeStructures, feeFaqs } from "@/lib/fee-structures";
 import { toolDetails } from "@/lib/tool-details";
@@ -56,8 +56,8 @@ export function buildSiteCorpus(): KbChunk[] {
     }
   };
 
-  for (const page of practiceAreaPages) {
-    push("Practice area", page.title, page.slug, flatten(page));
+  for (const page of servicePages) {
+    push("Capability", page.title, page.path, flatten(page));
   }
   for (const matter of matters) {
     push("Representative matter", matter.title, `/matters/${matter.slug}`, flatten(matter));

@@ -1,12 +1,10 @@
 import { toolSections } from "@/lib/tool-sections";
-import { practiceAreaPages } from "@/lib/practice-areas";
 import { servicePages } from "@/lib/services";
 import { matters } from "@/lib/matters";
 import { feeStructures } from "@/lib/fee-structures";
 
 export type SearchGroup =
   | "Capabilities"
-  | "Service Areas"
   | "AI Tools"
   | "How We Help"
   | "Pricing"
@@ -42,8 +40,8 @@ const staticPages: SearchEntry[] = [
     path: "/ai-tools",
     group: "Pages",
     summary:
-      "The AI tools Venus AI uses and vets for contract review, research, privacy compliance, and AI governance.",
-    keywords: "ai tools overview legal ai safeguards confidentiality",
+      "The AI tools Venus AI builds and evaluates for implementation, operations, governance, and responsible scale.",
+    keywords: "ai tools overview implementation operations governance safeguards privacy",
   },
   {
     title: "Tool Directory",
@@ -114,13 +112,6 @@ export const searchIndex: SearchEntry[] = [
       ...page.outcomes,
     ].join(" "),
   })),
-  ...practiceAreaPages.map((area) => ({
-    title: area.title,
-    path: area.slug,
-    group: "Service Areas" as const,
-    summary: area.intro,
-    keywords: [area.headline, ...area.services.map((s) => s.title)].join(" "),
-  })),
   ...toolSections.map((tool) => ({
     title: tool.name,
     path: `/tools/${tool.slug}`,
@@ -148,7 +139,6 @@ export const searchIndex: SearchEntry[] = [
 export const searchGroupOrder: SearchGroup[] = [
   "Capabilities",
   "Pages",
-  "Service Areas",
   "AI Tools",
   "How We Help",
   "Pricing",

@@ -16,17 +16,19 @@ export const Route = createFileRoute("/tools/")({
       {
         name: "description",
         content:
-          "Every Venus AI tool in one place — negotiation playbook, prompting suite, NDA risk analyzer, escalation tracker, and more, each with a direct link.",
+           "Explore the tools and frameworks Venus AI uses to assess opportunities, build workflows, govern risk, and measure results.",
       },
       { property: "og:title", content: "Tool Directory | Venus AI" },
       {
         property: "og:description",
         content:
-          "A single directory of the Venus AI legal AI tools, with a short summary and an open link for each one.",
+           "A directory of Venus AI tools and implementation frameworks, with clear availability labels and direct links.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/tools" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/tools" }],
     scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Tool Directory", path: "/tools" }])],
   }),
   component: ToolsDirectoryPage,
@@ -63,11 +65,11 @@ function ToolsDirectoryPage() {
               Tool Directory
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              You need solutions. We can customize tools like these and work with you to find the best possible AI strategy.
+               Technology that turns recommendations into working systems.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              The playbooks, suites, analyzers, and workflows we build for in-house teams — each with what it covers and
-              a direct link to open it.
+               Our consulting runs on technology we built. Explore the live tools and implementation frameworks we use
+               to move from assessment to execution.
             </p>
           </div>
         </div>
