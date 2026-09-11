@@ -106,9 +106,14 @@ function ToolsDirectoryPage() {
                 key={tool.name}
                 className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-md"
               >
-                <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {tool.eyebrow}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {tool.eyebrow}
+                  </p>
+                  <span className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground">
+                    {tool.status === "Available" ? "Available on this site" : "Engagement framework"}
+                  </span>
+                </div>
                 <h2 className="mt-4 font-display text-xl font-semibold text-card-foreground">{tool.name}</h2>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{tool.summary}</p>
                 <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
