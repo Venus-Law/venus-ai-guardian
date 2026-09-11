@@ -23,4 +23,4 @@
 - [x] Remove legacy legal-first positioning from primary discovery paths while preserving useful governance, privacy, contract, and risk content
 - [x] Sharpen homepage journey, founder-led differentiation, proof architecture, and CTA consistency
 - [x] Refine services, tools, Connect, Insights, pricing, and public AI-tool privacy messaging
-- [ ] Complete SEO, sitemap, mobile, link, and end-to-end conversion verification
+- [x] Complete SEO, sitemap, mobile, link, and end-to-end conversion verification
