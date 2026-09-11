@@ -1,0 +1,201 @@
+import { useState } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
+import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
+
+const serviceLinks = [
+  { label: "All capabilities", to: "/services" as const },
+  { label: "AI Strategy", to: "/services/strategy" as const },
+  { label: "AI Implementation", to: "/services/implementation" as const },
+  { label: "AI Governance", to: "/services/governance" as const },
+  { label: "AI Tools & Solutions", to: "/services/tools" as const },
+];
+
+const aiToolsLinks = [
+  { label: "Tool Directory", to: "/tools" as const },
+  { label: "Contract Builder", to: "/drafting-assistant" as const },
+  { label: "Policy Builder", to: "/policy-generator" as const },
+  { label: "Marketing Content Review", to: "/marketing-review" as const },
+  { label: "AI Program Assessment", to: "/risk-assessment" as const },
+  { label: "Knowledge Assistant", to: "/knowledge" as const },
+];
+
+const firmLinks = [
+  { label: "Our Team", to: "/team" as const },
+  { label: "How We Help", to: "/matters" as const },
+  { label: "Pricing", to: "/fees" as const },
+  { label: "Insights", to: "/insights" as const },
+  { label: "Data Privacy", to: "/data-privacy" as const },
+];
+
+const navGroups = [
+  { label: "Capabilities", links: serviceLinks },
+  { label: "AI Tools", links: aiToolsLinks },
+  { label: "About Us", links: firmLinks },
+];
+
+function isLinkActive(pathname: string, to: string) {
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
+
+
+
+export function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-primary/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-3">
+          <img
+            src={logoMark.url}
+            alt="Venus AI"
+            width={320}
+            height={312}
+            decoding="async"
+            fetchPriority="high"
+            className="h-14 w-auto"
+          />
+          {!isHome && (
+            <span className="font-display text-xl font-semibold tracking-tight text-primary-foreground">
+              Venus AI
+            </span>
+          )}
+        </Link>
+
+        <nav className="hidden items-center gap-6 md:flex">
+          {navGroups.map((group) => {
+            const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
+            return (
+            <div key={group.label} className="group relative">
+              <button
+                type="button"
+                aria-current={groupActive ? "true" : undefined}
+                className={`flex items-center gap-1 border-b-2 py-2 text-sm font-medium transition-colors hover:text-primary-foreground ${
+                  groupActive
+                    ? "border-primary-foreground text-primary-foreground"
+                    : "border-transparent text-primary-foreground/80"
+                }`}
+              >
+                {group.label}
+                <ChevronDown className="h-4 w-4" />
+              </button>
+              <div className="invisible absolute left-0 top-full z-50 min-w-56 rounded-md border border-border bg-background py-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {group.links.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
+                    className={`block px-4 py-2 text-sm transition-colors hover:bg-secondary hover:text-foreground ${
+                      isLinkActive(pathname, link.to)
+                        ? "bg-secondary font-semibold text-foreground"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            );
+          })}
+          <Link
+            to="/"
+            hash="contact"
+            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+          >
+            Contact
+          </Link>
+          <Link
+            to="/portal"
+            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+          >
+            Client Portal
+          </Link>
+          <Link
+            to="/search"
+            search={{ q: "" }}
+            aria-label="Search the site"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-foreground/80 transition-colors hover:bg-white/10 hover:text-primary-foreground"
+          >
+            <Search className="h-5 w-5" />
+          </Link>
+          <Link
+            to="/" hash="contact"
+            className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
+          >
+            Talk With Venus
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-primary-foreground md:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-white/10 bg-primary px-4 py-6 md:hidden">
+          <nav className="flex flex-col gap-6">
+            {navGroups.map((group) => (
+              <div key={group.label}>
+                <p className="font-display text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">
+                  {group.label}
+                </p>
+                <div className="mt-3 flex flex-col gap-3">
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
+                      className={`text-base font-medium transition-colors hover:text-primary-foreground ${
+                        isLinkActive(pathname, link.to)
+                          ? "text-primary-foreground underline decoration-2 underline-offset-4"
+                          : "text-primary-foreground/80"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <Link
+              to="/search"
+              search={{ q: "" }}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 text-base font-medium text-primary-foreground/80"
+            >
+              <Search className="h-4 w-4" />
+              Search
+            </Link>
+            <Link
+              to="/"
+              hash="contact"
+              onClick={() => setMobileOpen(false)}
+              className="text-base font-medium text-primary-foreground/80"
+            >
+              Contact
+            </Link>
+
+            <Link
+              to="/" hash="contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
+            >
+              Talk With Venus
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
