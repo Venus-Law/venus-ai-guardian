@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { plannedInsights, publishedInsights } from "@/lib/insights";
+import { publishedInsights } from "@/lib/insights";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const title = "Venus Intelligence | Insights from Venus AI";
@@ -28,6 +28,11 @@ export const Route = createFileRoute("/insights")({
 });
 
 function InsightsPage() {
+  const focusAreas = [
+    { category: "AI Implementation", title: "From pilot to operating workflow", summary: "Practical guidance on integration, adoption, measurement, and continuous improvement." },
+    { category: "AI Governance", title: "Controls that support responsible scale", summary: "Operator-focused perspectives on oversight, vendor risk, data, testing, and accountability." },
+    { category: "Executive AI Guidance", title: "Decisions leaders need to make", summary: "Clear frameworks for prioritization, investment, operating models, and measurable business value." },
+  ];
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -71,44 +76,25 @@ function InsightsPage() {
                 </a>
               ))}
             </div>
-          ) : (
-            <div className="max-w-2xl">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-                The first releases are in production.
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Venus Intelligence is where our guides and downloadable resources will live. Nothing is published
-                yet — the titles below are what we are writing first. Tell us which one you want and we will send it
-                to you when it is ready.
-              </p>
-            </div>
-          )}
-
-          {plannedInsights.length > 0 && (
-            <div className="mt-14">
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                In production
-              </h2>
-              <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {plannedInsights.map((entry) => (
-                  <li
-                    key={entry.slug}
-                    className="rounded-xl border border-dashed border-border bg-secondary/40 p-6"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        {entry.category}
-                      </p>
-                      <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                        In production
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-lg font-semibold text-foreground">{entry.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.summary}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+           ) : (
+             <div>
+               <div className="max-w-2xl">
+                 <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Practitioner perspectives.</h2>
+                 <p className="mt-4 leading-relaxed text-muted-foreground">
+                   Our editorial program focuses on the decisions and operating details that determine whether AI
+                   creates durable business value. Articles will appear here as they are published.
+                 </p>
+               </div>
+               <div className="mt-10 grid gap-6 md:grid-cols-3">
+                 {focusAreas.map((area) => (
+                   <article key={area.category} className="border-t-2 border-gold pt-6">
+                     <p className="font-display text-xs font-semibold uppercase tracking-wider text-muted-foreground">{area.category}</p>
+                     <h3 className="mt-3 font-display text-xl font-semibold text-foreground">{area.title}</h3>
+                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{area.summary}</p>
+                   </article>
+                 ))}
+               </div>
+             </div>
           )}
         </div>
       </section>
@@ -116,17 +102,17 @@ function InsightsPage() {
       <section className="border-t border-border bg-secondary/50 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Want one of these before it ships?
+             Have an AI decision you are working through?
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Tell us which resource would be useful and we will send it to you first.
+             Talk directly with a founder about the strategy, system, or governance question in front of you.
           </p>
           <Link
             to="/"
             hash="contact"
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Talk With Venus
+             Talk With a Founder
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

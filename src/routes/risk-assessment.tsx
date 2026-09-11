@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AiProgramAssessment } from "@/components/AiProgramAssessment";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/risk-assessment")({
@@ -21,8 +22,10 @@ export const Route = createFileRoute("/risk-assessment")({
           "Answer a short questionnaire and get a scored risk profile plus a 0-30, 30-90, and 90-180 day remediation plan.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/risk-assessment" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/risk-assessment" }],
     scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "AI Governance Risk Assessment", path: "/risk-assessment" }])],
   }),
   component: RiskAssessmentPage,
@@ -53,11 +56,14 @@ function RiskAssessmentPage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+           <div className="mb-6">
+             <ToolPrivacyNotice stored storedDetail="Your answers and generated report are saved for authorized Venus AI review until deleted by an administrator." />
+           </div>
           <AiProgramAssessment idPrefix="risk" />
 
           <p className="mt-6 text-xs text-muted-foreground">
-            This assessment produces general information for planning purposes and is not legal
-            advice. Nothing you enter creates an consultant-client relationship.
+             This assessment produces general information for planning purposes and is not legal advice. Submitting it
+             does not create a consulting engagement.
           </p>
         </div>
       </section>
