@@ -41,7 +41,7 @@ function formatDate(value: string) {
 }
 
 function toCsv(rows: InquiryRow[]) {
-  const headers = ["Received", "Name", "Email", "Company", "Practice area", "Message"];
+  const headers = ["Received", "Name", "Email", "Company", "Service area", "Message"];
   const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
   const lines = rows.map((row) =>
     [
@@ -98,7 +98,7 @@ function InquiriesPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `venus-law-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `venus-ai-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -165,7 +165,7 @@ function InquiriesPage() {
                         <th className="px-4 py-3 font-semibold">Name</th>
                         <th className="px-4 py-3 font-semibold">Email</th>
                         <th className="px-4 py-3 font-semibold">Company</th>
-                        <th className="px-4 py-3 font-semibold">Practice area</th>
+                        <th className="px-4 py-3 font-semibold">Service area</th>
                         <th className="px-4 py-3 font-semibold">Message</th>
                       </tr>
                     </thead>
