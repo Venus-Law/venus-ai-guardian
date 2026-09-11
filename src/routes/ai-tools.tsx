@@ -91,7 +91,7 @@ function AiToolsPage() {
             tools we evaluate and reference across our advisory engagements.
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+           <div className="mt-8 hidden overflow-hidden rounded-xl border border-border bg-card shadow-sm md:block">
             <iframe
               src={THIRD_PARTY_TOOLS_DOC_URL}
               title="Third Party Tools Overview"
@@ -99,6 +99,9 @@ function AiToolsPage() {
               loading="lazy"
             />
           </div>
+           <p className="mt-6 rounded-lg border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground md:hidden">
+             The full comparison is easier to review in a new tab on smaller screens.
+           </p>
           <div className="mt-4 flex justify-end">
             <a
               href="https://docs.google.com/document/d/e/2PACX-1vQQ8fOUhykGJR_KYoCZe4hIrbx1jwFFGzuFjCswtRm7bWyfBWfty570dAECGP4kvyUA6uFz3yc-Yg5Q/pub"

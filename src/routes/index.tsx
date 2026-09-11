@@ -420,7 +420,7 @@ function Index() {
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-             {matters.filter((matter) => matter.practiceArea.to !== "/intellectual-property").slice(0, 3).map((matter) => (
+             {matters.slice(0, 3).map((matter) => (
               <Link
                 key={matter.slug}
                 to="/matters/$slug"

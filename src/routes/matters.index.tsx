@@ -58,11 +58,11 @@ function MattersIndex() {
               Illustrative examples, not actual clients
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
-              <span>{matters.length} example engagements</span>
+               <span>{matters.length} illustrative engagements</span>
               <span aria-hidden="true">·</span>
               <span>Strategy, implementation, governance</span>
               <span aria-hidden="true">·</span>
-              <span>Outcome-focused advisory</span>
+               <span>Outcome-focused delivery</span>
             </div>
           </div>
         </div>

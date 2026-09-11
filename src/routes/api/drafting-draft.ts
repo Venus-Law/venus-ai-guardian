@@ -66,9 +66,9 @@ export const Route = createFileRoute("/api/drafting-draft")({
               "You are not providing legal advice or legal representation. Every draft is a defensible starting point routed to an attorney for review and finalization.",
               "Output Markdown only. Open with a 'Draft header' block listing: document type, matter, parties, governing law, precedent baseline(s) used, risk posture, and the assigned reviewer.",
               "Then output the document body with numbered sections and sub-sections, defined terms capitalized and used consistently, and correct internal cross-references.",
-              "Draft each selected clause position using the firm's stated standard position, or the fallback position when the intake says the fallback is selected. Do not invent positions outside those inputs without flagging them.",
+              "Draft each selected clause position using the organization's stated standard position, or the fallback position when the intake says the fallback is selected. Do not invent positions outside those inputs without flagging them.",
               "After each clause that carries judgment, insert an indented risk note in the form: > **Risk note:** ... and mark unresolved items as **[DECISION NEEDED: ...]**.",
-              "Finish with three sections: 'Risk flag summary' (table of clause, position used, risk level, open question), 'Consistency & defined-term check' (defined terms used, any cross-reference or numbering issues detected), and 'Attorney review routing' (what the reviewer must confirm before this leaves the firm, with the intake brief summarized in bullets).",
+              "Finish with three sections: 'Risk flag summary' (table of clause, position used, risk level, open question), 'Consistency & defined-term check' (defined terms used, any cross-reference or numbering issues detected), and 'Qualified review routing' (what the reviewer must confirm before use, with the intake brief summarized in bullets).",
               "Close with one line: this is an AI-assisted first draft for attorney review and finalization, not a finished document and not legal advice.",
             ].join(" "),
             prompt: [
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/api/drafting-draft")({
               `Constraints, must-haves, and known counterparty objections: ${input.constraints || "None"}`,
               `Assigned reviewing attorney: ${input.reviewer || "Unassigned — flag this"}`,
               "",
-              "Precedent baseline(s) selected from the firm library:",
+              "Precedent baseline(s) selected from the approved library:",
               input.precedents.length
                 ? input.precedents
                     .map(

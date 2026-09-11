@@ -402,7 +402,7 @@ function UseCaseLibrary({ onUsePrompt }: { onUsePrompt: (prompt: string) => void
       <div className="border-b border-border pb-5">
         <h2 className="font-display text-2xl font-semibold text-foreground">Use Case Library</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          65+ real-world prompts from in-house legal teams · Source: The L Suite
+           Reusable prompt patterns for structured business, governance, and contract workflows
         </p>
       </div>
 
@@ -584,7 +584,7 @@ function PromptGuide() {
         <div className="border-b border-border p-6">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Risk & governance</p>
           <h3 className="mt-1 font-display text-lg font-semibold text-card-foreground">
-            Guardrails for Responsible AI Use in Legal
+             Guardrails for Responsible AI Use
           </h3>
         </div>
         {PROMPT_GUARDRAILS.map((guardrail, index) => (
