@@ -49,6 +49,7 @@ const founders: Founder[] = [
     title: "Co-Founder",
     subtitle: "AI, Technology, Privacy & Governance",
     email: "micah@venusaipros.com",
+    photo: micahHeadshot.url,
     summary:
       "Technology, privacy, and AI leader with 15+ years of experience spanning Roku, Adobe, work with the legal teams at Meta and TikTok, international technology companies, and global regulatory environments.",
     focus: [
