@@ -86,10 +86,10 @@ export function HomepageVideo() {
             Watch
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            GC tool showcase.
+            AI tooling in action.
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            A walkthrough of the AI, privacy, and governance tooling we deploy with in-house teams.
+            A walkthrough of the AI, privacy, and governance tooling we deploy with in-house teams, founders, enterprises, and investors.
           </p>
         </div>
 

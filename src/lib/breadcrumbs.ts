@@ -1,4 +1,4 @@
-export const SITE_URL = "https://venus-ai-guardian.lovable.app";
+export const SITE_URL = "https://venusaipros.com";
 
 export type Crumb = { name: string; path: string };
 

@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
 import heroAbstract from "@/assets/hero-abstract.jpg";
 import { HomepageVideo } from "@/components/HomepageVideo";
+import shareImage from "@/assets/og-share.jpg.asset.json";
 
 
 
