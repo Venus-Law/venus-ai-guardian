@@ -29,6 +29,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorAssessmentRouteImport } from './routes/vendor-assessment'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -163,6 +164,11 @@ const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -376,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -433,6 +440,7 @@ export interface FileRoutesByTo {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -492,6 +500,7 @@ export interface FileRoutesById {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -551,6 +560,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/team'
     | '/terms'
     | '/vendor-assessment'
     | '/.mcp/list-tools'
@@ -608,6 +618,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/team'
     | '/terms'
     | '/vendor-assessment'
     | '/.mcp/list-tools'
@@ -666,6 +677,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/team'
     | '/terms'
     | '/vendor-assessment'
     | '/.mcp/list-tools'
@@ -725,6 +737,7 @@ export interface RootRouteChildren {
   PromptingSuiteRoute: typeof PromptingSuiteRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
+  TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   VendorAssessmentRoute: typeof VendorAssessmentRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -892,6 +905,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1202,6 +1222,7 @@ const rootRouteChildren: RootRouteChildren = {
   PromptingSuiteRoute: PromptingSuiteRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
+  TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   VendorAssessmentRoute: VendorAssessmentRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
