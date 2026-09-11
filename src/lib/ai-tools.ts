@@ -651,7 +651,7 @@ export type AssessmentDimension = {
 export const aiProgramAssessment = {
   name: "AI Program Needs Assessment",
   summary:
-    "A guided questionnaire that benchmarks an in-house legal team's current AI maturity across adoption, governance, and risk — surfacing gaps, prioritizing investments, and producing a board-ready findings report that turns 'we should do something with AI' into a staged, funded plan with clear owners.",
+    "A guided questionnaire that benchmarks an organization's AI maturity across adoption, governance, and risk — surfacing gaps, prioritizing investments, and producing a leadership-ready findings report that turns 'we should do something with AI' into a staged, funded plan with clear owners.",
   href: "",
   dimensions: [
     {

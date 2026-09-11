@@ -144,7 +144,7 @@ export const PROMPT_PRINCIPLES: PromptPrinciple[] = [
     num: "01",
     title: "Assign a Specific Role",
     summary: "Without a specified role, models default to an eager-to-please assistant rather than a subject-matter expert.",
-    detail: "Instruct the model to act not merely as an attorney, but as an attorney with specific subject-matter expertise. Practice area, jurisdictional focus, and seniority level all refine the output materially.",
+    detail: "Give the model a specific professional role, business context, domain expertise, and decision perspective. Greater role precision materially improves the usefulness of the output.",
     example: `You are the General Counsel of a high-growth US company. Act as a highly knowledgeable and authoritative expert on the New York Department of Financial Services (NY DFS) Cybersecurity Regulation (23 NYCRR Part 500).\n\nYour task is to provide comprehensive and accurate information. Specifically:\n— Summarize key provisions and obligations\n— Identify relevant deadlines and compliance dates\n— Explain scope and applicability\n— Clarify common ambiguities\n— Discuss implications of non-compliance\n\nAlways cite the specific section of NY DFS 500. Maintain a professional tone. Emphasize that users should consult their own counsel for definitive legal advice.`,
     tip: "After assigning a role, treat AI output as you would work product from a capable junior colleague. Trust — but verify — before relying on it.",
   },

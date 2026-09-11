@@ -456,7 +456,7 @@ function Index() {
                 to="/risk-assessment"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Take the assessment
+                 Take the AI Assessment
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -501,7 +501,7 @@ function Index() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-              Start a conversation.
+               Talk with a founder.
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Tell us what you are trying to accomplish. We will tell you plainly whether AI is the right answer and

@@ -142,7 +142,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             requires formal legal advice or representation, legal services are provided separately by qualified legal
             counsel.{" "}
             <a href="#inquiry" className="font-medium text-primary underline underline-offset-4">
-              Start a conversation
+               Talk with a founder
             </a>
             .
           </p>
