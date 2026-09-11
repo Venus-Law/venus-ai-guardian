@@ -96,6 +96,16 @@ export function Footer() {
                   Connect an AI Assistant
                 </Link>
               </li>
+              <li>
+                <Link to="/insights" className="hover:text-foreground">
+                  Venus Intelligence
+                </Link>
+              </li>
+              <li>
+                <Link to="/team" className="hover:text-foreground">
+                  Our Team
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -142,7 +152,9 @@ export function Footer() {
         </div>
 
         <p className="mt-8 max-w-4xl text-xs leading-relaxed text-muted-foreground/80">
-          The information posted on this site does not constitute legal advice, including the work performed by our expert consultants. Please consult with our legal partners or your own counsel if you require the services of an attorney.
+          Venus AI provides strategic, operational, technology, and governance consulting. When an engagement requires
+          formal legal advice or representation, legal services are provided separately by qualified legal counsel.
+          Nothing on this site is legal advice or creates an attorney-client relationship.
         </p>
       </div>
     </footer>
