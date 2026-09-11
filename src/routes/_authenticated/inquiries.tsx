@@ -203,8 +203,9 @@ function InquiriesPage() {
                       {formatDate(selected.created_at)}
                     </p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      AI competency: {selected.ai_competency ?? "Not provided"} · Legal advice access:{" "}
-                      {selected.legal_advice_interest ?? "Not provided"}
+                      Role: {selected.role ?? "Not provided"} · AI maturity:{" "}
+                      {selected.ai_competency ?? "Not provided"} · Timeline:{" "}
+                      {selected.timeline ?? selected.legal_advice_interest ?? "Not provided"}
                     </p>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => setSelected(null)}>

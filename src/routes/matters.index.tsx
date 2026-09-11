@@ -10,22 +10,24 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/matters/")({
   head: () => ({
     meta: [
-      { title: "Representative Matters | Venus AI" },
+      { title: "How We Help | Venus AI" },
       {
         name: "description",
         content:
-          "Selected engagements in intellectual property, data privacy, and AI governance — the challenge, the approach, and the outcome for each.",
+          "Representative engagement examples across AI strategy, implementation, and governance — the challenge, the approach, and the outcome for each.",
       },
-      { property: "og:title", content: "Representative Matters | Venus AI" },
+      { property: "og:title", content: "How We Help | Venus AI" },
       {
         property: "og:description",
         content:
-          "Selected IP, data privacy, and AI governance engagements handled by Venus AI, with the approach and outcome for each.",
+          "Illustrative examples of Venus AI engagements across AI strategy, implementation, and governance.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://venusaipros.com/matters" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [breadcrumbScript([{ name: "Representative Matters", path: "/matters" }])],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/matters" }],
+    scripts: [breadcrumbScript([{ name: "How We Help", path: "/matters" }])],
   }),
   component: MattersIndex,
 });
@@ -42,22 +44,23 @@ function MattersIndex() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Representative Matters
+              How We Help
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Selected work, described plainly.
+              What an engagement looks like.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Illustrative engagements across intellectual property, data privacy, and AI governance, showing the kind
-              of challenge, approach, and outcome we work toward. Each can be tailored to your organization.
+              Representative examples across AI strategy, implementation, and governance — the kind
+              of challenge, approach, and outcome we work toward. Each can be shaped around how your
+              organization operates.
             </p>
             <p className="mt-4 inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
-              Illustrative examples
+              Illustrative examples, not actual clients
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
-              <span>{matters.length} featured matters</span>
+              <span>{matters.length} example engagements</span>
               <span aria-hidden="true">·</span>
-              <span>Three service areas</span>
+              <span>Strategy, implementation, governance</span>
               <span aria-hidden="true">·</span>
               <span>Outcome-focused advisory</span>
             </div>
@@ -99,7 +102,7 @@ function MattersIndex() {
                 <h2 className="mt-4 font-display text-xl font-semibold text-card-foreground">{matter.title}</h2>
                 <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{matter.summary}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  View matter
+                  View example
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -111,17 +114,18 @@ function MattersIndex() {
       <section className="border-t border-border bg-secondary/50 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Have a matter like these?
+            Working on something like this?
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Tell us what you are building or defending. We will tell you plainly how we would approach it.
+            Tell us what you are trying to accomplish. We will tell you plainly how we would
+            approach it.
           </p>
           <Link
             to="/"
             hash="contact"
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Schedule a consultation
+            Talk With Venus
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

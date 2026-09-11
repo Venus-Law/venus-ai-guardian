@@ -9,6 +9,8 @@ export type InquiryRow = {
   practice_area: string;
   ai_competency: string | null;
   legal_advice_interest: string | null;
+  role: string | null;
+  timeline: string | null;
   message: string;
   created_at: string;
 };
@@ -33,7 +35,9 @@ export const listInquiries = createServerFn({ method: "GET" })
     // RLS only exposes these rows to admins.
     const { data, error } = await context.supabase
       .from("contact_inquiries")
-      .select("id, name, email, company, practice_area, ai_competency, legal_advice_interest, message, created_at")
+      .select(
+        "id, name, email, company, practice_area, ai_competency, legal_advice_interest, role, timeline, message, created_at",
+      )
       .order("created_at", { ascending: false })
       .returns<InquiryRow[]>();
 

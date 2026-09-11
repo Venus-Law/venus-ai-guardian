@@ -1,11 +1,27 @@
 import { z } from "zod";
 
 export const practiceAreaOptions = [
-  "Implementation",
-  "Legal Tech & Tools",
-  "Governance",
-  "Strategy",
+  "AI Strategy",
+  "AI Implementation",
+  "AI Governance",
+  "AI Tools & Solutions",
   "Other / Not sure",
+] as const;
+
+export const roleOptions = [
+  "Founder / CEO",
+  "COO / Operations",
+  "General Counsel / Legal",
+  "Technology leadership",
+  "Finance / Investor",
+  "Other",
+] as const;
+
+export const timelineOptions = [
+  "Exploring — no fixed timeline",
+  "Next 30 days",
+  "This quarter",
+  "Next 6 months",
 ] as const;
 
 export const aiCompetencyOptions = [
@@ -15,21 +31,14 @@ export const aiCompetencyOptions = [
   "Advanced — AI is embedded across teams with oversight",
 ] as const;
 
-export const legalAdviceInterestOptions = [
-  "Yes — I want access to legal advice as part of this",
-  "No — consulting support only",
-  "Not sure yet",
-] as const;
-
 export const contactFormSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100, "Name is too long"),
   email: z.string().trim().email("Enter a valid email address").max(255, "Email is too long"),
   company: z.string().trim().max(150, "Company name is too long").optional().or(z.literal("")),
-  practiceArea: z.enum(practiceAreaOptions, { message: "Select a service area" }),
+  role: z.enum(roleOptions, { message: "Select your role" }),
+  practiceArea: z.enum(practiceAreaOptions, { message: "Select an area of interest" }),
   aiCompetency: z.enum(aiCompetencyOptions, { message: "Select where your team is today" }),
-  legalAdviceInterest: z
-    .enum(legalAdviceInterestOptions, { message: "Select an option" })
-    .optional(),
+  timeline: z.enum(timelineOptions).optional(),
   message: z
     .string()
     .trim()

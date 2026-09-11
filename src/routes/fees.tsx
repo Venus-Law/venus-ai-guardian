@@ -26,21 +26,23 @@ const faqSchema = {
 export const Route = createFileRoute("/fees")({
   head: () => ({
     meta: [
-      { title: "Alternative Fee Structures | Venus AI" },
+      { title: "Pricing & Engagement Models | Venus AI" },
       {
         name: "description",
         content:
-          "Sample alternative fee arrangements at Venus AI — flat fees, monthly subscription counsel, phased fixed fees, capped fees, portfolio fees, and success-based components.",
+          "How Venus AI prices work: projects, advisory retainers, and transformation programs — predictable pricing agreed in writing before the work starts.",
       },
-      { property: "og:title", content: "Alternative Fee Structures | Venus AI" },
+      { property: "og:title", content: "Pricing & Engagement Models | Venus AI" },
       {
         property: "og:description",
         content:
-          "Flat, subscription, phased, capped, portfolio, and success-based fee options for IP, data privacy, and AI governance work.",
+          "Three primary engagement models — projects, advisory retainers, and transformation programs — plus additional structures for specific situations.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://venusaipros.com/fees" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/fees" }],
     scripts: [
       breadcrumbScript([{ name: "Fee Structures", path: "/fees" }]),
       { type: "application/ld+json", children: JSON.stringify(faqSchema) },
@@ -48,6 +50,9 @@ export const Route = createFileRoute("/fees")({
   }),
   component: FeesPage,
 });
+
+const primaryStructures = feeStructures.filter((structure) => structure.primary);
+const additionalStructures = feeStructures.filter((structure) => !structure.primary);
 
 function FeesPage() {
   return (
@@ -58,18 +63,18 @@ function FeesPage() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Fee Structures
+              Pricing
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Predictable pricing, agreed before the work starts.
+              Predictable pricing. Agreed before the work starts.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Most of our engagements are priced on an alternative fee basis rather than the billable hour. Below are
-              sample structures we use across intellectual property, data privacy, and AI governance work — the right
-              one depends on how defined the scope is and how you need to budget.
+              Most engagements fall into one of three models. The right one depends on how defined
+              the scope is and how you need to budget — and the price is agreed in writing before
+              anything begins.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
-              <span>{feeStructures.length} sample structures</span>
+              <span>Three primary engagement models</span>
               <span aria-hidden="true">·</span>
               <span>Scope agreed in writing</span>
               <span aria-hidden="true">·</span>
@@ -81,8 +86,11 @@ function FeesPage() {
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {feeStructures.map((structure) => (
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+            How engagements are structured
+          </h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {primaryStructures.map((structure) => (
               <article
                 key={structure.slug}
                 className="flex flex-col rounded-lg border border-border bg-card p-8 transition-shadow hover:shadow-lg"
@@ -123,10 +131,36 @@ function FeesPage() {
             ))}
           </div>
 
+          <div className="mt-20">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+              Additional structures
+            </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+              For situations where the scope is genuinely uncertain or the work is continuous, we
+              also use these.
+            </p>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              {additionalStructures.map((structure) => (
+                <article
+                  key={structure.slug}
+                  className="flex flex-col rounded-lg border border-border bg-card p-6"
+                >
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                    {structure.name}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-primary">{structure.tagline}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                    {structure.howItWorks}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
           <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            These structures are illustrative examples of how we price work, not a fee schedule or an offer of
-            representation. Every engagement is quoted individually in a written engagement letter after a scoping
-            conversation, and third-party costs such as filing and agency fees are passed through at cost.
+            These structures describe how we price work; they are not a fee schedule or an offer of
+            engagement. Every engagement is quoted individually in a written statement of work after
+            a scoping conversation, and third-party costs are passed through at cost.
           </p>
         </div>
       </section>
@@ -154,14 +188,14 @@ function FeesPage() {
               to="/matters"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-              See representative matters
+              See how we help
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/intellectual-property"
+              to="/services"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-              Explore service areas
+              Explore our capabilities
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

@@ -24,9 +24,13 @@ export type ToolSectionEntry = {
   href: string;
   items: { title: string; description: string }[];
   level: SkillLevel;
+  /** "Available" tools run on this site; "Framework" items are methodologies we apply in engagements. */
+  status: ToolStatus;
 };
 
-const baseToolSections: Omit<ToolSectionEntry, "slug" | "level">[] = [
+export type ToolStatus = "Available" | "Framework";
+
+const baseToolSections: Omit<ToolSectionEntry, "slug" | "level" | "status">[] = [
   {
     eyebrow: "Playbook",
     name: negotiationPlaybook.name,
@@ -157,6 +161,7 @@ export const toolSections: ToolSectionEntry[] = baseToolSections.map((section) =
   ...section,
   slug: toolSlug(section.name),
   level: LEVEL_BY_EYEBROW[section.eyebrow] ?? "Intermediate",
+  status: section.href.startsWith("/") ? "Available" : "Framework",
 }));
 
 export const getToolSection = (slug: string) => toolSections.find((s) => s.slug === slug);

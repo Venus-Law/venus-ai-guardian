@@ -5,11 +5,11 @@ import { matters } from "@/lib/matters";
 import { feeStructures } from "@/lib/fee-structures";
 
 export type SearchGroup =
-  | "Services"
+  | "Capabilities"
   | "Service Areas"
   | "AI Tools"
-  | "Representative Matters"
-  | "Fees"
+  | "How We Help"
+  | "Pricing"
   | "Pages";
 
 export type SearchEntry = {
@@ -22,12 +22,20 @@ export type SearchEntry = {
 
 const staticPages: SearchEntry[] = [
   {
-    title: "Services Overview",
+    title: "Capabilities Overview",
     path: "/services",
     group: "Pages",
     summary:
-      "Four ways we help you use AI well: implementation, legal tech and tools, governance, and strategy.",
-    keywords: "services overview implementation legal tech tools governance strategy consulting",
+      "Four capabilities: AI strategy, AI implementation, AI governance, and AI tools and solutions.",
+    keywords:
+      "services capabilities overview ai strategy implementation governance tools solutions consulting",
+  },
+  {
+    title: "Venus Intelligence (Insights)",
+    path: "/insights",
+    group: "Pages",
+    summary: "Guides and resources on AI adoption, governance, vendor diligence, and risk.",
+    keywords: "insights articles resources guides checklists venus intelligence",
   },
   {
     title: "AI Tools Overview",
@@ -76,18 +84,19 @@ const staticPages: SearchEntry[] = [
     keywords: "team bios founders micah thorner philip obermeyer chief business officer about",
   },
   {
-    title: "Representative Matters",
+    title: "How We Help",
     path: "/matters",
     group: "Pages",
-    summary: "Selected IP, data privacy, and AI governance engagements with approach and outcome.",
-    keywords: "case studies experience work engagements",
+    summary:
+      "Illustrative engagement examples across AI strategy, implementation, and governance.",
+    keywords: "case studies representative matters examples experience work engagements",
   },
   {
-    title: "Fee Structures",
+    title: "Pricing",
     path: "/fees",
     group: "Pages",
-    summary: "Flat, subscription, phased, capped, portfolio, and success-based fee options.",
-    keywords: "pricing cost billing alternative fee arrangement afa",
+    summary: "Projects, advisory retainers, and transformation programs, plus other structures.",
+    keywords: "pricing cost billing fees retainer project program engagement models",
   },
 ];
 
@@ -95,7 +104,7 @@ export const searchIndex: SearchEntry[] = [
   ...servicePages.map((page) => ({
     title: page.title,
     path: page.path,
-    group: "Services" as const,
+    group: "Capabilities" as const,
     summary: page.intro,
     keywords: [
       page.headline,
@@ -122,14 +131,14 @@ export const searchIndex: SearchEntry[] = [
   ...matters.map((matter) => ({
     title: matter.title,
     path: `/matters/${matter.slug}`,
-    group: "Representative Matters" as const,
+    group: "How We Help" as const,
     summary: matter.summary,
     keywords: [matter.category, matter.client, matter.challenge, ...matter.outcomes].join(" "),
   })),
   ...feeStructures.map((fee) => ({
     title: fee.name,
     path: "/fees",
-    group: "Fees" as const,
+    group: "Pricing" as const,
     summary: fee.tagline,
     keywords: [fee.bestFor, fee.howItWorks, ...fee.includes].join(" "),
   })),
@@ -137,12 +146,12 @@ export const searchIndex: SearchEntry[] = [
 ];
 
 export const searchGroupOrder: SearchGroup[] = [
-  "Services",
+  "Capabilities",
   "Pages",
   "Service Areas",
   "AI Tools",
-  "Representative Matters",
-  "Fees",
+  "How We Help",
+  "Pricing",
 ];
 
 export function searchSite(query: string): SearchEntry[] {

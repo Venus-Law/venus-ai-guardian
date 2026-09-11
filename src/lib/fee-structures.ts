@@ -6,34 +6,38 @@ export type FeeStructure = {
   howItWorks: string;
   includes: string[];
   considerations: string;
+  /** Primary engagement models shown first; the rest are additional structures. */
+  primary?: boolean;
 };
 
 export const feeStructures: FeeStructure[] = [
   {
     slug: "flat-fee-matter",
-    name: "Flat Fee Per Matter",
-    tagline: "One agreed price for a defined deliverable.",
+    name: "Projects",
+    tagline: "One agreed price for a defined piece of work.",
+    primary: true,
     bestFor:
-      "Discrete, well-scoped work: a trademark application, a privacy policy refresh, a single vendor DPA, an AI use-case review.",
+      "Discrete, well-scoped work: an AI opportunity assessment, a policy build, a vendor evaluation, a workflow deployment.",
     howItWorks:
-      "We scope the matter, agree a fixed price and timeline in writing before work begins, and bill it in one or two installments. Out-of-scope requests are quoted separately rather than silently added.",
+      "We scope the project, agree a fixed price and timeline in writing before work begins, and bill it in one or two installments. Out-of-scope requests are quoted separately rather than silently added.",
     includes: [
       "Written scope and deliverable list",
       "Fixed price agreed in advance",
       "Defined revision rounds",
-      "Agency or filing fees billed at cost",
+      "Third-party costs billed at cost",
     ],
     considerations:
-      "Works best where the scope is stable. Matters that expand materially are re-scoped as a new flat fee or moved to another structure.",
+      "Works best where the scope is stable. Projects that expand materially are re-scoped as a new fixed fee or moved to another structure.",
   },
   {
     slug: "monthly-subscription",
-    name: "Monthly Advisory Subscription",
+    name: "Advisory Retainers",
     tagline: "A recurring monthly fee for ongoing access and a set volume of work.",
+    primary: true,
     bestFor:
-      "Companies that need steady advisory support — contract review, product questions, privacy triage — without hiring in-house or watching the clock.",
+      "Teams that need steady advisory support — vendor questions, governance decisions, adoption guidance — without hiring in-house or watching the clock.",
     howItWorks:
-      "A fixed monthly fee covers an agreed scope: a defined number of matters or hours, response-time commitments, and standing availability for questions. Reviewed quarterly and adjusted as the volume shifts.",
+      "A fixed monthly fee covers an agreed scope: a defined volume of work, response-time commitments, and standing availability for questions. Reviewed quarterly and adjusted as the volume shifts.",
     includes: [
       "Named point of contact",
       "Agreed response times",
@@ -41,14 +45,15 @@ export const feeStructures: FeeStructure[] = [
       "Quarterly scope and usage review",
     ],
     considerations:
-      "Requires a minimum term (commonly three to six months) so both sides can calibrate volume. Large projects sit outside the subscription and are quoted separately.",
+      "Requires a minimum term (commonly three to six months) so both sides can calibrate volume. Large projects sit outside the retainer and are quoted separately.",
   },
   {
     slug: "phased-fixed-fee",
-    name: "Phased Fixed Fee",
+    name: "Transformation Programs",
     tagline: "A larger program broken into separately priced stages.",
+    primary: true,
     bestFor:
-      "Multi-stage programs: an AI governance framework build, a privacy program stand-up, an IP portfolio audit and strategy.",
+      "Multi-stage programs: an enterprise AI governance build, a company-wide adoption roadmap, an operating-model redesign.",
     howItWorks:
       "The engagement is divided into phases — assessment, design, implementation, rollout — each with its own price, deliverable, and go/no-go decision point. You approve each phase before it starts.",
     includes: [
