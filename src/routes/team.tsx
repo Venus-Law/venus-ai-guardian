@@ -223,7 +223,7 @@ function TeamPage() {
               The people behind Venus AI.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Venus AI is led by its founders \u2014 one side focused on AI strategy, technology,
+              Venus AI is led by its founders — one side focused on AI strategy, technology,
               governance, privacy, and responsible implementation, the other on growth, partnerships,
               market development, and go-to-market execution.
             </p>
