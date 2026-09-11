@@ -19,6 +19,7 @@ import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as DraftingAssistantRouteImport } from './routes/drafting-assistant'
 import { Route as FeesRouteImport } from './routes/fees'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as MarketingReviewRouteImport } from './routes/marketing-review'
@@ -115,6 +116,11 @@ const DraftingAssistantRoute = DraftingAssistantRouteImport.update({
 const FeesRoute = FeesRouteImport.update({
   id: '/fees',
   path: '/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
@@ -378,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -437,6 +444,7 @@ export interface FileRoutesByTo {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -498,6 +506,7 @@ export interface FileRoutesById {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -559,6 +568,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -618,6 +628,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -739,6 +751,7 @@ export interface RootRouteChildren {
   DataPrivacyRoute: typeof DataPrivacyRoute
   DraftingAssistantRoute: typeof DraftingAssistantRoute
   FeesRoute: typeof FeesRoute
+  InsightsRoute: typeof InsightsRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
   MarketingReviewRoute: typeof MarketingReviewRoute
@@ -848,6 +861,13 @@ declare module '@tanstack/react-router' {
       path: '/fees'
       fullPath: '/fees'
       preLoaderRoute: typeof FeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intellectual-property': {
@@ -1232,6 +1252,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataPrivacyRoute: DataPrivacyRoute,
   DraftingAssistantRoute: DraftingAssistantRoute,
   FeesRoute: FeesRoute,
+  InsightsRoute: InsightsRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
   MarketingReviewRoute: MarketingReviewRoute,
