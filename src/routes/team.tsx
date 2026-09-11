@@ -50,8 +50,8 @@ const founders: Founder[] = [
       "Regulatory and technology insight",
     ],
     bio: [
-      "Micah leads Venus AI's strategy, governance, and technology work. He helps executive teams decide where AI belongs in their business, how to deploy it responsibly, and how to keep oversight in place as usage grows.",
-      "His work spans AI opportunity assessments, adoption roadmaps, vendor and model evaluation, policy and control design, privacy and data protection alignment, and the practical questions that come up once a program moves from pilot to production.",
+      "Micah leads Venus AI's strategy, governance, and technology work. She helps executive teams decide where AI belongs in their business, how to deploy it responsibly, and how to keep oversight in place as usage grows.",
+      "Her work spans AI opportunity assessments, adoption roadmaps, vendor and model evaluation, policy and control design, privacy and data protection alignment, and the practical questions that come up once a program moves from pilot to production.",
     ],
   },
   {
