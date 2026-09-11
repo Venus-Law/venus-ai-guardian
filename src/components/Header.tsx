@@ -4,11 +4,11 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
 const serviceLinks = [
-  { label: "All services", to: "/services" as const },
-  { label: "Implementation", to: "/services/implementation" as const },
-  { label: "Legal Tech & Tools", to: "/services/legal-tech" as const },
-  { label: "Governance", to: "/services/governance" as const },
-  { label: "Strategy", to: "/services/strategy" as const },
+  { label: "All capabilities", to: "/services" as const },
+  { label: "AI Strategy", to: "/services/strategy" as const },
+  { label: "AI Implementation", to: "/services/implementation" as const },
+  { label: "AI Governance", to: "/services/governance" as const },
+  { label: "AI Tools & Solutions", to: "/services/tools" as const },
 ];
 
 const aiToolsLinks = [
@@ -21,15 +21,15 @@ const aiToolsLinks = [
 ];
 
 const firmLinks = [
-  { label: "Overview", to: "/ai-tools" as const },
   { label: "Our Team", to: "/team" as const },
+  { label: "How We Help", to: "/matters" as const },
+  { label: "Pricing", to: "/fees" as const },
+  { label: "Insights", to: "/insights" as const },
   { label: "Data Privacy", to: "/data-privacy" as const },
-  { label: "Matters", to: "/matters" as const },
-  { label: "Fees", to: "/fees" as const },
 ];
 
 const navGroups = [
-  { label: "Services", links: serviceLinks },
+  { label: "Capabilities", links: serviceLinks },
   { label: "AI Tools", links: aiToolsLinks },
   { label: "About Us", links: firmLinks },
 ];
@@ -127,7 +127,7 @@ export function Header() {
             to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
           >
-            Schedule a call
+            Talk With Venus
           </Link>
         </nav>
 
@@ -191,7 +191,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
             >
-              Schedule a call
+              Talk With Venus
             </Link>
           </nav>
         </div>

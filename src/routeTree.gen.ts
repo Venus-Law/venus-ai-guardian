@@ -19,6 +19,7 @@ import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as DraftingAssistantRouteImport } from './routes/drafting-assistant'
 import { Route as FeesRouteImport } from './routes/fees'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as MarketingReviewRouteImport } from './routes/marketing-review'
@@ -57,6 +58,7 @@ import { Route as ServicesGovernanceRouteImport } from './routes/services.govern
 import { Route as ServicesImplementationRouteImport } from './routes/services.implementation'
 import { Route as ServicesLegalTechRouteImport } from './routes/services.legal-tech'
 import { Route as ServicesStrategyRouteImport } from './routes/services.strategy'
+import { Route as ServicesToolsRouteImport } from './routes/services.tools'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -114,6 +116,11 @@ const DraftingAssistantRoute = DraftingAssistantRouteImport.update({
 const FeesRoute = FeesRouteImport.update({
   id: '/fees',
   path: '/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
@@ -313,6 +320,11 @@ const ServicesStrategyRoute = ServicesStrategyRouteImport.update({
   path: '/services/strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesToolsRoute = ServicesToolsRouteImport.update({
+  id: '/services/tools',
+  path: '/services/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -372,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -408,6 +421,7 @@ export interface FileRoutesByFullPath {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -430,6 +444,7 @@ export interface FileRoutesByTo {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -466,6 +481,7 @@ export interface FileRoutesByTo {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters': typeof MattersIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -490,6 +506,7 @@ export interface FileRoutesById {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
+  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -526,6 +543,7 @@ export interface FileRoutesById {
   '/services/implementation': typeof ServicesImplementationRoute
   '/services/legal-tech': typeof ServicesLegalTechRoute
   '/services/strategy': typeof ServicesStrategyRoute
+  '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -550,6 +568,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -586,6 +605,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters/'
     | '/services/'
@@ -608,6 +628,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -644,6 +665,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters'
     | '/services'
@@ -667,6 +689,7 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
+    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -703,6 +726,7 @@ export interface FileRouteTypes {
     | '/services/implementation'
     | '/services/legal-tech'
     | '/services/strategy'
+    | '/services/tools'
     | '/tools/$slug'
     | '/matters/'
     | '/services/'
@@ -727,6 +751,7 @@ export interface RootRouteChildren {
   DataPrivacyRoute: typeof DataPrivacyRoute
   DraftingAssistantRoute: typeof DraftingAssistantRoute
   FeesRoute: typeof FeesRoute
+  InsightsRoute: typeof InsightsRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
   MarketingReviewRoute: typeof MarketingReviewRoute
@@ -754,6 +779,7 @@ export interface RootRouteChildren {
   ServicesImplementationRoute: typeof ServicesImplementationRoute
   ServicesLegalTechRoute: typeof ServicesLegalTechRoute
   ServicesStrategyRoute: typeof ServicesStrategyRoute
+  ServicesToolsRoute: typeof ServicesToolsRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -835,6 +861,13 @@ declare module '@tanstack/react-router' {
       path: '/fees'
       fullPath: '/fees'
       preLoaderRoute: typeof FeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intellectual-property': {
@@ -1103,6 +1136,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesStrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tools': {
+      id: '/services/tools'
+      path: '/services/tools'
+      fullPath: '/services/tools'
+      preLoaderRoute: typeof ServicesToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -1212,6 +1252,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataPrivacyRoute: DataPrivacyRoute,
   DraftingAssistantRoute: DraftingAssistantRoute,
   FeesRoute: FeesRoute,
+  InsightsRoute: InsightsRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
   MarketingReviewRoute: MarketingReviewRoute,
@@ -1240,6 +1281,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesImplementationRoute: ServicesImplementationRoute,
   ServicesLegalTechRoute: ServicesLegalTechRoute,
   ServicesStrategyRoute: ServicesStrategyRoute,
+  ServicesToolsRoute: ServicesToolsRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   MattersIndexRoute: MattersIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

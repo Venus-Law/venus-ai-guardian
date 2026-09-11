@@ -23,43 +23,44 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              AI implementation, legal tech, governance, and strategy advisory for teams putting AI to work responsibly.
+              AI strategy, implementation, governance, and intelligent systems for organizations turning AI into an
+              operating advantage.
             </p>
           </div>
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground">
-              Services
+              Capabilities
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link to="/services/implementation" className="hover:text-foreground">
-                  Implementation
+                <Link to="/services/strategy" className="hover:text-foreground">
+                  AI Strategy
                 </Link>
               </li>
               <li>
-                <Link to="/services/legal-tech" className="hover:text-foreground">
-                  Legal Tech &amp; Tools
+                <Link to="/services/implementation" className="hover:text-foreground">
+                  AI Implementation
                 </Link>
               </li>
               <li>
                 <Link to="/services/governance" className="hover:text-foreground">
-                  Governance
+                  AI Governance
                 </Link>
               </li>
               <li>
-                <Link to="/services/strategy" className="hover:text-foreground">
-                  Strategy
+                <Link to="/services/tools" className="hover:text-foreground">
+                  AI Tools &amp; Solutions
                 </Link>
               </li>
               <li>
                 <Link to="/matters" className="hover:text-foreground">
-                  Representative Matters
+                  How We Help
                 </Link>
               </li>
               <li>
                 <Link to="/fees" className="hover:text-foreground">
-                  Fee Structures
+                  Pricing
                 </Link>
               </li>
             </ul>
@@ -93,6 +94,16 @@ export function Footer() {
               <li>
                 <Link to="/connect" className="hover:text-foreground">
                   Connect an AI Assistant
+                </Link>
+              </li>
+              <li>
+                <Link to="/insights" className="hover:text-foreground">
+                  Venus Intelligence
+                </Link>
+              </li>
+              <li>
+                <Link to="/team" className="hover:text-foreground">
+                  Our Team
                 </Link>
               </li>
             </ul>
@@ -141,7 +152,9 @@ export function Footer() {
         </div>
 
         <p className="mt-8 max-w-4xl text-xs leading-relaxed text-muted-foreground/80">
-          The information posted on this site does not constitute legal advice, including the work performed by our expert consultants. Please consult with our legal partners or your own counsel if you require the services of an attorney.
+          Venus AI provides strategic, operational, technology, and governance consulting. When an engagement requires
+          formal legal advice or representation, legal services are provided separately by qualified legal counsel.
+          Nothing on this site is legal advice or creates an attorney-client relationship.
         </p>
       </div>
     </footer>

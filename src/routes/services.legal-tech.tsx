@@ -1,11 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { ServicePage, serviceHead } from "@/components/ServicePage";
-import { getServicePage } from "@/lib/services";
-
-const content = getServicePage("legal-tech")!;
-
+/** Legacy path — the capability is now "AI Tools & Solutions". */
 export const Route = createFileRoute("/services/legal-tech")({
-  head: () => serviceHead(content),
-  component: () => <ServicePage content={content} />,
+  beforeLoad: () => {
+    throw redirect({ to: "/services/tools" });
+  },
+  component: () => null,
 });
