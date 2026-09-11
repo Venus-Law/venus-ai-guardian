@@ -125,7 +125,7 @@ function MattersIndex() {
             hash="contact"
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Talk With Venus
+             Talk With a Founder
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

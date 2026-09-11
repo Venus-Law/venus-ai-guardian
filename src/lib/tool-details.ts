@@ -104,13 +104,13 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("AI Use Case & Prompting Suite"),
+    slug: toolSlug("AI Workflow & Prompting Suite"),
     overview: [
-      "A practice-area library of vetted AI use cases and the prompts that go with them, written for in-house lawyers who want reliable output without building prompt craft from scratch.",
+      "A library of vetted AI workflows and prompt patterns for business, product, operations, and governance teams who want reliable output without building prompt craft from scratch.",
       "Each entry pairs a task with a prompt pattern, the inputs it needs, and the review step that has to happen before the output is used.",
     ],
     inputs: [
-      { title: "Practice area", description: "IP, privacy, commercial, employment, governance, or litigation support." },
+      { title: "Workstream", description: "Strategy, operations, product, privacy, governance, or commercial analysis." },
       { title: "Task", description: "The specific job to be done — summarize, compare, draft, extract, or assess." },
       { title: "Source material", description: "The documents or facts the model should work from." },
       { title: "Confidentiality tier", description: "Determines which tools and models may be used." },
@@ -129,7 +129,7 @@ export const toolDetails: ToolDetail[] = [
       {
         title: "Review requirement",
         description: "The human check that must accompany the task.",
-        example: "Attorney verifies all citations; no output leaves the team unverified.",
+        example: "A qualified reviewer verifies all citations; no output leaves the team unverified.",
       },
     ],
   },
@@ -223,13 +223,13 @@ export const toolDetails: ToolDetail[] = [
     ],
   },
   {
-    slug: toolSlug("Legal ROI Calculator"),
+    slug: toolSlug("AI Transformation ROI Model"),
     overview: [
-      "A model for showing what a legal AI or process investment actually returns — baseline spend, cycle-time change, avoided cost, and the scenarios in between — in a form a finance team will accept.",
+      "A model for showing what a AI or process investment actually returns — baseline spend, cycle-time change, avoided cost, and the scenarios in between — in a form a finance team will accept.",
       "It is deliberately conservative: assumptions are explicit and adjustable rather than buried.",
     ],
     inputs: [
-      { title: "Spend baseline", description: "Current internal hours and outside counsel spend by matter type." },
+      { title: "Spend baseline", description: "Current internal hours and external service spend by matter type." },
       { title: "Volume data", description: "How many contracts, reviews, or escalations per period." },
       { title: "Cycle times", description: "Current turnaround, before any change." },
       { title: "Assumptions", description: "Expected time savings, adoption rate, and tooling cost." },
@@ -277,7 +277,7 @@ export const toolDetails: ToolDetail[] = [
       },
       {
         title: "Reviewer checklist",
-        description: "The specific decisions an attorney must make before the draft goes out.",
+        description: "The specific decisions a qualified reviewer must make before the draft goes out.",
         example: "Confirm liability cap, governing law, and termination notice period.",
       },
     ],
@@ -285,7 +285,7 @@ export const toolDetails: ToolDetail[] = [
   {
     slug: toolSlug("Legal Team Handbook"),
     overview: [
-      "The operating manual for an in-house team: who owns what, how work comes in, when things escalate, what people can approve, and where the playbooks live.",
+      "The operating manual for an business team: who owns what, how work comes in, when things escalate, what people can approve, and where the playbooks live.",
       "It is the document that makes onboarding a week instead of a quarter.",
     ],
     inputs: [
@@ -298,7 +298,7 @@ export const toolDetails: ToolDetail[] = [
       {
         title: "Ownership map",
         description: "Named owner for each area of law and business unit.",
-        example: "Commercial contracts — Priya; Privacy — Daniel; IP portfolio — outside counsel with GC oversight.",
+        example: "Commercial contracts — Priya; Privacy — Daniel; IP portfolio — external review with GC oversight.",
       },
       {
         title: "Escalation matrix",
@@ -345,13 +345,13 @@ export const toolDetails: ToolDetail[] = [
   {
     slug: toolSlug("The AI Landscape for Legal Professionals"),
     overview: [
-      "A decision guide for when a purpose-built legal tool earns its cost and when a general model is the right answer — judged on grounding, confidentiality posture, workflow fit, and reviewability.",
+      "A decision guide for when a purpose-built AI tool earns its cost and when a general model is the right answer — judged on grounding, confidentiality posture, workflow fit, and reviewability.",
       "It saves teams from buying a platform for a task a general model handles, and from using a general model where citations must hold up.",
     ],
     inputs: [
       { title: "Task type", description: "Research, review, drafting, extraction, or summarization." },
       { title: "Accuracy requirement", description: "Whether cited authority must be verifiable." },
-      { title: "Data sensitivity", description: "Client-confidential, privileged, or public material." },
+      { title: "Data sensitivity", description: "Confidential, restricted, or public material." },
       { title: "Volume and budget", description: "How often the task recurs and what it currently costs." },
     ],
     outputs: [
@@ -375,11 +375,11 @@ export const toolDetails: ToolDetail[] = [
   {
     slug: toolSlug("Daily Task Automation Workflows"),
     overview: [
-      "The recurring administrative work of an in-house team — status summaries, issue briefings, deadline digests, intake triage, and stakeholder updates — assembled automatically and delivered on schedule.",
+      "The recurring administrative work of an business team — status summaries, issue briefings, deadline digests, intake triage, and stakeholder updates — assembled automatically and delivered on schedule.",
       "It reclaims the first hour of the day without changing where the underlying work lives.",
     ],
     inputs: [
-      { title: "Matter data", description: "Current work in progress, status, and owners." },
+      { title: "Workflow data", description: "Current work in progress, status, and owners." },
       { title: "Deadline sources", description: "Calendars, docket dates, filing and renewal dates." },
       { title: "News and regulatory feeds", description: "Sources relevant to your markets and products." },
       { title: "Recipient rules", description: "Who gets what, at what time, in what format." },
@@ -388,7 +388,7 @@ export const toolDetails: ToolDetail[] = [
       {
         title: "Morning WIP summary",
         description: "What moved, what is blocked, and what needs a decision today.",
-        example: "6 matters active, 2 awaiting business input, 1 blocked on outside counsel.",
+        example: "6 workflows active, 2 awaiting business input, 1 blocked on external review.",
       },
       {
         title: "Deadline digest",
