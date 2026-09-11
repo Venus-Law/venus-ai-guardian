@@ -297,7 +297,7 @@ export function ContactForm({
           disabled={isSubmitting}
           className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto"
         >
-          {isSubmitting ? "Sending..." : "Talk With Venus"}
+           {isSubmitting ? "Sending..." : "Talk With a Founder"}
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
       </div>

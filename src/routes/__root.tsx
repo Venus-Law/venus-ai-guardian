@@ -84,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Venus AI | IP, Privacy & AI Governance Consulting" },
+       { title: "Venus AI | Strategy, Implementation & Governance" },
       {
         name: "description",
         content:
-          "Venus AI advises on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
+           "Venus AI turns AI experimentation into working systems through strategy, implementation, governance, and proprietary tools.",
       },
       { name: "author", content: "Venus AI LLC" },
       { property: "og:site_name", content: "Venus AI" },
@@ -119,12 +119,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
+           "@type": "Organization",
           "@id": "https://venusaipros.com/#organization",
           name: "Venus AI LLC",
           alternateName: "Venus AI",
           description:
-            "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
+             "Founder-led AI transformation company delivering strategy, implementation, governance, intelligent systems, and proprietary tools.",
           url: "https://venusaipros.com",
           telephone: "+1-224-830-3120",
           email: "info@venusaipros.com",
@@ -140,9 +140,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             { "@type": "Country", name: "United States" },
           ],
           knowsAbout: [
-            "Intellectual Property Strategy",
-            "Data Privacy and Protection",
+             "AI Strategy",
+             "AI Implementation",
             "Artificial Intelligence Governance",
+             "Intelligent Systems",
           ],
           sameAs: [],
         }),

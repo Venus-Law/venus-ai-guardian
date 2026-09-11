@@ -13,24 +13,26 @@ export const Route = createFileRoute("/connect")({
       {
         name: "description",
         content:
-          "Connect ChatGPT, Claude, or Claude Code to the Venus AI MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
+           "Connect ChatGPT, Claude, or Claude Code to Venus AI tools and account-authorized information through a secure MCP connection.",
       },
       { property: "og:title", content: "Connect an AI Assistant | Venus AI" },
       {
         property: "og:description",
         content:
-          "Connect ChatGPT, Claude, or Claude Code to the Venus AI MCP server to let your AI assistant read firm inquiries, representative matters, and practice-area guidance.",
+           "Connect your AI assistant to Venus AI tools and information authorized for your account.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/connect" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/connect" }],
     scripts: [breadcrumbScript([{ name: "Agent Connection Instructions", path: "/connect" }])],
   }),
   component: ConnectPage,
 });
 
 const APP_NAME = "Venus AI";
-const APP_SLUG = "venus-law";
+const APP_SLUG = "venus-ai";
 
 function useMcpUrl() {
   const [mcpUrl, setMcpUrl] = useState<string>("");
@@ -119,10 +121,9 @@ function ConnectPage() {
               Connect an AI assistant to Venus AI
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-primary-foreground/80">
-              Venus AI exposes a Model Context Protocol (MCP) server that lets ChatGPT, Claude, and
-              other AI assistants read firm inquiries, representative matters, and practice-area
-              guidance. Copy the server URL below, paste it into your assistant, and you're ready
-              to go.
+               Connect ChatGPT, Claude, Claude Code, and other compatible assistants to Venus AI's
+               tools and account-authorized information. It gives technical founders, CTOs, AI teams,
+               and developers a direct path into approved Venus AI workflows.
             </p>
           </div>
         </div>
@@ -336,9 +337,9 @@ function ConnectPage() {
             What your assistant can do
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Once connected, your assistant can ask Venus AI to retrieve firm inquiries, browse
-            representative matters, and pull practice-area guidance — useful for research,
-            triage, and client intake support.
+             Once connected, your assistant can use the tools and retrieve the information enabled
+             for your account. Authenticated users can only access information authorized for their
+             account and assigned permissions.
           </p>
           <div className="mt-6">
             <Link
@@ -346,7 +347,7 @@ function ConnectPage() {
               hash="contact"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Contact Venus AI
+               Talk With a Founder
               <ExternalLink className="h-4 w-4" />
             </Link>
           </div>

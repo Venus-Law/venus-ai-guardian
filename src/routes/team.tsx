@@ -44,14 +44,14 @@ const founders: Founder[] = [
     title: "Co-Founder",
     email: "micah@venusaipros.com",
     focus: [
-      "AI strategy and adoption",
+      "AI strategy and technical leadership",
+      "Systems and workflow implementation",
       "AI governance and risk",
-      "Data privacy and protection",
-      "Regulatory and technology insight",
+      "Responsible deployment",
     ],
     bio: [
-      "Micah leads Venus AI's strategy, governance, and technology work. She helps executive teams decide where AI belongs in their business, how to deploy it responsibly, and how to keep oversight in place as usage grows.",
-      "Her work spans AI opportunity assessments, adoption roadmaps, vendor and model evaluation, policy and control design, privacy and data protection alignment, and the practical questions that come up once a program moves from pilot to production.",
+       "Micah leads Venus AI's strategy, technology, governance, implementation, and systems work. She helps leadership teams identify where AI creates value and turn that opportunity into working, responsible operations.",
+       "She brings technical and governance leadership to each engagement, connecting architecture, workflows, model and vendor decisions, privacy, controls, and the realities of moving from pilot to production.",
     ],
   },
   {
@@ -60,14 +60,14 @@ const founders: Founder[] = [
     email: "philip@venusaipros.com",
     photo: philipHeadshot.url,
     focus: [
-      "Business development",
+       "Business strategy and commercialization",
       "Strategic partnerships",
       "Go-to-market strategy",
-      "Revenue growth and scaling",
+       "Brand, growth, and client relationships",
     ],
     bio: [
-      "Philip leads Venus AI's commercial side: growth, partnerships, and the relationships that turn a good idea into a working engagement. He focuses on how organizations buy, adopt, and scale new capability.",
-      "His work covers go-to-market strategy, revenue growth, partnership development, brand positioning, and helping client leadership teams build the internal support an AI program needs to succeed commercially.",
+       "Philip leads Venus AI's business strategy, commercialization, partnerships, growth, brand development, and client relationships. He focuses on translating AI capability into a clear business case and a workable path to adoption.",
+       "He works with client leaders to connect technology decisions to measurable business value, build internal support, shape strategic partnerships, and scale successful pilots into durable operating capability.",
     ],
   },
 ];
@@ -167,7 +167,7 @@ function TeamPage() {
             hash="contact"
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Talk With Venus
+             Talk With a Founder
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
