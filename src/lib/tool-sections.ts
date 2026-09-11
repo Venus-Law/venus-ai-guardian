@@ -30,7 +30,7 @@ export type ToolSectionEntry = {
 
 export type ToolStatus = "Available" | "Framework";
 
-const baseToolSections: Omit<ToolSectionEntry, "slug" | "level">[] = [
+const baseToolSections: Omit<ToolSectionEntry, "slug" | "level" | "status">[] = [
   {
     eyebrow: "Playbook",
     name: negotiationPlaybook.name,
