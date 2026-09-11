@@ -16,6 +16,7 @@ const groupOf: Record<string, { label: string; to: string }> = {
   "/knowledge": { label: "AI Tools", to: "/tools" },
   "/marketing-review": { label: "AI Tools", to: "/tools" },
   "/ai-tools": { label: "About Us", to: "/ai-tools" },
+  "/team": { label: "About Us", to: "/ai-tools" },
   "/matters": { label: "About Us", to: "/ai-tools" },
   "/fees": { label: "About Us", to: "/ai-tools" },
 };
@@ -31,6 +32,7 @@ const pageLabels: Record<string, string> = {
   "/knowledge": "Knowledge Assistant",
   "/marketing-review": "Marketing Legal Review",
   "/ai-tools": "Overview",
+  "/team": "Our Team",
   "/matters": "Representative Matters",
   "/fees": "Fee Structures",
   "/search": "Search",
