@@ -144,8 +144,8 @@ function Index() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-primary pt-16">
+      {/* Hero — full-screen landing video */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-primary">
         <div className="absolute inset-0">
           <video
             className="h-full w-full object-cover"
@@ -156,11 +156,12 @@ function Index() {
             playsInline
             aria-hidden="true"
           />
-          <div className="absolute inset-0 bg-primary/50" />
+          <div className="absolute inset-0 bg-primary/55" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-primary/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-24 sm:px-6 sm:pb-32 sm:pt-32 lg:px-8 lg:pb-40 lg:pt-40">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-gold sm:text-sm">
               Strategy · Implementation · Governance · Intelligent systems
@@ -169,7 +170,7 @@ function Index() {
               Build Your AI Advantage.
             </h1>
             <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-primary-foreground/80 sm:text-xl">
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-xl">
               Venus AI helps organizations move from AI experimentation to execution through strategy,
               implementation, governance, and intelligent systems designed around the way their business actually
               operates.
@@ -191,6 +192,10 @@ function Index() {
               </Link>
             </div>
           </div>
+        </div>
+
+        <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 text-primary-foreground/60">
+          <span className="font-display text-[11px] font-semibold uppercase tracking-[0.3em]">Scroll to explore</span>
         </div>
       </section>
 
