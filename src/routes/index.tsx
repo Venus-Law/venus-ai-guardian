@@ -420,7 +420,7 @@ function Index() {
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {matters.slice(0, 3).map((matter) => (
+             {matters.filter((matter) => matter.practiceArea.to !== "/intellectual-property").slice(0, 3).map((matter) => (
               <Link
                 key={matter.slug}
                 to="/matters/$slug"
@@ -440,7 +440,6 @@ function Index() {
             ))}
           </div>
 
-          {/* AI Program Assessment engagement */}
           <div className="mt-16 overflow-hidden rounded-xl border border-primary/20 bg-primary p-6 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-2xl">

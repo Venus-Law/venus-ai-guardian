@@ -20,7 +20,7 @@
 - [ ] Out of scope here: paywall/trial + pricing model, Zoho CRM sync, YC platform onboarding, UPL memo (Phil)
 
 ## Venus AI transformation refinement
-- [ ] Remove legacy legal-first positioning while preserving useful governance, privacy, contract, and risk content
-- [ ] Sharpen homepage journey, founder-led differentiation, proof architecture, and CTA consistency
-- [ ] Refine services, tools, Connect, Insights, pricing, and public AI-tool privacy messaging
+- [x] Remove legacy legal-first positioning from primary discovery paths while preserving useful governance, privacy, contract, and risk content
+- [x] Sharpen homepage journey, founder-led differentiation, proof architecture, and CTA consistency
+- [x] Refine services, tools, Connect, Insights, pricing, and public AI-tool privacy messaging
 - [ ] Complete SEO, sitemap, mobile, link, and end-to-end conversion verification

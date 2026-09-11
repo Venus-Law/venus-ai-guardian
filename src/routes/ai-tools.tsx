@@ -17,17 +17,19 @@ export const Route = createFileRoute("/ai-tools")({
       {
         name: "description",
         content:
-          "A comparison of the AI tools and models most relevant to in-house legal departments — capabilities, best use cases, and vendor notes for each.",
+           "A practical comparison of AI tools and models for business, product, operations, governance, and technical teams.",
       },
       { property: "og:title", content: "The Technology Behind Our Team | Venus AI" },
       {
         property: "og:description",
         content:
-          "AI tools and models for in-house counsel, mapped by category, capability, best use case, and vendor consideration.",
+           "AI tools and models mapped by capability, use case, implementation fit, and vendor considerations.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/ai-tools" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/ai-tools" }],
     scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }])],
   }),
   component: AiToolsPage,
@@ -48,8 +50,8 @@ function AiToolsPage() {
               The technology behind our team
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              A comparison of the AI tools and models most relevant to in-house legal departments, organized by
-              category and mapped to the use cases each is best suited for.
+               A practical comparison of AI tools and models for business, product, operations, governance, and
+               technical teams, mapped to the work each is best suited for.
             </p>
           </div>
         </div>
@@ -70,7 +72,7 @@ function AiToolsPage() {
               hash="contact"
               className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-base font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              Talk through your stack
+               Talk With a Founder
             </Link>
           </div>
         </div>
@@ -113,7 +115,7 @@ function AiToolsPage() {
             updated as new tools are evaluated. For tailored recommendations
             tied to your program,{" "}
             <Link to="/" hash="contact" className="font-semibold text-primary hover:underline">
-              schedule a consultation
+               talk with a founder
             </Link>
             .
           </p>
