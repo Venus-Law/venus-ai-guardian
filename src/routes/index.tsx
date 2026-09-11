@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { matters } from "@/lib/matters";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideo from "@/assets/hero-brand-video.mp4.asset.json";
 import { HomepageVideo } from "@/components/HomepageVideo";
 import shareImage from "@/assets/og-share.jpg.asset.json";
 
