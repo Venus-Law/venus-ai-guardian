@@ -80,14 +80,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Venus AI | IP, Privacy & AI Governance Consulting" },
+      {
+        name: "description",
+        content:
+          "Venus AI advises on intellectual property strategy, data privacy and protection, and AI governance, deployment, and technical strategy.",
+      },
+      { name: "author", content: "Venus AI LLC" },
+      { property: "og:site_name", content: "Venus AI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     scripts: [
       {
@@ -95,15 +97,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "@id": "https://venus-ai-guardian.lovable.app/#website",
-          name: "Venus AI Consulting",
-          url: "https://venus-ai-guardian.lovable.app",
-          publisher: { "@id": "https://venus-ai-guardian.lovable.app/#organization" },
+          "@id": "https://venusaipros.com/#website",
+          name: "Venus AI",
+          url: "https://venusaipros.com",
+          publisher: { "@id": "https://venusaipros.com/#organization" },
           potentialAction: {
             "@type": "SearchAction",
             target: {
               "@type": "EntryPoint",
-              urlTemplate: "https://venus-ai-guardian.lovable.app/search?q={search_term_string}",
+              urlTemplate: "https://venusaipros.com/search?q={search_term_string}",
             },
             "query-input": "required name=search_term_string",
           },
@@ -114,15 +116,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          "@id": "https://venus-ai-guardian.lovable.app/#organization",
-          name: "Venus AI and Data Protection Legal Consultants, LLC",
-          alternateName: "Venus AI Consulting",
+          "@id": "https://venusaipros.com/#organization",
+          name: "Venus AI LLC",
+          alternateName: "Venus AI",
           description:
             "Consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment strategy. We provide consulting and technical advisory services, not legal representation.",
-          url: "https://venus-ai-guardian.lovable.app",
+          url: "https://venusaipros.com",
           telephone: "+1-224-830-3120",
           email: "info@venusaipros.com",
-          image: "https://venus-ai-guardian.lovable.app/favicon.png",
+          image: "https://venusaipros.com/favicon.png",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Silicon Valley",
@@ -134,7 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             { "@type": "Country", name: "United States" },
           ],
           knowsAbout: [
-            "Intellectual Property Law",
+            "Intellectual Property Strategy",
             "Data Privacy and Protection",
             "Artificial Intelligence Governance",
           ],
