@@ -3,6 +3,7 @@ import { ArrowRight, Mail, UserRound } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import philipHeadshot from "@/assets/philip-obermeyer.jpg.asset.json";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -32,6 +33,7 @@ type Founder = {
   name: string;
   title: string;
   email: string;
+  photo?: string;
   focus: string[];
   bio: string[];
 };
@@ -56,6 +58,7 @@ const founders: Founder[] = [
     name: "Philip C. Obermeyer Jr.",
     title: "Co-Founder & Chief Business Officer",
     email: "philip@venusaipros.com",
+    photo: philipHeadshot.url,
     focus: [
       "Business development",
       "Strategic partnerships",
@@ -100,8 +103,17 @@ function TeamPage() {
               className="grid gap-8 rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-12"
             >
               <div>
-                <div className="flex aspect-square w-full max-w-[260px] items-center justify-center rounded-xl bg-secondary">
-                  <UserRound aria-hidden="true" className="h-20 w-20 text-muted-foreground/50" />
+                <div className="flex aspect-square w-full max-w-[260px] items-center justify-center overflow-hidden rounded-xl bg-secondary">
+                  {person.photo ? (
+                    <img
+                      src={person.photo}
+                      alt={`Portrait of ${person.name}`}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <UserRound aria-hidden="true" className="h-20 w-20 text-muted-foreground/50" />
+                  )}
                 </div>
                 <a
                   href={`mailto:${person.email}`}
