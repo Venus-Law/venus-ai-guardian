@@ -13,7 +13,7 @@ export const Route = createFileRoute("/needs-assessment")({
       {
         name: "description",
         content:
-          "A guided assessment that benchmarks your in-house legal team's AI maturity across adoption, governance, risk, training, and measurement — and produces a board-ready findings report with a prioritized, funded roadmap.",
+           "A guided assessment that benchmarks organizational AI maturity across adoption, governance, risk, training, and measurement.",
       },
       { property: "og:title", content: "AI Program Needs Assessment | Venus AI" },
       {
@@ -22,8 +22,10 @@ export const Route = createFileRoute("/needs-assessment")({
           "Turn 'we should do something with AI' into a staged, funded plan with clear owners — a board-ready findings report from Venus AI.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/needs-assessment" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/needs-assessment" }],
     scripts: [breadcrumbScript([{ name: "AI Program Needs Assessment", path: "/needs-assessment" }])],
   }),
   component: NeedsAssessmentPage,
@@ -38,7 +40,7 @@ const inputs = [
   { title: "Current usage", description: "Which tools are in use, by whom, sanctioned or otherwise." },
   { title: "Governance artifacts", description: "Policies, registries, and approval processes that exist today." },
   { title: "Risk posture", description: "Regulatory exposure, data sensitivity, and sector requirements." },
-  { title: "Stakeholder input", description: "Responses from legal, security, IT, and business owners." },
+   { title: "Stakeholder input", description: "Responses from operations, security, IT, governance, and business owners." },
 ];
 
 const outputs = [
@@ -88,14 +90,14 @@ function NeedsAssessmentPage() {
               hash="contact"
               className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
             >
-              Request an assessment
+               Talk With a Founder
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/ai-governance"
+               to="/risk-assessment"
               className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
-              AI governance practice
+               Take the AI Assessment
             </Link>
           </div>
         </div>
@@ -187,7 +189,7 @@ function NeedsAssessmentPage() {
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-primary-foreground/80">
               We tailor the assessment to your team, sector, and risk tolerance, then deliver a roadmap you can take to
-              the GC and the board.
+               leadership and the board.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -195,14 +197,14 @@ function NeedsAssessmentPage() {
                 hash="contact"
                 className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
               >
-                Schedule a consultation
+                 Talk With a Founder
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/fees"
                 className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                See fee structures
+                 See pricing
               </Link>
             </div>
           </div>

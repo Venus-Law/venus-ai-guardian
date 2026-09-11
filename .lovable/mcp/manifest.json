@@ -11,9 +11,9 @@
   },
   "mcp": {
     "server": {
-      "name": "guarded-intellect",
+      "name": "venus-ai",
       "version": "0.1.0",
-      "title": "Guarded Intellect"
+      "title": "Venus AI"
     },
     "tools": [
       {
@@ -97,9 +97,9 @@
         "outputSchema": null
       },
       {
-        "name": "get_practice_area",
-        "title": "Get service area details",
-        "description": "Get Venus AI practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+        "name": "get_capability",
+        "title": "Get capability details",
+        "description": "Get Venus AI capability details, including services, outcomes, process, and FAQs. Omit the slug to list all capabilities.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -111,11 +111,12 @@
             "slug": {
               "type": "string",
               "enum": [
-                "/intellectual-property",
-                "/data-privacy",
-                "/ai-governance"
+                "strategy",
+                "implementation",
+                "governance",
+                "tools"
               ],
-              "description": "Practice area route slug. Omit to return all service areas."
+              "description": "Capability slug. Omit to return all capabilities."
             }
           },
           "additionalProperties": false,

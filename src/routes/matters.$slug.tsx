@@ -25,8 +25,10 @@ export const Route = createFileRoute("/matters/$slug")({
         { property: "og:title", content: matter.metaTitle },
         { property: "og:description", content: matter.metaDescription },
         { property: "og:type", content: "article" },
+       { property: "og:url", content: `https://venusaipros.com/matters/${matter.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+     links: [{ rel: "canonical", href: `https://venusaipros.com/matters/${matter.slug}` }],
       scripts: [breadcrumbScript([{ name: "Representative Matters", path: "/matters" }, { name: matter.title, path: `/matters/${matter.slug}` }])],
     };
   },
@@ -127,7 +129,7 @@ function MatterDetail() {
                 ))}
               </ul>
               <div className="mt-8 border-t border-border pt-6">
-                <p className="text-sm text-muted-foreground">Client</p>
+                 <p className="text-sm text-muted-foreground">Illustrative organization</p>
                 <p className="mt-1 text-foreground">{matter.client}</p>
                 <Link
                   to={matter.practiceArea.to}
@@ -177,7 +179,7 @@ function MatterDetail() {
               Facing something similar?
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Send us the outline of your matter and we will respond with a practical first read.
+               Tell a founder what you are trying to change and we will respond with a practical first view.
             </p>
           </div>
           <div className="mt-12">

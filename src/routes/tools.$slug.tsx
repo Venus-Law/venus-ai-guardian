@@ -28,8 +28,10 @@ export const Route = createFileRoute("/tools/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: section.summary },
         { property: "og:type", content: "article" },
+         { property: "og:url", content: `https://venusaipros.com/tools/${section.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+       links: [{ rel: "canonical", href: `https://venusaipros.com/tools/${section.slug}` }],
       scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Tool Directory", path: "/tools" }, { name: section.name, path: `/tools/${section.slug}` }])],
     };
   },
@@ -201,7 +203,7 @@ function ToolDetailPage() {
                 hash="contact"
                 className="inline-flex items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
               >
-                Talk to us
+                 Talk With a Founder
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link

@@ -19,8 +19,10 @@ export const Route = createFileRoute("/privacy")({
           "Our website privacy practices: what we collect, why, how long we keep it, and the choices available to you.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/privacy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/privacy" }],
     scripts: [breadcrumbScript([{ name: "Privacy Policy", path: "/privacy" }])],
   }),
   component: PrivacyPage,
@@ -32,12 +34,12 @@ function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       intro="This policy explains what information Venus AI collects through this website, how we use it, and the choices you have. It applies to this site only, not to information exchanged under a signed engagement agreement."
-      updated="August 21, 2026"
+       updated="September 11, 2026"
       sections={[
         {
           heading: "1. Scope of this policy",
           paragraphs: [
-            "Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\") is a consulting firm advising on intellectual property strategy, data privacy and protection, and AI operations, governance, and deployment. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
+             "Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\") is an AI strategy, implementation, governance, and technology company. This policy describes how we handle information collected through this website, including our contact forms, AI tools, search, and knowledge assistant.",
             "It does not cover information exchanged with us under a signed statement of work or engagement agreement. Client information is governed by the confidentiality terms of that agreement.",
           ],
         },
@@ -82,9 +84,9 @@ function PrivacyPage() {
         {
           heading: "6. AI tools on this site",
           paragraphs: [
-            "Features such as the policy builder, AI governance risk assessment, and knowledge assistant send the text you enter to a third-party AI model provider so it can generate a response. That provider processes your input to return the result.",
+             "Features such as the policy builder, AI program assessment, marketing content review, contract builder, vendor assessment, prompting suite, and knowledge assistant send the text you enter to our AI gateway and an underlying third-party model provider so the requested output can be generated.",
             "Do not enter confidential, privileged, trade secret, or sensitive personal information into these tools. If you have been given access to the internal knowledge base, only upload materials you are authorized to upload.",
-            "Output from these tools is an automated draft for informational purposes. It is not legal advice, and it is not reviewed by a consultant or an attorney unless you engage us to do so.",
+             "Output from these tools is automated and provided for planning or informational purposes. It is not legal advice and is not reviewed by a Venus AI consultant unless we separately agree to that review.",
           ],
         },
         {
@@ -109,13 +111,13 @@ function PrivacyPage() {
         {
           heading: "9. Retention",
           paragraphs: [
-            "We keep website inquiries for as long as needed to respond and to maintain our business and conflicts records, and then delete or archive them. Inputs to the AI tools are retained only as needed to deliver the feature and to diagnose problems. Knowledge base materials are retained until an administrator removes them. Where a longer period is required by law or professional rules, we follow that period.",
+             "We keep website inquiries for as long as needed to respond and maintain appropriate business records. Completed AI Program Assessments and Marketing Content Reviews, including submitted inputs and generated results, are saved for authorized Venus AI review and remain until an administrator deletes them. Other public AI tools currently return results to the browser without saving entries or outputs to a tool-history database. Service providers may retain processing records under their own terms. Knowledge base materials remain until an administrator removes them.",
           ],
         },
         {
           heading: "10. Security",
           paragraphs: [
-            "Access to inquiries and internal materials is restricted to authorized firm personnel, and the underlying database enforces those restrictions at the record level. Site traffic is encrypted in transit. We review access periodically and limit it to what each person needs.",
+             "Access to inquiries, saved tool results, and internal materials is restricted to authorized Venus AI personnel, and the underlying database enforces those restrictions at the record level. Site traffic is encrypted in transit. We review access periodically and limit it to what each person needs.",
             "No website, transmission method, or storage system is perfectly secure, so we cannot guarantee absolute security. Please use the phone number on this site if you need to share something sensitive before an engagement is in place.",
           ],
         },

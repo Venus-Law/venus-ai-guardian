@@ -19,8 +19,10 @@ export const Route = createFileRoute("/terms")({
           "Rules for using the Venus AI website and its AI tools, plus important disclaimers about our consulting services.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/terms" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/terms" }],
     scripts: [breadcrumbScript([{ name: "Terms of Use", path: "/terms" }])],
   }),
   component: TermsPage,
@@ -32,19 +34,19 @@ function TermsPage() {
       eyebrow="Legal"
       title="Terms of Use"
       intro="These terms govern your use of the Venus AI website and the tools available on it. By using the site, you agree to them. If you do not agree, please do not use the site."
-      updated="August 21, 2026"
+       updated="September 11, 2026"
       sections={[
         {
           heading: "1. Acceptance of these terms",
           paragraphs: [
-            "This website is operated by Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\"), a consulting firm providing advisory, governance, deployment-strategy, and technical consulting services in intellectual property, data privacy and protection, and AI operations. We are consultants, not your legal counsel, and we do not provide legal representation through this site. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
+             "This website is operated by Venus AI (\"Venus AI,\" \"we,\" \"us,\" or \"our\"), an AI strategy, implementation, governance, and technology company. We provide consulting and technical services, not legal representation through this site. By accessing or using this site, including any tool or form on it, you agree to these Terms of Use and to our Privacy Policy.",
             "If you are using the site on behalf of an organization, you represent that you are authorized to accept these terms for that organization. If you do not agree, please stop using the site.",
           ],
         },
         {
           heading: "2. Informational purposes only — not legal advice",
           paragraphs: [
-            "Everything on this site — service area pages, representative matters, fee structures, checklists, articles, and every output produced by our AI tools — is general information. It is consulting information only. It is not legal advice or a legal opinion, and it is not a substitute for advice from a licensed attorney who knows the facts of your situation.",
+             "Everything on this site — service pages, illustrative engagements, pricing information, articles, and output produced by our AI tools — is general information. It is not legal advice or a legal opinion, and it is not a substitute for advice from a licensed attorney where legal advice is required.",
             "The law changes and varies by jurisdiction. Content may become out of date, and it may not apply to you. Do not act, or decline to act, based on anything on this site or on our consulting deliverables without confirming the position with counsel licensed in your jurisdiction.",
           ],
         },
@@ -59,7 +61,7 @@ function TermsPage() {
           heading: "4. Scope of our services",
           paragraphs: [
             "We deliver consulting and technical advisory services: program design, governance frameworks, risk assessments, deployment strategy, vendor diligence support, training, and implementation guidance. We do not practice law, appear in proceedings, file registrations on your behalf, or render legal opinions, and nothing on this site is an offer to do so. Where an issue requires a legal determination, we will say so and work alongside your counsel.",
-            "Descriptions of prior matters are anonymized and simplified. Prior results do not guarantee, warrant, or predict a similar outcome in any future matter.",
+             "Engagement scenarios labeled illustrative or representative are hypothetical examples, not claims about named clients or verified results. Any future published client result will be clearly identified and used with permission.",
           ],
         },
         {

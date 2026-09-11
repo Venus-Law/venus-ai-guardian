@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { useAiStream } from "@/lib/use-ai-stream";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 import {
   clausesFor,
   draftDocTypes,
@@ -47,17 +48,19 @@ export const Route = createFileRoute("/drafting-assistant")({
       {
         name: "description",
         content:
-          "Turn an intake brief into a structured first draft of contracts, policies, and governance documents — precedent-based, clause-standard driven, and routed to an attorney for review.",
+           "Turn an intake brief into a structured first draft of contracts, policies, and governance documents for qualified human review.",
       },
       { property: "og:title", content: "Contract Builder | Venus AI" },
       {
         property: "og:description",
         content:
-          "Capture the intake brief, pick a precedent baseline, assemble pre-approved clause positions, and get a risk-flagged first draft for attorney review.",
+           "Capture the intake brief, choose a baseline, assemble clause positions, and get a risk-flagged first draft for qualified review.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/drafting-assistant" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/drafting-assistant" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/tools" },
@@ -173,7 +176,7 @@ function DraftingAssistantPage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Capture the matter facts, select a vetted precedent baseline, and assemble
               pre-approved clause positions. Every draft comes back risk-flagged and routed to an
-              attorney for review and finalization — a starting point, not a finished product.
+               qualified reviewers before use — a starting point, not a finished product.
             </p>
           </div>
         </div>
@@ -207,6 +210,7 @@ function DraftingAssistantPage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:px-8">
+           <div className="lg:col-span-2"><ToolPrivacyNotice stored={false} /></div>
           <div className="space-y-6 rounded-lg border border-border bg-card p-6">
             {step === 1 && (
               <>
@@ -407,7 +411,7 @@ function DraftingAssistantPage() {
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
                     Include the clause positions this document needs. Switch any clause to the
-                    firm's fallback position where the counterparty has pushed back.
+                     approved fallback position where the counterparty has pushed back.
                   </p>
                 </div>
                 <div className="space-y-3">
@@ -506,7 +510,7 @@ function DraftingAssistantPage() {
                 <ScrollText className="h-10 w-10 text-muted-foreground/40" />
                 <p className="mt-4 max-w-sm text-sm text-muted-foreground">
                   Your first draft will appear here with risk notes inline, a defined-term and
-                  cross-reference check, and a routing summary for the reviewing attorney.
+                   cross-reference check, and a routing summary for the qualified reviewer.
                 </p>
               </div>
             )}
@@ -539,8 +543,8 @@ function DraftingAssistantPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm leading-relaxed text-muted-foreground">
             Venus AI LLC provides consulting and technical
-            advisory services. Drafts produced here are AI-assisted starting points for attorney
-            review and finalization — they are not finished documents and are not legal advice.
+             advisory services. Drafts produced here are AI-assisted starting points for qualified
+             human review and finalization — they are not finished documents and are not legal advice.
           </p>
         </div>
       </section>

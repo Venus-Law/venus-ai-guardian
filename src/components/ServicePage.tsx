@@ -36,14 +36,14 @@ export function ServicePage({ content }: { content: ServiceContent }) {
                 href="#inquiry"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Talk With Venus
+                Talk With a Founder
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                Start the free assessment
+                Take the AI Assessment
               </a>
             </div>
           </div>
@@ -142,7 +142,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             requires formal legal advice or representation, legal services are provided separately by qualified legal
             counsel.{" "}
             <a href="#inquiry" className="font-medium text-primary underline underline-offset-4">
-              Start a conversation
+               Talk with a founder
             </a>
             .
           </p>
@@ -167,8 +167,8 @@ export function ServicePage({ content }: { content: ServiceContent }) {
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
-            This assessment produces general information for planning purposes and is not legal advice. Nothing you
-            enter creates a consultant-client relationship.
+             Your answers and generated report are sent to our AI provider and saved for authorized Venus AI review.
+             Do not submit confidential or sensitive information. See our Privacy Policy for details.
           </p>
         </div>
       </section>
@@ -235,8 +235,10 @@ export function serviceHead(content: ServiceContent) {
       { property: "og:title", content: content.metaTitle },
       { property: "og:description", content: content.metaDescription },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: `https://venusaipros.com/services/${content.slug}` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: `https://venusaipros.com/services/${content.slug}` }],
     scripts: [
       breadcrumbScript([
         { name: "Services", path: "/services" },

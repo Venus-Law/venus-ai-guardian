@@ -1,10 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PracticeAreaPage, practiceAreaHead } from "@/components/PracticeAreaPage";
-import { practiceAreaBySlug } from "@/lib/practice-areas";
-
-const content = practiceAreaBySlug["/intellectual-property"];
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/intellectual-property")({
-  head: () => practiceAreaHead(content),
-  component: () => <PracticeAreaPage content={content} />,
+  beforeLoad: () => {
+    throw redirect({ to: "/services/strategy" });
+  },
+  component: () => null,
 });

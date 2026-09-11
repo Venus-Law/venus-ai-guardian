@@ -25,7 +25,7 @@ const firmLinks = [
   { label: "How We Help", to: "/matters" as const },
   { label: "Pricing", to: "/fees" as const },
   { label: "Insights", to: "/insights" as const },
-  { label: "Data Privacy", to: "/data-privacy" as const },
+  { label: "Connect an AI Assistant", to: "/connect" as const },
 ];
 
 const navGroups = [
@@ -107,7 +107,7 @@ export function Header() {
             hash="contact"
             className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
           >
-            Contact
+            Talk With a Founder
           </Link>
           <Link
             to="/portal"
@@ -127,7 +127,7 @@ export function Header() {
             to="/" hash="contact"
             className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-foreground/90"
           >
-            Talk With Venus
+            Talk With a Founder
           </Link>
         </nav>
 
@@ -183,7 +183,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="text-base font-medium text-primary-foreground/80"
             >
-              Contact
+              Talk With a Founder
             </Link>
 
             <Link
@@ -191,7 +191,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
             >
-              Talk With Venus
+              Talk With a Founder
             </Link>
           </nav>
         </div>

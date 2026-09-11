@@ -1,21 +1,21 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { practiceAreaPages } from "@/lib/practice-areas";
+import { servicePages } from "@/lib/services";
 
 export default defineTool({
-  name: "get_practice_area",
-  title: "Get service area details",
+  name: "get_capability",
+  title: "Get capability details",
   description:
-    "Get Venus AI practice-area content (services, outcomes, process, and FAQs). Omit the slug to list all service areas.",
+    "Get Venus AI capability details, including services, outcomes, process, and FAQs. Omit the slug to list all capabilities.",
   inputSchema: {
     slug: z
-      .enum(["/intellectual-property", "/data-privacy", "/ai-governance"])
+      .enum(["strategy", "implementation", "governance", "tools"])
       .optional()
-      .describe("Practice area route slug. Omit to return all service areas."),
+      .describe("Capability slug. Omit to return all capabilities."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ slug }) => {
-    const rows = practiceAreaPages
+    const rows = servicePages
       .filter((p) => !slug || p.slug === slug)
       .map((p) => ({
         slug: p.slug,
@@ -29,7 +29,7 @@ export default defineTool({
       }));
     return {
       content: [{ type: "text", text: JSON.stringify(rows, null, 2) }],
-      structuredContent: { count: rows.length, practiceAreas: rows },
+      structuredContent: { count: rows.length, capabilities: rows },
     };
   },
 });

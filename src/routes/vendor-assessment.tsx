@@ -18,6 +18,7 @@ import {
   type VendorAnswers,
 } from "@/lib/vendor-assessment";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 
 export const Route = createFileRoute("/vendor-assessment")({
   head: () => ({
@@ -35,8 +36,10 @@ export const Route = createFileRoute("/vendor-assessment")({
           "Score an AI vendor across data, IP, liability, performance, compliance, and governance — get a risk scorecard, top priority, and contract requirements.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/vendor-assessment" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/vendor-assessment" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },
@@ -127,6 +130,7 @@ function VendorAssessmentPage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+           <div className="mb-6"><ToolPrivacyNotice stored={false} /></div>
           <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
             {isProfileStep && (
               <div className="space-y-6">
@@ -364,8 +368,8 @@ function VendorAssessmentPage() {
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">
-            This assessment produces general information for planning purposes and is not legal
-            advice. Nothing you enter creates a consultant-client relationship.
+             This assessment produces general information for planning purposes and is not legal advice. Submitting it
+             does not create a consulting engagement.
           </p>
         </div>
       </section>

@@ -13,17 +13,19 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Four ways we work with you: AI implementation, legal tech and tools, governance programs, and executive strategy advisory.",
+           "AI strategy, implementation, governance, and intelligent systems that move organizations from experimentation to measurable execution.",
       },
       { property: "og:title", content: "Services | Venus AI" },
       {
         property: "og:description",
         content:
-          "Implementation, legal tech and tools, governance, and strategy — practical AI consulting for teams that need results and guardrails.",
+           "Strategy, implementation, governance, and intelligent systems for teams that need working AI and responsible scale.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/services" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/services" }],
     scripts: [breadcrumbScript([{ name: "Services", path: "/services" }])],
   }),
   component: ServicesIndexPage,
@@ -42,8 +44,8 @@ function ServicesIndexPage() {
               Four ways we help you use AI well.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Start wherever you are. Most clients begin with a strategy conversation or a single implementation
-              pilot, then add governance as the program grows.
+               Start wherever you are. We identify the opportunity, build and implement the system, govern it, and
+               improve it as the business scales.
             </p>
           </div>
         </div>

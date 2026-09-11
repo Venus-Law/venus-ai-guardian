@@ -9,6 +9,7 @@ import { MarkdownView } from "@/components/MarkdownView";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 
 export const Route = createFileRoute("/knowledge")({
   head: () => ({
@@ -26,8 +27,10 @@ export const Route = createFileRoute("/knowledge")({
           "A Q&A assistant grounded in Venus AI's own pages and materials, with citations on every answer.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/knowledge" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/knowledge" }],
     scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Knowledge Assistant", path: "/knowledge" }])],
   }),
   component: KnowledgePage,
@@ -139,6 +142,7 @@ function KnowledgePage() {
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+           <div className="mb-6"><ToolPrivacyNotice stored={false} /></div>
           {turns.length === 0 && !isStreaming && (
             <div className="mb-8 grid gap-3 sm:grid-cols-2">
               {suggestions.map((item) => (

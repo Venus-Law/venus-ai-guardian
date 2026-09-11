@@ -17,6 +17,7 @@ import {
 } from "@/lib/prompting-suite";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 import { cn } from "@/lib/utils";
+import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 
 export const Route = createFileRoute("/prompting-suite")({
   head: () => ({
@@ -25,17 +26,19 @@ export const Route = createFileRoute("/prompting-suite")({
       {
         name: "description",
         content:
-          "Interactive AI tools for contract analysis, risk scoring, and drafting — plus a use case library of 65+ real-world legal prompts and a precision prompting guide.",
+           "Interactive AI tools for contract analysis, risk scoring, business development, and drafting, plus a practical prompting guide.",
       },
       { property: "og:title", content: "AI Use Case & Prompting Suite | Venus AI" },
       {
         property: "og:description",
         content:
-          "Interactive AI tools for contract analysis, risk scoring, and drafting — plus a use case library of real-world legal prompts and a precision prompting guide.",
+           "Interactive tools for analysis, risk scoring, business development, and drafting, plus practical prompt patterns.",
       },
       { property: "og:type", content: "website" },
+       { property: "og:url", content: "https://venusaipros.com/prompting-suite" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/prompting-suite" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },
@@ -90,8 +93,8 @@ function PromptingSuitePage() {
                 AI Use Case & Prompting Suite
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-                Seven working tools, a library of real-world legal prompts, and the five principles of precision
-                prompting — all in one place.
+                 Working tools, reusable prompt patterns, and practical guidance for structured AI analysis — all in
+                 one place.
               </p>
             </div>
             <nav aria-label="Suite sections" className="flex rounded-md border border-primary-foreground/20 p-1">
@@ -119,6 +122,7 @@ function PromptingSuitePage() {
 
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+           <div className="mb-8"><ToolPrivacyNotice stored={false} /></div>
           {activeTab === "tools" && (
             <div className="grid gap-8 lg:grid-cols-[240px_1fr_200px]">
               <aside className="lg:border-r lg:border-border lg:pr-6">
@@ -398,7 +402,7 @@ function UseCaseLibrary({ onUsePrompt }: { onUsePrompt: (prompt: string) => void
       <div className="border-b border-border pb-5">
         <h2 className="font-display text-2xl font-semibold text-foreground">Use Case Library</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          65+ real-world prompts from in-house legal teams · Source: The L Suite
+           Reusable prompt patterns for structured business, governance, and contract workflows
         </p>
       </div>
 
@@ -580,7 +584,7 @@ function PromptGuide() {
         <div className="border-b border-border p-6">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Risk & governance</p>
           <h3 className="mt-1 font-display text-lg font-semibold text-card-foreground">
-            Guardrails for Responsible AI Use in Legal
+             Guardrails for Responsible AI Use
           </h3>
         </div>
         {PROMPT_GUARDRAILS.map((guardrail, index) => (

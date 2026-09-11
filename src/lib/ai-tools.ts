@@ -231,7 +231,7 @@ export const legalDevNotifier = {
     {
       title: "Matter-level alerts",
       description:
-        "Flags developments that touch open client matters so the responsible attorney can assess exposure in days, not quarters.",
+        "Flags developments that touch open client matters so the responsible reviewer can assess exposure in days, not quarters.",
     },
     {
       title: "Audit-ready log",
@@ -285,7 +285,7 @@ export const marketingContentReviewer = {
     {
       title: "Attorney sign-off capture",
       description:
-        "Routes flagged copy to the responsible attorney and records approval before any asset ships.",
+        "Routes flagged copy to the responsible reviewer and records approval before any asset ships.",
     },
   ] satisfies MCRCheck[],
 };
@@ -296,13 +296,13 @@ export type PromptingSuiteArea = {
 };
 
 export const promptingSuite = {
-  name: "AI Use Case & Prompting Suite",
+  name: "AI Workflow & Prompting Suite",
   summary:
-    "A practice-area prompting and use-case suite for in-house attorneys — ready-to-run prompts and workflows tuned to intellectual property, data privacy, and AI governance work, so legal teams get useful first drafts out of their existing AI assistants without starting from a blank page.",
+    "A workflow and use-case suite for business, product, operations, and governance teams — ready-to-run prompts and workflows tuned to intellectual property, data privacy, and AI governance work, so teams get useful first drafts out of their existing AI assistants without starting from a blank page.",
   href: "/prompting-suite",
   areas: [
     {
-      title: "Intellectual property",
+      title: "Product and content rights",
       description:
         "Prompt sets for clearance searches, infringement triage, and licensing-risk review — scoped to trademarks, copyrights, and trade secrets.",
     },
@@ -322,12 +322,12 @@ export const promptingSuite = {
         "Redline-first prompts that compare vendor paper to fallback positions and flag non-standard IP, indemnity, and data-processing language.",
     },
     {
-      title: "Legal research & drafting",
+      title: "Research and structured drafting",
       description:
         "Structured research and issue-spotting prompts with citation-verification guardrails built into the workflow.",
     },
     {
-      title: "Practice operations",
+      title: "Business operations",
       description:
         "Intake, triage, and status-update prompts that keep matter context inside your controlled environment.",
     },
@@ -342,14 +342,14 @@ export type ThoughtLeadershipStage = {
 export const thoughtLeadershipWorkflow = {
   name: "Thought Leadership Workflow",
   summary:
-    "An end-to-end workflow that turns the firm's legal work and analysis into cleared thought-leadership content — blog posts, social threads, and practice-area briefs — drafted, risk-screened, and routed for attorney sign-off before anything publishes, so the firm builds authority without exposing client confidences or leaking privileged analysis.",
+    "An end-to-end workflow that turns the team's operational work and analysis into cleared thought-leadership content — blog posts, social threads, and operator briefs — drafted, risk-screened, and routed for qualified review before anything publishes, so the firm builds authority without exposing client confidences or leaking privileged analysis.",
   href: "https://app.notion.com/p/New-social-post-3bf4b2cc6d6e808bab07c4bdb022a20c?source=copy_link",
 
   stages: [
     {
       title: "Topic intake",
       description:
-        "Captures practice-area developments, matter lessons, and internal analysis, and proposes them as thought-leadership topics with an audience and angle.",
+        "Captures market and regulatory developments, matter lessons, and internal analysis, and proposes them as thought-leadership topics with an audience and angle.",
     },
     {
       title: "Conflict & confidentiality screen",
@@ -369,12 +369,12 @@ export const thoughtLeadershipWorkflow = {
     {
       title: "Attorney sign-off",
       description:
-        "Routes the cleared draft to the responsible attorney for approval, and records sign-off with a timestamp before publication.",
+        "Routes the cleared draft to the responsible reviewer for approval, and records sign-off with a timestamp before publication.",
     },
     {
       title: "Publish & distribute",
       description:
-        "Publishes to the blog and syndicates approved excerpts to social channels on a schedule, with each post traceable to its reviewing attorney.",
+        "Publishes to the blog and syndicates approved excerpts to social channels on a schedule, with each post traceable to its reviewer.",
     },
   ] satisfies ThoughtLeadershipStage[],
 };
@@ -462,7 +462,7 @@ export const ndaRiskAnalyzer = {
     {
       title: "Attorney sign-off capture",
       description:
-        "Routes flagged terms to the responsible attorney and records approval before the NDA is countersigned.",
+        "Routes flagged terms to the responsible reviewer and records approval before the NDA is countersigned.",
     },
   ] satisfies NdaCheck[],
 };
@@ -473,15 +473,15 @@ export type RoiMetric = {
 };
 
 export const roiTool = {
-  name: "Legal ROI Calculator",
+  name: "AI Transformation ROI Model",
   summary:
-    "A return-on-investment tool that quantifies what structured legal work is actually worth — translating in-house cycle times, outside-counsel spend, and avoided incidents into a defensible ROI number so legal leaders can justify budgets and show where process change pays off.",
+    "A return-on-investment tool that quantifies what structured AI and process improvement is actually worth — translating in-house cycle times, external service spend, and avoided incidents into a defensible ROI number so leaders can justify investment and show where process change pays off.",
   href: "https://selfsufficiemcycalc.netlify.app/",
   metrics: [
     {
       title: "Spend baseline",
       description:
-        "Pulls outside-counsel spend, tooling costs, and internal headcount into a single baseline so comparisons start from real numbers, not anecdotes.",
+        "Pulls external service spend, tooling costs, and internal headcount into a single baseline so comparisons start from real numbers, not anecdotes.",
     },
     {
       title: "Cycle-time impact",
@@ -491,7 +491,7 @@ export const roiTool = {
     {
       title: "Avoided-cost modeling",
       description:
-        "Estimates the value of incidents, regulatory exposure, and contract leakage avoided through earlier intervention — the ROI piece legal teams struggle most to quantify.",
+        "Estimates the value of incidents, regulatory exposure, and contract leakage avoided through earlier intervention — the ROI piece teams struggle most to quantify.",
     },
     {
       title: "Benchmark comparison",
@@ -519,7 +519,7 @@ export type DraftingStep = {
 export const legalDraftingAssistant = {
   name: "Contract Builder",
   summary:
-    "An AI-assisted drafting assistant that turns an intake brief into a structured first draft of contracts, policies, and governance documents — pulling from the firm's precedent library, applying the right clause standards, and routing every draft to an attorney for review and finalization so the output is a defensible starting point, not a finished product.",
+    "An AI-assisted drafting assistant that turns an intake brief into a structured first draft of contracts, policies, and governance documents — pulling from an approved precedent library, applying the right clause standards, and routing every draft to a qualified reviewer for validation and finalization so the output is a defensible starting point, not a finished product.",
   href: "/drafting-assistant",
   steps: [
     {
@@ -540,7 +540,7 @@ export const legalDraftingAssistant = {
     {
       title: "Risk-flag insertion",
       description:
-        "Marks generated clauses with risk notes and open questions so the reviewing attorney knows exactly where judgment is required before any term is finalized.",
+        "Marks generated clauses with risk notes and open questions so the reviewer knows exactly where judgment is required before any term is finalized.",
     },
     {
       title: "Consistency & defined-term check",
@@ -550,7 +550,7 @@ export const legalDraftingAssistant = {
     {
       title: "Attorney review routing",
       description:
-        "Routes the flagged draft to the responsible attorney with the intake brief attached, records edits and sign-off, and locks the final version before it leaves the firm.",
+        "Routes the flagged draft to the responsible reviewer with the intake brief attached, records edits and sign-off, and locks the final version before it is used.",
     },
   ] satisfies DraftingStep[],
 };
@@ -651,7 +651,7 @@ export type AssessmentDimension = {
 export const aiProgramAssessment = {
   name: "AI Program Needs Assessment",
   summary:
-    "A guided questionnaire that benchmarks an in-house legal team's current AI maturity across adoption, governance, and risk — surfacing gaps, prioritizing investments, and producing a board-ready findings report that turns 'we should do something with AI' into a staged, funded plan with clear owners.",
+    "A guided questionnaire that benchmarks an organization's AI maturity across adoption, governance, and risk — surfacing gaps, prioritizing investments, and producing a leadership-ready findings report that turns 'we should do something with AI' into a staged, funded plan with clear owners.",
   href: "",
   dimensions: [
     {

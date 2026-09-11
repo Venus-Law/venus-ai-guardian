@@ -52,7 +52,6 @@ export const Route = createFileRoute("/fees")({
 });
 
 const primaryStructures = feeStructures.filter((structure) => structure.primary);
-const additionalStructures = feeStructures.filter((structure) => !structure.primary);
 
 function FeesPage() {
   return (
@@ -99,6 +98,10 @@ function FeesPage() {
                   {structure.name}
                 </h2>
                 <p className="mt-2 text-sm font-medium text-primary">{structure.tagline}</p>
+                 <div className="mt-5 border-y border-border py-3">
+                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Investment</p>
+                   <p className="mt-1 font-display text-base font-semibold text-foreground">Quoted after scope</p>
+                 </div>
 
                 <dl className="mt-6 space-y-4 text-sm leading-relaxed">
                   <div>
@@ -131,33 +134,7 @@ function FeesPage() {
             ))}
           </div>
 
-          <div className="mt-20">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-              Additional structures
-            </h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-              For situations where the scope is genuinely uncertain or the work is continuous, we
-              also use these.
-            </p>
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              {additionalStructures.map((structure) => (
-                <article
-                  key={structure.slug}
-                  className="flex flex-col rounded-lg border border-border bg-card p-6"
-                >
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-                    {structure.name}
-                  </h3>
-                  <p className="mt-2 text-sm font-medium text-primary">{structure.tagline}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {structure.howItWorks}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+           <p className="mt-12 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             These structures describe how we price work; they are not a fee schedule or an offer of
             engagement. Every engagement is quoted individually in a written statement of work after
             a scoping conversation, and third-party costs are passed through at cost.
@@ -188,14 +165,14 @@ function FeesPage() {
               to="/matters"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-              See how we help
+               See illustrative engagements
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/services"
+               to="/risk-assessment"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-              Explore our capabilities
+               Take the AI Assessment
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

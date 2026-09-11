@@ -17,13 +17,13 @@ export const Route = createFileRoute("/search")({
       {
         name: "description",
         content:
-          "Search Venus AI tools, policy generators, service areas, representative matters, and fee structures from one place.",
+           "Search Venus AI services, tools, illustrative engagements, insights, and pricing from one place.",
       },
       { property: "og:title", content: "Search | Venus AI" },
       {
         property: "og:description",
         content:
-          "Find the right Venus AI tool, service area, matter, or fee structure in a single search.",
+           "Find the right Venus AI service, tool, illustrative engagement, insight, or pricing model.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://venusaipros.com/search" },
@@ -68,7 +68,7 @@ function SearchPage() {
               Search Venus AI
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Tools, policy generators, service areas, representative matters, and fee structures — all searchable
+               Services, tools, illustrative engagements, insights, and pricing — all searchable
               from here.
             </p>
 
@@ -89,7 +89,7 @@ function SearchPage() {
                   type="search"
                   value={value}
                   onChange={(event) => setValue(event.target.value)}
-                  placeholder="Try “NDA”, “ISO 42001”, or “capped fee”"
+                   placeholder="Try “implementation”, “governance”, or “assessment”"
                   className="w-full rounded-md border border-input bg-background py-3 pl-9 pr-3 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
