@@ -293,7 +293,8 @@ function VenusShieldPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/team"
+                  to="/"
+                  hash="contact"
                   className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
                 >
                   Talk With Us About Venus Shield
