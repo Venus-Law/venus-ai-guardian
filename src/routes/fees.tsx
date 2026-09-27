@@ -172,7 +172,7 @@ function FeesPage() {
                to="/risk-assessment"
               className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
             >
-               Take the AI Assessment
+               Take the AI Risk Assessment
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

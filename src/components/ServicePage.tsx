@@ -43,7 +43,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
                 href="#assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                Take the AI Assessment
+                Take the AI Risk Assessment
               </a>
             </div>
           </div>

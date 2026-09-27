@@ -194,7 +194,7 @@ function Index() {
                  to="/risk-assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/10"
               >
-                 Take the AI Assessment
+                 Take the AI Risk Assessment
               </Link>
             </div>
           </div>
@@ -456,7 +456,7 @@ function Index() {
                 to="/risk-assessment"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                 Take the AI Assessment
+                 Take the AI Risk Assessment
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

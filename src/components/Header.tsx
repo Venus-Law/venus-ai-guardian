@@ -9,10 +9,16 @@ const serviceLinks = [
   { label: "AI Implementation", to: "/services/implementation" as const },
   { label: "AI Governance", to: "/services/governance" as const },
   { label: "AI Tools & Solutions", to: "/services/tools" as const },
+  { label: "Venus Shield (Alpha)", to: "/venus-shield" as const },
+];
+
+const industryLinks = [
+  { label: "All industries", to: "/industries" as const },
+  { label: "Financial Services", to: "/industries/financial-services" as const },
+  { label: "Healthcare", to: "/industries/healthcare" as const },
 ];
 
 const aiToolsLinks = [
-  { label: "Venus Shield (Alpha)", to: "/shield" as const },
   { label: "Tool Directory", to: "/tools" as const },
   { label: "Contract Builder", to: "/drafting-assistant" as const },
   { label: "Policy Builder", to: "/policy-generator" as const },
@@ -31,6 +37,7 @@ const firmLinks = [
 
 const navGroups = [
   { label: "Capabilities", links: serviceLinks },
+  { label: "Industries", links: industryLinks },
   { label: "AI Tools", links: aiToolsLinks },
   { label: "About Us", links: firmLinks },
 ];
