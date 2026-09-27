@@ -52,6 +52,8 @@ import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
+import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
+import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
@@ -292,6 +294,16 @@ const ApiVendorReportRoute = ApiVendorReportRouteImport.update({
   path: '/api/vendor-report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
+  id: '/industries/$slug',
+  path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/insights/',
   path: '/insights/',
@@ -429,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/services/governance': typeof ServicesGovernanceRoute
   '/services/implementation': typeof ServicesImplementationRoute
@@ -436,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -491,6 +505,7 @@ export interface FileRoutesByTo {
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/services/governance': typeof ServicesGovernanceRoute
   '/services/implementation': typeof ServicesImplementationRoute
@@ -498,6 +513,7 @@ export interface FileRoutesByTo {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries': typeof IndustriesIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/matters': typeof MattersIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -555,6 +571,7 @@ export interface FileRoutesById {
   '/api/prompting-suite': typeof ApiPromptingSuiteRoute
   '/api/risk-report': typeof ApiRiskReportRoute
   '/api/vendor-report': typeof ApiVendorReportRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/matters/$slug': typeof MattersSlugRoute
   '/services/governance': typeof ServicesGovernanceRoute
   '/services/implementation': typeof ServicesImplementationRoute
@@ -562,6 +579,7 @@ export interface FileRoutesById {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -619,6 +637,7 @@ export interface FileRouteTypes {
     | '/api/prompting-suite'
     | '/api/risk-report'
     | '/api/vendor-report'
+    | '/industries/$slug'
     | '/matters/$slug'
     | '/services/governance'
     | '/services/implementation'
@@ -626,6 +645,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/industries/'
     | '/insights/'
     | '/matters/'
     | '/services/'
@@ -681,6 +701,7 @@ export interface FileRouteTypes {
     | '/api/prompting-suite'
     | '/api/risk-report'
     | '/api/vendor-report'
+    | '/industries/$slug'
     | '/matters/$slug'
     | '/services/governance'
     | '/services/implementation'
@@ -688,6 +709,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/industries'
     | '/insights'
     | '/matters'
     | '/services'
@@ -744,6 +766,7 @@ export interface FileRouteTypes {
     | '/api/prompting-suite'
     | '/api/risk-report'
     | '/api/vendor-report'
+    | '/industries/$slug'
     | '/matters/$slug'
     | '/services/governance'
     | '/services/implementation'
@@ -751,6 +774,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/industries/'
     | '/insights/'
     | '/matters/'
     | '/services/'
@@ -799,6 +823,7 @@ export interface RootRouteChildren {
   ApiPromptingSuiteRoute: typeof ApiPromptingSuiteRoute
   ApiRiskReportRoute: typeof ApiRiskReportRoute
   ApiVendorReportRoute: typeof ApiVendorReportRoute
+  IndustriesSlugRoute: typeof IndustriesSlugRoute
   MattersSlugRoute: typeof MattersSlugRoute
   ServicesGovernanceRoute: typeof ServicesGovernanceRoute
   ServicesImplementationRoute: typeof ServicesImplementationRoute
@@ -806,6 +831,7 @@ export interface RootRouteChildren {
   ServicesStrategyRoute: typeof ServicesStrategyRoute
   ServicesToolsRoute: typeof ServicesToolsRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -1120,6 +1146,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVendorReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/$slug': {
+      id: '/industries/$slug'
+      path: '/industries/$slug'
+      fullPath: '/industries/$slug'
+      preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -1317,6 +1357,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPromptingSuiteRoute: ApiPromptingSuiteRoute,
   ApiRiskReportRoute: ApiRiskReportRoute,
   ApiVendorReportRoute: ApiVendorReportRoute,
+  IndustriesSlugRoute: IndustriesSlugRoute,
   MattersSlugRoute: MattersSlugRoute,
   ServicesGovernanceRoute: ServicesGovernanceRoute,
   ServicesImplementationRoute: ServicesImplementationRoute,
@@ -1324,6 +1365,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesStrategyRoute: ServicesStrategyRoute,
   ServicesToolsRoute: ServicesToolsRoute,
   ToolsSlugRoute: ToolsSlugRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   MattersIndexRoute: MattersIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
