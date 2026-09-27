@@ -84,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-       { title: "Venus AI | Strategy, Implementation & Governance" },
+       { title: "Venus AI | AI Governance & Implementation for Regulated Industries" },
       {
         name: "description",
         content:
-           "Venus AI turns AI experimentation into working systems through strategy, implementation, governance, and proprietary tools.",
+           "AI governance, strategy, implementation, and autonomous-agent controls for highly regulated industries.",
       },
       { name: "author", content: "Venus AI LLC" },
       { property: "og:site_name", content: "Venus AI" },
@@ -124,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Venus AI LLC",
           alternateName: "Venus AI",
           description:
-             "Founder-led AI transformation company delivering strategy, implementation, governance, intelligent systems, and proprietary tools.",
+             "AI governance, strategy, implementation, and autonomous-agent controls for highly regulated industries.",
           url: "https://venusaipros.com",
           telephone: "+1-224-830-3120",
           email: "info@venusaipros.com",
@@ -143,7 +143,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
              "AI Strategy",
              "AI Implementation",
             "Artificial Intelligence Governance",
-             "Intelligent Systems",
+            "AI Risk Management",
+            "Responsible AI",
+            "AI Agent Governance",
+            "Human Oversight of AI",
           ],
           sameAs: [],
         }),

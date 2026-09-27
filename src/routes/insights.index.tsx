@@ -10,7 +10,7 @@ const title = "Venus Intelligence | Insights from Venus AI";
 const description =
   "Practical guidance on AI strategy, implementation, and governance from Venus AI — checklists, guides, and frameworks for leaders adopting AI.";
 
-export const Route = createFileRoute("/insights")({
+export const Route = createFileRoute("/insights/")({
   head: () => ({
     meta: [
       { title },
