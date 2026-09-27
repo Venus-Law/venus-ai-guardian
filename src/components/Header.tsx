@@ -12,6 +12,7 @@ const serviceLinks = [
 ];
 
 const aiToolsLinks = [
+  { label: "Venus Shield (Alpha)", to: "/shield" as const },
   { label: "Tool Directory", to: "/tools" as const },
   { label: "Contract Builder", to: "/drafting-assistant" as const },
   { label: "Policy Builder", to: "/policy-generator" as const },

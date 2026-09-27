@@ -30,6 +30,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ShieldRouteImport } from './routes/shield'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorAssessmentRouteImport } from './routes/vendor-assessment'
@@ -171,6 +172,11 @@ const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShieldRoute = ShieldRouteImport.update({
+  id: '/shield',
+  path: '/shield',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -395,6 +401,7 @@ export interface FileRoutesByFullPath {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -455,6 +462,7 @@ export interface FileRoutesByTo {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
+  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -579,6 +588,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -639,6 +649,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -700,6 +711,7 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
+    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -762,6 +774,7 @@ export interface RootRouteChildren {
   PromptingSuiteRoute: typeof PromptingSuiteRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
+  ShieldRoute: typeof ShieldRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   VendorAssessmentRoute: typeof VendorAssessmentRoute
@@ -938,6 +951,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shield': {
+      id: '/shield'
+      path: '/shield'
+      fullPath: '/shield'
+      preLoaderRoute: typeof ShieldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -1263,6 +1283,7 @@ const rootRouteChildren: RootRouteChildren = {
   PromptingSuiteRoute: PromptingSuiteRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
+  ShieldRoute: ShieldRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   VendorAssessmentRoute: VendorAssessmentRoute,
