@@ -1,0 +1,323 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound } from "lucide-react";
+
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { breadcrumbScript } from "@/lib/breadcrumbs";
+
+const title = "AI Agent Governance & Runtime Controls | Venus Shield";
+const description =
+  "Venus Shield is preparing to enter alpha testing as an AI governance and control layer designed to evaluate permissions, risk, context, and human approval before autonomous AI actions occur.";
+
+export const Route = createFileRoute("/venus-shield")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://venusaipros.com/venus-shield" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/venus-shield" }],
+    scripts: [
+      breadcrumbScript([{ name: "Venus Shield", path: "/venus-shield" }]),
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Venus Shield",
+          applicationCategory: "BusinessApplication",
+          description:
+            "An AI agent governance and control layer preparing to enter alpha testing, designed to evaluate risk, permissions, context, and organizational policy before autonomous AI actions are executed.",
+          url: "https://venusaipros.com/venus-shield",
+          publisher: { "@id": "https://venusaipros.com/#organization" },
+        }),
+      },
+    ],
+  }),
+  component: VenusShieldPage,
+});
+
+const factors = [
+  "Identity",
+  "Permissions",
+  "Requested action",
+  "Risk level",
+  "Potential impact",
+  "Context",
+  "Organizational policy",
+  "User authorization",
+  "Human approval requirements",
+];
+
+const decisions = [
+  { icon: CheckCircle2, label: "Allow" },
+  { icon: KeyRound, label: "Verify" },
+  { icon: AlertTriangle, label: "Escalate" },
+  { icon: UserCheck, label: "Require human approval" },
+  { icon: Ban, label: "Block" },
+  { icon: ClipboardList, label: "Log for review" },
+];
+
+const alphaFocus = [
+  "AI agent permissions",
+  "Action-level risk evaluation",
+  "Human approval workflows",
+  "Escalation rules",
+  "Organizational policy enforcement",
+  "Auditability",
+  "Control decisions",
+  "Agent-to-system interactions",
+];
+
+function FlowStep({ icon: Icon, label, sub, highlight }: { icon: typeof Bot; label: string; sub: string; highlight?: boolean }) {
+  return (
+    <div
+      className={`flex flex-1 flex-col items-center rounded-xl border p-6 text-center ${
+        highlight ? "border-gold bg-primary text-primary-foreground" : "border-border bg-card text-card-foreground"
+      }`}
+    >
+      <Icon className={`h-7 w-7 ${highlight ? "text-gold" : "text-primary"}`} />
+      <p className="mt-3 font-display text-base font-semibold">{label}</p>
+      <p className={`mt-1 text-xs ${highlight ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{sub}</p>
+    </div>
+  );
+}
+
+function Arrow() {
+  return <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 rotate-90 self-center text-gold md:rotate-0" />;
+}
+
+function VenusShieldPage() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <section className="bg-primary pt-16">
+        <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+              Preparing for Alpha Testing
+            </span>
+            <p className="mt-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
+              Venus Shield
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-primary-foreground sm:text-6xl">
+              Control Before Action
+            </h1>
+            <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl">
+              Governance for AI agents before autonomous actions reach the real world.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <a
+                href="#alpha"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
+              >
+                Become an Alpha Partner
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+              >
+                See how it is designed to work
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <div>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Just because an AI agent can take an action does not mean it should.
+            </h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>AI agents are evolving from systems that answer questions into systems that can take actions.</p>
+            <p>
+              They can communicate, access data, modify systems, trigger workflows, initiate transactions, and
+              interact with other software. That creates a new governance problem.
+            </p>
+            <p className="text-foreground">
+              Venus Shield is designed to create a governance and control layer between AI intent and real-world
+              execution.
+            </p>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h3 className="font-display text-xl font-semibold text-foreground">
+            Before an action executes, Shield is designed to evaluate:
+          </h3>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {factors.map((f) => (
+              <li key={f} className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium text-foreground">
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="border-y border-border bg-secondary/50 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">How it works</p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            A decision point between the agent and the system.
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            A simplified view of the control model we are validating in alpha. The architecture will evolve with
+            what we learn from real workflows.
+          </p>
+
+          <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-stretch">
+            <FlowStep icon={Bot} label="AI Agent" sub="Requests an action" />
+            <Arrow />
+            <FlowStep icon={ShieldCheck} label="Venus Shield" sub="Evaluates permissions, context, policy, risk" highlight />
+            <Arrow />
+            <FlowStep icon={ClipboardList} label="Decision" sub="Applies the organization's rules" />
+            <Arrow />
+            <FlowStep icon={UserCheck} label="System or human review" sub="Action proceeds, waits, or stops" />
+          </div>
+
+          <h3 className="mt-14 font-display text-lg font-semibold text-foreground">Possible decision outcomes</h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {decisions.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4">
+                <Icon className="h-5 w-5 text-primary" />
+                <span className="font-medium text-card-foreground">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">A simple example</p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Same agent. Different actions. Different controls.
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-border bg-card p-8">
+              <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">Request 1</p>
+              <p className="mt-3 font-display text-2xl font-semibold text-card-foreground">A routine $500 transaction</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                Within the organization's established permissions, policies, context, and risk thresholds. It may be
+                allowed automatically.
+              </p>
+              <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                <CheckCircle2 className="h-4 w-4" /> Allow
+              </p>
+            </div>
+            <div className="rounded-xl border border-gold/50 bg-card p-8">
+              <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">Request 2</p>
+              <p className="mt-3 font-display text-2xl font-semibold text-card-foreground">A $12,000 transaction</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                The potential impact is greater, so the organization may require additional verification or human
+                approval before it proceeds.
+              </p>
+              <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                <UserCheck className="h-4 w-4" /> Require human approval
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Dollar amount is only one signal. The point is that each organization sets its own controls, permissions,
+            risk thresholds, and escalation paths.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-secondary/50 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <div>
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">Why Venus Shield</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              AI autonomy should not mean unlimited authority.
+            </h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              As AI systems become more autonomous, companies need a way to control what those systems are permitted
+              to do without requiring humans to manually approve every routine action.
+            </p>
+            <p>Venus Shield is designed to help organizations create that control layer.</p>
+            <p className="text-foreground">
+              The goal is not to stop AI. The goal is to give organizations enough oversight and control to
+              confidently allow AI to do more.
+            </p>
+            <p>
+              Shield sits alongside our{" "}
+              <Link to="/services/governance" className="font-semibold text-primary underline-offset-4 hover:underline">
+                AI governance work
+              </Link>
+              : policy defines what should happen, and Shield is being built to apply it at the moment of action.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="alpha" className="bg-primary py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold">Limited alpha</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
+                Venus Shield Alpha Program
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-primary-foreground/85">
+                Venus Shield is preparing to enter alpha testing. The alpha phase will focus on validating the Shield
+                control model in real-world AI agent environments.
+              </p>
+              <p className="mt-4 leading-relaxed text-primary-foreground/80">
+                We are beginning conversations with a limited group of organizations, AI platforms, and technology
+                partners interested in testing Shield against real-world workflows and helping shape the product.
+              </p>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+                <Link
+                  to="/"
+                  hash="contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
+                >
+                  Become an Alpha Partner
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/team"
+                  className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                >
+                  Talk With Us About Venus Shield
+                </Link>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-semibold text-primary-foreground">Areas of focus may include</h3>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {alphaFocus.map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-l-2 border-gold pl-4 text-primary-foreground/90">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-16 text-center font-display text-2xl font-semibold text-gold sm:text-3xl">
+            Use more AI. Lose less control.
+          </p>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

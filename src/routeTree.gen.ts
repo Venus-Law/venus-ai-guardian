@@ -19,7 +19,6 @@ import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataPrivacyRouteImport } from './routes/data-privacy'
 import { Route as DraftingAssistantRouteImport } from './routes/drafting-assistant'
 import { Route as FeesRouteImport } from './routes/fees'
-import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as IntellectualPropertyRouteImport } from './routes/intellectual-property'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as MarketingReviewRouteImport } from './routes/marketing-review'
@@ -30,7 +29,6 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
 import { Route as RiskAssessmentRouteImport } from './routes/risk-assessment'
 import { Route as SearchRouteImport } from './routes/search'
-import { Route as ShieldRouteImport } from './routes/shield'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VendorAssessmentRouteImport } from './routes/vendor-assessment'
@@ -52,6 +50,7 @@ import { Route as ApiPolicyDraftRouteImport } from './routes/api/policy-draft'
 import { Route as ApiPromptingSuiteRouteImport } from './routes/api/prompting-suite'
 import { Route as ApiRiskReportRouteImport } from './routes/api/risk-report'
 import { Route as ApiVendorReportRouteImport } from './routes/api/vendor-report'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as MattersIndexRouteImport } from './routes/matters.index'
 import { Route as MattersSlugRouteImport } from './routes/matters.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -119,11 +118,6 @@ const FeesRoute = FeesRouteImport.update({
   path: '/fees',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InsightsRoute = InsightsRouteImport.update({
-  id: '/insights',
-  path: '/insights',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IntellectualPropertyRoute = IntellectualPropertyRouteImport.update({
   id: '/intellectual-property',
   path: '/intellectual-property',
@@ -172,11 +166,6 @@ const RiskAssessmentRoute = RiskAssessmentRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShieldRoute = ShieldRouteImport.update({
-  id: '/shield',
-  path: '/shield',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -291,6 +280,11 @@ const ApiVendorReportRoute = ApiVendorReportRouteImport.update({
   path: '/api/vendor-report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MattersIndexRoute = MattersIndexRouteImport.update({
   id: '/matters/',
   path: '/matters/',
@@ -390,7 +384,6 @@ export interface FileRoutesByFullPath {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
-  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -401,7 +394,6 @@ export interface FileRoutesByFullPath {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
-  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -430,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/insights/': typeof InsightsIndexRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -451,7 +444,6 @@ export interface FileRoutesByTo {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
-  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -462,7 +454,6 @@ export interface FileRoutesByTo {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
-  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -491,6 +482,7 @@ export interface FileRoutesByTo {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/insights': typeof InsightsIndexRoute
   '/matters': typeof MattersIndexRoute
   '/services': typeof ServicesIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -514,7 +506,6 @@ export interface FileRoutesById {
   '/data-privacy': typeof DataPrivacyRoute
   '/drafting-assistant': typeof DraftingAssistantRoute
   '/fees': typeof FeesRoute
-  '/insights': typeof InsightsRoute
   '/intellectual-property': typeof IntellectualPropertyRoute
   '/knowledge': typeof KnowledgeRoute
   '/marketing-review': typeof MarketingReviewRoute
@@ -525,7 +516,6 @@ export interface FileRoutesById {
   '/prompting-suite': typeof PromptingSuiteRoute
   '/risk-assessment': typeof RiskAssessmentRoute
   '/search': typeof SearchRoute
-  '/shield': typeof ShieldRoute
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/vendor-assessment': typeof VendorAssessmentRoute
@@ -554,6 +544,7 @@ export interface FileRoutesById {
   '/services/strategy': typeof ServicesStrategyRoute
   '/services/tools': typeof ServicesToolsRoute
   '/tools/$slug': typeof ToolsSlugRoute
+  '/insights/': typeof InsightsIndexRoute
   '/matters/': typeof MattersIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -577,7 +568,6 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
-    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -588,7 +578,6 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
-    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -617,6 +606,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/insights/'
     | '/matters/'
     | '/services/'
     | '/tools/'
@@ -638,7 +628,6 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
-    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -649,7 +638,6 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
-    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -678,6 +666,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/insights'
     | '/matters'
     | '/services'
     | '/tools'
@@ -700,7 +689,6 @@ export interface FileRouteTypes {
     | '/data-privacy'
     | '/drafting-assistant'
     | '/fees'
-    | '/insights'
     | '/intellectual-property'
     | '/knowledge'
     | '/marketing-review'
@@ -711,7 +699,6 @@ export interface FileRouteTypes {
     | '/prompting-suite'
     | '/risk-assessment'
     | '/search'
-    | '/shield'
     | '/team'
     | '/terms'
     | '/vendor-assessment'
@@ -740,6 +727,7 @@ export interface FileRouteTypes {
     | '/services/strategy'
     | '/services/tools'
     | '/tools/$slug'
+    | '/insights/'
     | '/matters/'
     | '/services/'
     | '/tools/'
@@ -763,7 +751,6 @@ export interface RootRouteChildren {
   DataPrivacyRoute: typeof DataPrivacyRoute
   DraftingAssistantRoute: typeof DraftingAssistantRoute
   FeesRoute: typeof FeesRoute
-  InsightsRoute: typeof InsightsRoute
   IntellectualPropertyRoute: typeof IntellectualPropertyRoute
   KnowledgeRoute: typeof KnowledgeRoute
   MarketingReviewRoute: typeof MarketingReviewRoute
@@ -774,7 +761,6 @@ export interface RootRouteChildren {
   PromptingSuiteRoute: typeof PromptingSuiteRoute
   RiskAssessmentRoute: typeof RiskAssessmentRoute
   SearchRoute: typeof SearchRoute
-  ShieldRoute: typeof ShieldRoute
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   VendorAssessmentRoute: typeof VendorAssessmentRoute
@@ -794,6 +780,7 @@ export interface RootRouteChildren {
   ServicesStrategyRoute: typeof ServicesStrategyRoute
   ServicesToolsRoute: typeof ServicesToolsRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
   MattersIndexRoute: typeof MattersIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -876,13 +863,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights': {
-      id: '/insights'
-      path: '/insights'
-      fullPath: '/insights'
-      preLoaderRoute: typeof InsightsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/intellectual-property': {
       id: '/intellectual-property'
       path: '/intellectual-property'
@@ -951,13 +931,6 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shield': {
-      id: '/shield'
-      path: '/shield'
-      fullPath: '/shield'
-      preLoaderRoute: typeof ShieldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -1105,6 +1078,13 @@ declare module '@tanstack/react-router' {
       path: '/api/vendor-report'
       fullPath: '/api/vendor-report'
       preLoaderRoute: typeof ApiVendorReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/matters/': {
@@ -1272,7 +1252,6 @@ const rootRouteChildren: RootRouteChildren = {
   DataPrivacyRoute: DataPrivacyRoute,
   DraftingAssistantRoute: DraftingAssistantRoute,
   FeesRoute: FeesRoute,
-  InsightsRoute: InsightsRoute,
   IntellectualPropertyRoute: IntellectualPropertyRoute,
   KnowledgeRoute: KnowledgeRoute,
   MarketingReviewRoute: MarketingReviewRoute,
@@ -1283,7 +1262,6 @@ const rootRouteChildren: RootRouteChildren = {
   PromptingSuiteRoute: PromptingSuiteRoute,
   RiskAssessmentRoute: RiskAssessmentRoute,
   SearchRoute: SearchRoute,
-  ShieldRoute: ShieldRoute,
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   VendorAssessmentRoute: VendorAssessmentRoute,
@@ -1304,6 +1282,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesStrategyRoute: ServicesStrategyRoute,
   ServicesToolsRoute: ServicesToolsRoute,
   ToolsSlugRoute: ToolsSlugRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
   MattersIndexRoute: MattersIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
