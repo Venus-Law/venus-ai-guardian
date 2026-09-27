@@ -13,9 +13,7 @@ const serviceLinks = [
 ];
 
 const industryLinks = [
-  { label: "All industries", to: "/industries" as const },
-  { label: "Financial Services", to: "/industries/financial-services" as const },
-  { label: "Healthcare", to: "/industries/healthcare" as const },
+  { label: "Regulated industries", to: "/industries" as const },
 ];
 
 const aiToolsLinks = [
