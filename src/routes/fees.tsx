@@ -26,13 +26,13 @@ const faqSchema = {
 export const Route = createFileRoute("/fees")({
   head: () => ({
     meta: [
-      { title: "Pricing & Engagement Models | Venus AI" },
+      { title: "Engagement Models | Venus AI" },
       {
         name: "description",
         content:
-          "How Venus AI prices work: projects, advisory retainers, and transformation programs — predictable pricing agreed in writing before the work starts.",
+          "How Venus AI engagements are structured: projects, advisory retainers, and transformation programs — scope and terms agreed in writing before the work starts.",
       },
-      { property: "og:title", content: "Pricing & Engagement Models | Venus AI" },
+      { property: "og:title", content: "Engagement Models | Venus AI" },
       {
         property: "og:description",
         content:
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/fees")({
     ],
     links: [{ rel: "canonical", href: "https://venusaipros.com/fees" }],
     scripts: [
-      breadcrumbScript([{ name: "Fee Structures", path: "/fees" }]),
+      breadcrumbScript([{ name: "Engagement Models", path: "/fees" }]),
       { type: "application/ld+json", children: JSON.stringify(faqSchema) },
     ],
   }),
@@ -62,10 +62,10 @@ function FeesPage() {
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
-              Pricing
+              Engagement Models
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Predictable pricing. Agreed before the work starts.
+              Engagement models. Agreed before the work starts.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Most engagements fall into one of three models. The right one depends on how defined

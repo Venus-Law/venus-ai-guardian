@@ -28,7 +28,7 @@ const aiToolsLinks = [
 const firmLinks = [
   { label: "Our Team", to: "/team" as const },
   { label: "How We Help", to: "/matters" as const },
-  { label: "Pricing", to: "/fees" as const },
+  { label: "Engagement Models", to: "/fees" as const },
   { label: "Insights", to: "/insights" as const },
   { label: "Connect an AI Assistant", to: "/connect" as const },
 ];
