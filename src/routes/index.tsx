@@ -37,21 +37,21 @@ const audiences = [
   {
     icon: Building2,
     title: "Financial Services",
-    to: "/industries/financial-services",
+    slug: "financial-services",
     description:
       "Banks, lenders, wealth and insurance teams adopting AI where model risk, data protection, and supervisory expectations apply.",
   },
   {
     icon: HeartPulse,
     title: "Healthcare",
-    to: "/industries/healthcare",
+    slug: "healthcare",
     description:
       "Providers, payers, and health-technology teams using AI around sensitive health information and clinical-adjacent workflows.",
   },
   {
     icon: Scale,
     title: "Legal Services",
-    to: "/industries/legal-services",
+    slug: "legal-services",
     description:
       "Law firms, legal departments, and legal operations teams putting AI into drafting, review, knowledge, and intake workflows.",
   },
@@ -193,7 +193,8 @@ function Index() {
             {audiences.map((a) => (
               <Link
                 key={a.title}
-                to={a.to}
+                to="/industries/$slug"
+                params={{ slug: a.slug }}
                 className="group flex flex-col rounded-xl border border-border bg-card p-7 shadow-sm transition-all hover:border-gold/40 hover:shadow-md"
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/5 text-primary">
