@@ -175,8 +175,9 @@ function DraftingAssistantPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Capture the matter facts, select a vetted precedent baseline, and assemble
-              pre-approved clause positions. Every draft comes back risk-flagged and routed to an
-               qualified reviewers before use — a starting point, not a finished product.
+              pre-approved clause positions. Every draft comes back risk-flagged. Drafts are not sent to anyone
+              for review — they must be reviewed by your own qualified attorney before use. A starting point, not a
+              finished product.
             </p>
           </div>
         </div>

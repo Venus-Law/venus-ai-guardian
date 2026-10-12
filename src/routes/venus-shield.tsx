@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound } from "lucide-react";
 
+import { ContactForm } from "@/components/ContactForm";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
@@ -103,7 +104,7 @@ function VenusShieldPage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-              Preparing for Alpha Testing
+              Pre-alpha — preparing for alpha testing
             </span>
             <p className="mt-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
               Venus Shield
@@ -120,7 +121,7 @@ function VenusShieldPage() {
                 href="#alpha"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Become an Alpha Partner
+                Discuss Alpha Partnership
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
@@ -276,30 +277,17 @@ function VenusShieldPage() {
                 Venus Shield Alpha Program
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-primary-foreground/85">
-                Venus Shield is preparing to enter alpha testing. The alpha phase will focus on validating the Shield
+                Venus Shield is in pre-alpha and preparing for alpha testing. The alpha phase will focus on validating the Shield
                 control model in real-world AI agent environments.
               </p>
               <p className="mt-4 leading-relaxed text-primary-foreground/80">
                 We are beginning conversations with a limited group of organizations, AI platforms, and technology
                 partners interested in testing Shield against real-world workflows and helping shape the product.
               </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-                <Link
-                  to="/"
-                  hash="contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
-                >
-                  Become an Alpha Partner
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/"
-                  hash="contact"
-                  className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-                >
-                  Talk With Us About Venus Shield
-                </Link>
-              </div>
+              <p className="mt-4 leading-relaxed text-primary-foreground/80">
+                Register your interest in helping shape Venus Shield. Participation and access are subject to fit and
+                availability. Venus Shield is not a production product and does not guarantee regulatory compliance.
+              </p>
             </div>
             <div>
               <h3 className="font-display text-lg font-semibold text-primary-foreground">Areas of focus may include</h3>
@@ -310,6 +298,12 @@ function VenusShieldPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+          <div className="mx-auto mt-16 max-w-3xl">
+            <h3 className="text-center font-display text-2xl font-semibold text-primary-foreground">Discuss Alpha Partnership</h3>
+            <div className="mt-8">
+              <ContactForm inquiryType="shield_alpha" context="Venus Shield" />
             </div>
           </div>
           <p className="mt-16 text-center font-display text-2xl font-semibold text-gold sm:text-3xl">

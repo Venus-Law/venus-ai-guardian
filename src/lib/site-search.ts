@@ -90,7 +90,7 @@ const staticPages: SearchEntry[] = [
     keywords: "case studies representative matters examples experience work engagements",
   },
   {
-    title: "Pricing",
+    title: "Engagement Models",
     path: "/fees",
     group: "Pages",
     summary: "Projects, advisory retainers, and transformation programs, plus other structures.",

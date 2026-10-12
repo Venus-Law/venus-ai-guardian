@@ -8,7 +8,7 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const title = "AI Governance for Regulated Industries | Venus AI";
 const description =
-  "Venus AI helps highly regulated industries, including financial services and healthcare, adopt and scale AI with strategy, implementation, governance, and human oversight.";
+  "Venus AI helps highly regulated industries, including financial services, healthcare, and legal services, adopt and scale AI with strategy, implementation, governance, and human oversight.";
 
 export const Route = createFileRoute("/industries/")({
   head: () => ({
@@ -46,7 +46,7 @@ function IndustriesIndex() {
         </div>
       </section>
       <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
           {industries.map((i) => (
             <Link
               key={i.slug}
@@ -57,7 +57,7 @@ function IndustriesIndex() {
               <h2 className="font-display text-2xl font-semibold text-card-foreground">{i.name}</h2>
               <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{i.intro}</p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                AI governance for {i.name.toLowerCase()}
+                {i.name} overview
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>

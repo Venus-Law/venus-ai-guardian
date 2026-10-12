@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getIndustry } from "@/lib/industries";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { ContactForm } from "@/components/ContactForm";
 
 export const Route = createFileRoute("/industries/$slug")({
   loader: ({ params }) => {
@@ -79,10 +80,10 @@ function IndustryPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/risk-assessment"
+                to="/services"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                Take the AI Risk Assessment
+                Explore Our Services
               </Link>
             </div>
           </div>
@@ -94,13 +95,20 @@ function IndustryPage() {
           {industry.context.map((p) => (
             <p key={p}>{p}</p>
           ))}
+          <h2 className="pt-6 font-display text-2xl font-semibold text-foreground">Who it is for</h2>
+          <p>{industry.audience}</p>
+          {industry.scopeNote && (
+            <p className="rounded-lg border-l-2 border-gold bg-secondary/60 p-5 text-base text-foreground">
+              {industry.scopeNote}
+            </p>
+          )}
         </div>
       </section>
 
       <section className="border-y border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            What we help you govern
+            Problems we help address
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {industry.topics.map((t) => (
@@ -135,6 +143,72 @@ function IndustryPage() {
             <Link to="/venus-shield" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
               Explore Venus Shield <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-secondary/50 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Typical deliverables</h2>
+            <ul className="mt-4 space-y-2 text-muted-foreground">
+              {industry.deliverables.map((d) => (
+                <li key={d} className="border-l-2 border-gold pl-3">{d}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Your participation</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.participation}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">What happens next</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.nextSteps}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-primary py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center font-display text-3xl font-semibold text-primary-foreground">Talk With a Founder</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-primary-foreground/80">
+            Tell us what you are working on. A founder will review your inquiry and follow up to discuss fit and next steps.
+          </p>
+          <div className="mt-10">
+            <ContactForm context={industry.name} />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-secondary/50 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Typical deliverables</h2>
+            <ul className="mt-4 space-y-2 text-muted-foreground">
+              {industry.deliverables.map((d) => (
+                <li key={d} className="border-l-2 border-gold pl-3">{d}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Your participation</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.participation}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">What happens next</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.nextSteps}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-primary py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center font-display text-3xl font-semibold text-primary-foreground">Talk With a Founder</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-primary-foreground/80">
+            Tell us what you are working on. A founder will review your inquiry and follow up to discuss fit and next steps.
+          </p>
+          <div className="mt-10">
+            <ContactForm context={industry.name} />
           </div>
         </div>
       </section>
