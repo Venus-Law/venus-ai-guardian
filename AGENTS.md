@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Consulting and Venus Shield alpha inquiries share `contact_inquiries`, separated by `inquiry_type` (`consulting` | `shield_alpha`); the form auto-captures `source_page` and page `inquiry_context`. Why: one delivery pipeline, separable leads.

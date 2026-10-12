@@ -139,7 +139,7 @@ function Index() {
             poster={shareImage.url}
             aria-hidden="true"
           />
-          <div className="absolute inset-0 bg-primary/55" />
+          <div className="absolute inset-0 bg-primary/80" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-primary/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40" />
         </div>
