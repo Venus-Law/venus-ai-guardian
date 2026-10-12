@@ -12,7 +12,16 @@ export type Industry = {
   context: string[];
   topics: { title: string; description: string }[];
   shieldAngle: string;
+  audience: string;
+  deliverables: string[];
+  participation: string;
+  nextSteps: string;
+  /** Optional scope note shown prominently (e.g. not legal advice). */
+  scopeNote?: string;
 };
+
+const commonNext =
+  "Start with a short conversation with a founder. If there is a fit, we agree scope, deliverables, and participants in a written statement of work before any work begins.";
 
 export const industries: Industry[] = [
   {
@@ -41,6 +50,18 @@ export const industries: Industry[] = [
     ],
     shieldAngle:
       "Transaction-heavy workflows are one of the clearest cases for action-level controls. Venus Shield, preparing to enter alpha testing, is designed to evaluate an agent's requested action against permissions, policy, and risk before it executes.",
+    audience:
+      "Mid-market banks, credit unions, lenders, wealth, payments, and insurance organizations, and the operations, risk, compliance, and technology leaders inside them.",
+    deliverables: [
+      "AI use-case inventory and risk tiering",
+      "Vendor and model due-diligence questionnaire",
+      "AI governance policy set and approval workflow",
+      "Workflow designs with human-approval thresholds",
+      "Implementation plan for a prioritized pilot",
+    ],
+    participation:
+      "An executive sponsor, a business owner for each prioritized workflow, and input from risk, compliance, security, and technology at defined checkpoints.",
+    nextSteps: commonNext,
   },
   {
     slug: "healthcare",
@@ -68,6 +89,59 @@ export const industries: Industry[] = [
     ],
     shieldAngle:
       "As agents begin to message patients, update records, or trigger workflows, organizations need control at the moment of action. Venus Shield, preparing to enter alpha testing, is designed to apply organizational policy and human-approval rules before those actions execute.",
+    audience:
+      "Mid-market providers, payers, and health-technology organizations, and the operations, privacy, compliance, clinical, and technology leaders inside them.",
+    deliverables: [
+      "AI use-case inventory and risk tiering",
+      "Vendor and model due-diligence questionnaire",
+      "AI governance policy set and approval workflow",
+      "Clinical vs non-clinical AI classification and review points",
+      "Implementation plan for a prioritized pilot",
+    ],
+    participation:
+      "An executive sponsor, a business owner for each prioritized workflow, and input from privacy, compliance, security, clinical leadership, and technology at defined checkpoints.",
+    nextSteps: commonNext,
+  },
+  {
+    slug: "legal-services",
+    name: "Legal Services",
+    h1: "AI Strategy, Implementation & Governance for Legal Services",
+    metaTitle: "AI Consulting for Law Firms & Legal Departments | Venus AI",
+    metaDescription:
+      "AI strategy, implementation, and governance consulting for law firms, legal departments, and legal operations teams: drafting and review workflows, vendor evaluation, knowledge management, and legal ops automation.",
+    intro:
+      "Legal teams handle confidential and privileged information under strict professional obligations. We help law firms, legal departments, and legal operations teams adopt AI in ways that protect confidentiality, keep access controlled, and keep qualified people accountable for the work.",
+    context: [
+      "Legal work is a strong fit for AI in drafting, review, research support, knowledge retrieval, and intake. It is also an environment where a careless tool choice can expose privileged material.",
+      "We focus on the operating model around AI: which tools are approved, what information they may receive, who reviews output, and how use is recorded.",
+      "Every workflow we design keeps a qualified human reviewer responsible for legal judgment and final work product.",
+    ],
+    topics: [
+      { title: "AI strategy and adoption", description: "A prioritized plan for where AI belongs in your legal function and how to roll it out." },
+      { title: "Contract drafting and review workflows", description: "Structured workflows that pair AI assistance with clear review and approval by qualified people." },
+      { title: "Vendor evaluation and procurement", description: "Questions, criteria, and contract considerations for legal AI vendors, including data handling and confidentiality." },
+      { title: "Privacy and AI governance operations", description: "Policies, inventories, and review processes that legal and privacy teams can operate day to day." },
+      { title: "Knowledge management", description: "Organizing precedents, playbooks, and guidance so approved tools can retrieve them with access controls intact." },
+      { title: "Legal operations automation", description: "Intake, triage, matter tracking, and reporting workflows designed with accountability built in." },
+      { title: "Confidentiality and access controls", description: "Rules for what confidential and privileged information may enter which systems, and who can see the results." },
+      { title: "Qualified human review", description: "Defined review points so AI output is checked by an appropriately qualified person before it is relied on." },
+    ],
+    shieldAngle:
+      "As legal teams experiment with AI agents for intake, document handling, or matter updates, organizations will need controls at the moment of action. Venus Shield is in pre-alpha and preparing for alpha testing; it is designed to check an agent's requested action against permissions and policy before it executes.",
+    audience:
+      "Law firms, in-house legal departments, and legal operations teams at mid-market organizations, including general counsel, legal operations leaders, knowledge managers, and privacy leads.",
+    deliverables: [
+      "Legal AI use-case inventory and adoption roadmap",
+      "Legal AI vendor evaluation criteria and questionnaire",
+      "Acceptable-use, confidentiality, and review policies for AI",
+      "Drafting and review workflow designs with human checkpoints",
+      "Knowledge and legal-ops automation implementation plan",
+    ],
+    participation:
+      "A sponsoring partner, general counsel, or legal operations leader; practitioners who own each workflow; and IT, security, and knowledge-management input at defined checkpoints.",
+    nextSteps: commonNext,
+    scopeNote:
+      "Venus AI supports legal teams with AI strategy, implementation, and governance consulting. We do not provide legal advice or legal representation, and our work does not create an attorney-client relationship. Legal judgment remains with your qualified lawyers.",
   },
 ];
 
