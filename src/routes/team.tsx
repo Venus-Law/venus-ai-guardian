@@ -14,7 +14,7 @@ export const Route = createFileRoute("/team")({
       {
         name: "description",
         content:
-          "Meet the Venus AI founders: Micah Thorner, Co-Founder — AI, technology, privacy and governance, and Philip Obermeyer Jr., Co-Founder & Chief Business Officer.",
+"Meet the Venus AI founders: Micah Thorner, Co-Founder, CEO & CTO — AI, technology, privacy and governance, and Philip Obermeyer Jr., Co-Founder, COO & CBO.",
       },
       { property: "og:title", content: "Leadership | Venus AI" },
       {
@@ -46,7 +46,7 @@ type Founder = {
 const founders: Founder[] = [
   {
     name: "Micah Thorner",
-    title: "Co-Founder",
+    title: "Co-Founder, CEO & CTO",
     subtitle: "AI, Technology, Privacy & Governance",
     email: "micah@venusaipros.com",
     photo: micahHeadshot.url,
@@ -67,7 +67,7 @@ const founders: Founder[] = [
       "Ingenico ePayments",
     ],
     bio: [
-      "Micah Thorner is Co-Founder of Venus AI and an internationally experienced technology, privacy, and regulatory attorney whose career has been built at the intersection of artificial intelligence, emerging technology, data, product development, and global regulation.",
+      "Micah Thorner is Co-Founder, CEO, and CTO of Venus AI and an internationally experienced technology, privacy, and regulatory attorney whose career has been built at the intersection of artificial intelligence, emerging technology, data, product development, and global regulation.",
       "Over more than 15 years, Micah has advised leading technology companies and executive teams on complex issues involving rapidly evolving digital products, artificial intelligence, privacy, governance, and regulation.",
       "Her in-house leadership experience includes serving as Associate General Counsel and Privacy & Product Counsel for the Roku platform and as Senior Privacy Counsel at Adobe, where she worked across global privacy, product development, data governance, regulated industries, and emerging technology.",
       "Micah has also worked directly with the legal teams at Meta and TikTok on artificial intelligence, emerging technologies, and related tools. This experience gives her a unique perspective on how some of the world\u2019s largest technology platforms approach innovation, AI governance, product development, regulatory risk, and responsible technology adoption at scale.",
@@ -79,7 +79,7 @@ const founders: Founder[] = [
   },
   {
     name: "Philip Obermeyer Jr.",
-    title: "Co-Founder & Chief Business Officer",
+    title: "Co-Founder, COO & CBO",
     email: "philip@venusaipros.com",
     photo: philipHeadshot.url,
     summary:
@@ -91,13 +91,13 @@ const founders: Founder[] = [
       "Brand development and commercial infrastructure",
     ],
     bio: [
-      "Philip Obermeyer Jr. is Co-Founder and Chief Business Officer of Venus AI, where he leads the company\u2019s commercial strategy, revenue growth, strategic partnerships, market expansion, brand development, and go-to-market execution.",
+      "Philip Obermeyer Jr. is Co-Founder, Chief Operating Officer, and Chief Business Officer of Venus AI, where he leads the company\u2019s commercial strategy, revenue growth, strategic partnerships, market expansion, brand development, go-to-market execution, and day-to-day operations.",
       "Philip is a business builder with a track record of operating in fast-moving, high-pressure environments and turning relationships, strategy, and execution into growth. At Venus AI, he is responsible for building the commercial engine around the company\u2019s technology\u2014identifying new markets, developing strategic alliances, creating revenue opportunities, and positioning Venus AI as a long-term partner to founders, executives, investors, and technology companies.",
       "Before co-founding Venus AI, Philip held senior sales and growth leadership roles at Luxrally Travel, where he helped scale the company during a period of rapid growth. His work included expanding the organization\u2019s sales network, developing high-value partnerships, strengthening market relationships, and helping drive the business from an emerging company into a larger commercial operation.",
       "His leadership experience began long before the technology world. Philip spent more than a decade in emergency medical services and held command-level leadership roles, giving him firsthand experience managing teams, coordinating operations, making decisions under pressure, and leading in environments where accountability matters.",
       "That combination of commercial growth experience and operational leadership shapes how Philip approaches business today. He is equally comfortable in a boardroom, inside a startup ecosystem, or sitting across the table from a founder working through the next stage of a company\u2019s growth.",
       "Philip\u2019s approach is relationship-driven but results-focused. He believes the strongest partnerships are built by understanding where a business is going, finding where interests genuinely align, and creating opportunities that deliver value for both sides.",
-      "As Chief Business Officer, Philip is helping turn Venus AI\u2019s technical capabilities into a scalable business\u2014building the partnerships, market presence, revenue strategy, and commercial infrastructure required for the company\u2019s next stage of growth.",
+      "As Chief Operating Officer and Chief Business Officer, Philip is helping turn Venus AI\u2019s technical capabilities into a scalable business\u2014building the partnerships, market presence, revenue strategy, operations, and commercial infrastructure required for the company\u2019s next stage of growth.",
     ],
   },
 ];

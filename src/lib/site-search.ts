@@ -78,8 +78,8 @@ const staticPages: SearchEntry[] = [
     path: "/team",
     group: "Pages",
     summary:
-      "Meet the Venus AI co-founders: Micah Thorner and Philip C. Obermeyer Jr., Chief Business Officer.",
-    keywords: "team bios founders micah thorner philip obermeyer chief business officer about",
+      "Meet the Venus AI founders: Micah Thorner (Co-Founder, CEO & CTO) and Philip C. Obermeyer Jr. (Co-Founder, COO & CBO).",
+    keywords: "team bios founders micah thorner philip obermeyer ceo cto coo chief business officer about",
   },
   {
     title: "How We Help",
