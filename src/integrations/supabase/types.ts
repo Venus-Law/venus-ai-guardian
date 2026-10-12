@@ -94,6 +94,8 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          inquiry_context: string | null
+          inquiry_type: string
           legal_advice_interest: string | null
           message: string
           name: string
@@ -101,6 +103,7 @@ export type Database = {
           review_status: string
           reviewed_at: string | null
           role: string | null
+          source_page: string | null
           submitted_by: string | null
           timeline: string | null
         }
@@ -111,6 +114,8 @@ export type Database = {
           created_at?: string
           email: string
           id?: string
+          inquiry_context?: string | null
+          inquiry_type?: string
           legal_advice_interest?: string | null
           message: string
           name: string
@@ -118,6 +123,7 @@ export type Database = {
           review_status?: string
           reviewed_at?: string | null
           role?: string | null
+          source_page?: string | null
           submitted_by?: string | null
           timeline?: string | null
         }
@@ -128,6 +134,8 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          inquiry_context?: string | null
+          inquiry_type?: string
           legal_advice_interest?: string | null
           message?: string
           name?: string
@@ -135,6 +143,7 @@ export type Database = {
           review_status?: string
           reviewed_at?: string | null
           role?: string | null
+          source_page?: string | null
           submitted_by?: string | null
           timeline?: string | null
         }

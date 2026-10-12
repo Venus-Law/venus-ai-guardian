@@ -1,0 +1,1 @@
+ALTER TABLE public.contact_inquiries ADD COLUMN IF NOT EXISTS inquiry_type text NOT NULL DEFAULT 'consulting', ADD COLUMN IF NOT EXISTS source_page text, ADD COLUMN IF NOT EXISTS inquiry_context text;
