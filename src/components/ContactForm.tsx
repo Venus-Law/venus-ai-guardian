@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useServerFn } from "@tanstack/react-start";
-import { toast } from "sonner";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,297 +10,227 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  aiCompetencyOptions,
   contactFormSchema,
-  practiceAreaOptions,
-  roleOptions,
-  timelineOptions,
+  type ContactFormInput,
   type ContactFormValues,
+  type InquiryType,
 } from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
 import { submitPortalInquiry } from "@/lib/portal.functions";
 
+export const CONTACT_EMAIL = "mthorner@legalvenus.com";
+
+const copy: Record<InquiryType, { org: string; message: string; hint: string; button: string; success: string }> = {
+  consulting: {
+    org: "Company",
+    message: "What would you like help with?",
+    hint: "Briefly describe your workflow, AI initiative, or governance challenge. Please leave out confidential or sensitive information.",
+    button: "Send Inquiry",
+    success:
+      "Thank you—your inquiry has been received. A founder will review it and follow up using the email address you provided.",
+  },
+  shield_alpha: {
+    org: "Organization",
+    message: "What AI-agent workflow would you like to explore?",
+    hint: "Describe the agent workflow at a high level. Please leave out confidential or sensitive information.",
+    button: "Discuss Alpha Partnership",
+    success:
+      "Thank you—your interest has been received. A founder will review it and follow up using the email address you provided. Participation is subject to fit and availability.",
+  },
+};
+
+const fieldClass =
+  "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40";
+
 export function ContactForm({
   portal = false,
+  inquiryType = "consulting",
+  context,
   onSubmitted,
 }: {
   /** Portal mode ties the inquiry to the signed-in account. */
   portal?: boolean;
+  inquiryType?: InquiryType;
+  /** Service or industry context of the hosting page, if any. */
+  context?: string;
   onSubmitted?: () => void;
 } = {}) {
   const sendPublic = useServerFn(submitInquiry);
   const sendPortal = useServerFn(submitPortalInquiry);
   const send = portal ? sendPortal : sendPublic;
+  const { pathname } = useLocation();
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const inFlight = useRef(false);
+  const t = copy[inquiryType];
+  const id = (s: string) => `${inquiryType}-${s}`;
 
   const {
     register,
     handleSubmit,
-    setValue,
-    watch,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
+  } = useForm<ContactFormInput, unknown, ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: { name: "", email: "", company: "", message: "", website: "" },
+    defaultValues: { inquiryType, name: "", email: "", company: "", message: "", website: "" },
   });
 
-  const practiceArea = watch("practiceArea");
-  const aiCompetency = watch("aiCompetency");
-  const role = watch("role");
-  const timeline = watch("timeline");
-
   const onSubmit = async (values: ContactFormValues) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setServerError(null);
     try {
-      await send({ data: values });
+      await send({ data: { ...values, inquiryType, sourcePage: pathname, context: context ?? "" } });
       setSubmitted(true);
       reset();
       onSubmitted?.();
-      toast.success("Inquiry sent. We'll be in touch shortly.");
     } catch (error) {
       console.error(error);
-      toast.error(
-        error instanceof Error ? error.message : "Something went wrong. Please try again.",
+      setServerError(
+        error instanceof Error && error.message
+          ? error.message
+          : "We could not send your inquiry. Please try again or email us directly.",
       );
+    } finally {
+      inFlight.current = false;
     }
   };
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 p-10 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-primary-foreground" />
-        <h3 className="mt-4 font-display text-xl font-semibold text-primary-foreground">
-          Thank you for reaching out.
-        </h3>
-        <p className="mt-2 text-primary-foreground/80">
-          We have received your inquiry and will respond within one business day.
-        </p>
+      <div
+        role="status"
+        className="rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 p-10 text-center"
+      >
+        <CheckCircle2 className="mx-auto h-10 w-10 text-primary-foreground" aria-hidden="true" />
+        <p className="mt-4 text-primary-foreground/90">{t.success}</p>
         <Button
           variant="outline"
           className="mt-6 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
           onClick={() => setSubmitted(false)}
         >
-          Send another inquiry
+          Send another message
         </Button>
       </div>
     );
   }
 
+  const err = (name: keyof ContactFormValues) =>
+    errors[name] ? (
+      <p id={id(`${name}-error`)} className="text-sm text-destructive-foreground">
+        {errors[name]?.message as string}
+      </p>
+    ) : null;
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 text-left sm:p-8"
+      className="relative rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 text-left sm:p-8"
       noValidate
+      aria-busy={isSubmitting}
     >
-      {/* Honeypot: hidden from users, catches automated submissions. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="website">Website</label>
-        <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      {/* Honeypot: hidden from users and assistive tech, removed from tab order. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden" inert>
+        <label htmlFor={id("website")}>Website</label>
+        <input id={id("website")} type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
+      <p className="mb-5 text-xs text-primary-foreground/60">
+        Fields marked <span aria-hidden="true">*</span>
+        <span className="sr-only">with an asterisk</span> are required.
+      </p>
       <div className="grid gap-5 sm:grid-cols-2">
-
         <div className="space-y-2">
-          <Label htmlFor="name" className="text-primary-foreground/90">
-            Name
+          <Label htmlFor={id("name")} className="text-primary-foreground/90">
+            Name <span aria-hidden="true">*</span>
           </Label>
           <Input
-            id="name"
+            id={id("name")}
             autoComplete="name"
-            placeholder="Jane Mitchell"
-            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            aria-required="true"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? id("name-error") : undefined}
+            className={fieldClass}
             {...register("name")}
           />
-          {errors.name && <p className="text-sm text-destructive-foreground">{errors.name.message}</p>}
+          {err("name")}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-primary-foreground/90">
-            Email
+          <Label htmlFor={id("email")} className="text-primary-foreground/90">
+            Work email <span aria-hidden="true">*</span>
           </Label>
           <Input
-            id="email"
+            id={id("email")}
             type="email"
             autoComplete="email"
-            placeholder="jane@company.com"
-            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            aria-required="true"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? id("email-error") : undefined}
+            className={fieldClass}
             {...register("email")}
           />
-          {errors.email && (
-            <p className="text-sm text-destructive-foreground">{errors.email.message}</p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="company" className="text-primary-foreground/90">
-            Company <span className="text-primary-foreground/50">(optional)</span>
-          </Label>
-          <Input
-            id="company"
-            autoComplete="organization"
-            placeholder="Company name"
-            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
-            {...register("company")}
-          />
-          {errors.company && (
-            <p className="text-sm text-destructive-foreground">{errors.company.message}</p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="practiceArea" className="text-primary-foreground/90">
-            Primary area of interest
-          </Label>
-          <Select
-            value={practiceArea}
-            onValueChange={(value) =>
-              setValue("practiceArea", value as ContactFormValues["practiceArea"], {
-                shouldValidate: true,
-              })
-            }
-          >
-            <SelectTrigger
-              id="practiceArea"
-              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
-            >
-              <SelectValue placeholder="Select an area" />
-            </SelectTrigger>
-            <SelectContent>
-              {practiceAreaOptions.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.practiceArea && (
-            <p className="text-sm text-destructive-foreground">{errors.practiceArea.message}</p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="aiCompetency" className="text-primary-foreground/90">
-            Where is your team with AI today?
-          </Label>
-          <Select
-            value={aiCompetency}
-            onValueChange={(value) =>
-              setValue("aiCompetency", value as ContactFormValues["aiCompetency"], {
-                shouldValidate: true,
-              })
-            }
-          >
-            <SelectTrigger
-              id="aiCompetency"
-              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
-            >
-              <SelectValue placeholder="Select your current level" />
-            </SelectTrigger>
-            <SelectContent>
-              {aiCompetencyOptions.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.aiCompetency && (
-            <p className="text-sm text-destructive-foreground">{errors.aiCompetency.message}</p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="role" className="text-primary-foreground/90">
-            Your role
-          </Label>
-          <Select
-            value={role}
-            onValueChange={(value) =>
-              setValue("role", value as ContactFormValues["role"], { shouldValidate: true })
-            }
-          >
-            <SelectTrigger
-              id="role"
-              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
-            >
-              <SelectValue placeholder="Select your role" />
-            </SelectTrigger>
-            <SelectContent>
-              {roleOptions.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.role && <p className="text-sm text-destructive-foreground">{errors.role.message}</p>}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="timeline" className="text-primary-foreground/90">
-            Timeline <span className="text-primary-foreground/50">(optional)</span>
-          </Label>
-          <Select
-            value={timeline ?? ""}
-            onValueChange={(value) =>
-              setValue("timeline", value as ContactFormValues["timeline"], { shouldValidate: true })
-            }
-          >
-            <SelectTrigger
-              id="timeline"
-              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground/40"
-            >
-              <SelectValue placeholder="Select a timeline" />
-            </SelectTrigger>
-            <SelectContent>
-              {timelineOptions.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.timeline && (
-            <p className="text-sm text-destructive-foreground">{errors.timeline.message}</p>
-          )}
+          {err("email")}
         </div>
 
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="message" className="text-primary-foreground/90">
-            What are you looking to accomplish?
+          <Label htmlFor={id("company")} className="text-primary-foreground/90">
+            {t.org} <span className="text-primary-foreground/60">(optional)</span>
           </Label>
+          <Input id={id("company")} autoComplete="organization" className={fieldClass} {...register("company")} />
+          {err("company")}
+        </div>
+
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor={id("message")} className="text-primary-foreground/90">
+            {t.message} <span aria-hidden="true">*</span>
+          </Label>
+          <p id={id("message-hint")} className="text-sm text-primary-foreground/60">
+            {t.hint}
+          </p>
           <Textarea
-            id="message"
+            id={id("message")}
             rows={5}
-            placeholder="Tell us briefly what you are trying to achieve."
-            className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/40"
+            aria-required="true"
+            aria-invalid={!!errors.message}
+            aria-describedby={`${id("message-hint")}${errors.message ? ` ${id("message-error")}` : ""}`}
+            className={fieldClass}
             {...register("message")}
           />
-          {errors.message && (
-            <p className="text-sm text-destructive-foreground">{errors.message.message}</p>
-          )}
+          {err("message")}
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-primary-foreground/60">
-          Submitting an inquiry does not create a consulting engagement.
+      {serverError && (
+        <p role="alert" className="mt-5 rounded-md border border-destructive/50 bg-destructive/20 p-3 text-sm text-primary-foreground">
+          {serverError}
+        </p>
+      )}
+
+      <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-primary-foreground/70 sm:max-w-md">
+          Please do not submit confidential, privileged, or sensitive information. Submitting this form
+          does not create a consulting engagement or attorney-client relationship. See our{" "}
+          <Link to="/privacy" className="underline underline-offset-2 hover:text-primary-foreground">
+            Privacy Policy
+          </Link>
+          .
         </p>
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto"
+          className="w-full shrink-0 bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto"
         >
-           {isSubmitting ? "Sending..." : "Talk With a Founder"}
-          <ArrowRight className="ml-2 h-4 w-4" />
+          {isSubmitting ? "Sending..." : t.button}
+          <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
+      <p className="mt-4 text-sm text-primary-foreground/60">
+        Prefer email? Write to{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-primary-foreground">
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
     </form>
   );
 }
