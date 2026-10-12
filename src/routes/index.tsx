@@ -374,8 +374,8 @@ function Index() {
                 <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Resource</p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-primary-foreground">AI Program Assessment</h3>
                 <p className="mt-2 leading-relaxed text-primary-foreground/80">
-                  A short self-assessment that produces an automated, informational view of your AI program. It is
-                  not reviewed by Venus AI unless you engage us.
+                  A short self-assessment that produces an automated, informational view of your AI program. Results
+                  are not a consulting review; your own qualified team should review them before relying on them.
                 </p>
               </div>
               <Link
