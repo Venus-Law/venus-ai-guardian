@@ -97,7 +97,7 @@ export function Header() {
                 {group.links.map((link) => (
                   <Link
                     key={link.to}
-                    {...("opts" in link ? link.opts : { to: link.to as Exclude<typeof link.to, `/industries/${string}-${string}` | "/industries/healthcare"> })}
+                    {...("opts" in link ? link.opts : { to: link.to })}
                     aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
                     className={`block px-4 py-2 text-sm transition-colors hover:bg-secondary hover:text-foreground ${
                       isLinkActive(pathname, link.to)
@@ -151,7 +151,7 @@ export function Header() {
                   {group.links.map((link) => (
                     <Link
                       key={link.to}
-                      {...("opts" in link ? link.opts : { to: link.to as Exclude<typeof link.to, `/industries/${string}-${string}` | "/industries/healthcare"> })}
+                      {...("opts" in link ? link.opts : { to: link.to })}
                       onClick={() => setMobileOpen(false)}
                       aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
                       className={`text-base font-medium transition-colors hover:text-primary-foreground ${
