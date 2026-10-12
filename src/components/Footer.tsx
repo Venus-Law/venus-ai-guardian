@@ -59,8 +59,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/industries" className="hover:text-foreground">
+                  Industries
+                </Link>
+              </li>
+              <li>
+                <Link to="/venus-shield" className="hover:text-foreground">
+                  Venus Shield (Pre-alpha)
+                </Link>
+              </li>
+              <li>
                 <Link to="/fees" className="hover:text-foreground">
-                  Pricing
+                  Engagement Models
                 </Link>
               </li>
             </ul>
@@ -143,6 +153,9 @@ export function Footer() {
             </Link>
             <Link to="/terms" className="hover:text-foreground">
               Terms of Use
+            </Link>
+            <Link to="/portal" className="hover:text-foreground">
+              Client Portal
             </Link>
             <Link to="/auth" className="hover:text-foreground">
               Administrator Sign In
