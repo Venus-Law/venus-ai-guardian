@@ -34,7 +34,7 @@ const pageLabels: Record<string, string> = {
   "/ai-tools": "Overview",
   "/team": "Our Team",
   "/matters": "Representative Matters",
-  "/fees": "Fee Structures",
+  "/fees": "Engagement Models",
   "/search": "Search",
   "/connect": "Connect an Agent",
   "/privacy": "Privacy Policy",

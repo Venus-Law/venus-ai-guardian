@@ -4,40 +4,44 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
 const serviceLinks = [
-  { label: "All capabilities", to: "/services" as const },
+  { label: "All services", to: "/services" as const },
   { label: "AI Strategy", to: "/services/strategy" as const },
   { label: "AI Implementation", to: "/services/implementation" as const },
   { label: "AI Governance", to: "/services/governance" as const },
   { label: "AI Tools & Solutions", to: "/services/tools" as const },
-  { label: "Venus Shield (Alpha)", to: "/venus-shield" as const },
+  { label: "Venus Shield (Pre-alpha)", to: "/venus-shield" as const },
 ];
 
 const industryLinks = [
-  { label: "Regulated industries", to: "/industries" as const },
+  { label: "All industries", to: "/industries" as const },
+  { label: "Financial Services", to: "/industries/financial-services" as const },
+  { label: "Healthcare", to: "/industries/healthcare" as const },
+  { label: "Legal Services", to: "/industries/legal-services" as const },
 ];
 
-const aiToolsLinks = [
+const howLinks = [
+  { label: "Illustrative engagements", to: "/matters" as const },
+  { label: "Engagement Models", to: "/fees" as const },
+];
+
+const aboutLinks = [{ label: "Our Team", to: "/team" as const }];
+
+const resourceLinks = [
+  { label: "AI Program Assessment", to: "/risk-assessment" as const },
+  { label: "Insights", to: "/insights" as const },
   { label: "Tool Directory", to: "/tools" as const },
   { label: "Contract Builder", to: "/drafting-assistant" as const },
   { label: "Policy Builder", to: "/policy-generator" as const },
   { label: "Marketing Content Review", to: "/marketing-review" as const },
-  { label: "AI Program Assessment", to: "/risk-assessment" as const },
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
-const firmLinks = [
-  { label: "Our Team", to: "/team" as const },
-  { label: "How We Help", to: "/matters" as const },
-  { label: "Engagement Models", to: "/fees" as const },
-  { label: "Insights", to: "/insights" as const },
-  { label: "Connect an AI Assistant", to: "/connect" as const },
-];
-
 const navGroups = [
-  { label: "Capabilities", links: serviceLinks },
+  { label: "Services", links: serviceLinks },
   { label: "Industries", links: industryLinks },
-  { label: "AI Tools", links: aiToolsLinks },
-  { label: "About Us", links: firmLinks },
+  { label: "How We Help", links: howLinks },
+  { label: "About", links: aboutLinks },
+  { label: "Resources", links: resourceLinks },
 ];
 
 function isLinkActive(pathname: string, to: string) {
@@ -72,7 +76,7 @@ export function Header() {
           )}
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {navGroups.map((group) => {
             const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
             return (
@@ -109,19 +113,6 @@ export function Header() {
             );
           })}
           <Link
-            to="/"
-            hash="contact"
-            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-          >
-            Talk With a Founder
-          </Link>
-          <Link
-            to="/portal"
-            className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
-          >
-            Client Portal
-          </Link>
-          <Link
             to="/search"
             search={{ q: "" }}
             aria-label="Search the site"
@@ -140,15 +131,16 @@ export function Header() {
         <button
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-primary-foreground md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-primary-foreground lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-primary px-4 py-6 md:hidden">
+        <div className="border-t border-white/10 bg-primary px-4 py-6 lg:hidden">
           <nav className="flex flex-col gap-6">
             {navGroups.map((group) => (
               <div key={group.label}>
@@ -184,12 +176,11 @@ export function Header() {
               Search
             </Link>
             <Link
-              to="/"
-              hash="contact"
+              to="/portal"
               onClick={() => setMobileOpen(false)}
-              className="text-base font-medium text-primary-foreground/80"
+              className="text-sm font-medium text-primary-foreground/70"
             >
-              Talk With a Founder
+              Client Portal
             </Link>
 
             <Link
