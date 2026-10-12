@@ -14,6 +14,30 @@ import {
 import { servicePages, type ServiceContent } from "@/lib/services";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
+
+const serviceFrame: Record<ServiceContent["slug"], { audience: string; problems: string; participation: string }> = {
+  strategy: {
+    audience: "Executives and operating leaders at mid-market financial services, healthcare, and legal organizations deciding where AI belongs.",
+    problems: "Scattered AI experiments, unclear priorities, vendor uncertainty, and no shared roadmap or business case.",
+    participation: "An executive sponsor plus short working sessions with leaders of the functions being assessed.",
+  },
+  implementation: {
+    audience: "Teams ready to move a prioritized AI use case from idea or pilot into a real, supported workflow.",
+    problems: "Pilots that stall, tools that do not fit existing systems, and missing access controls, review steps, or ownership.",
+    participation: "A workflow owner, the people who do the work today, and IT or security input for integration and access.",
+  },
+  governance: {
+    audience: "Risk, compliance, privacy, legal, and technology leaders responsible for how AI is approved and overseen.",
+    problems: "Policies disconnected from practice, no AI inventory, unclear vendor oversight, and undefined human review.",
+    participation: "A governance owner and input from risk, privacy, security, and business teams at defined checkpoints.",
+  },
+  tools: {
+    audience: "Organizations that need practical internal AI tools or ongoing support for systems already in place.",
+    problems: "Repetitive work without good tooling, and AI systems that drift as needs, vendors, and rules change.",
+    participation: "A product owner on your side who can define requirements, review builds, and coordinate testing.",
+  },
+};
+
 export function ServicePage({ content }: { content: ServiceContent }) {
   const others = servicePages.filter((page) => page.slug !== content.slug);
 
@@ -43,9 +67,31 @@ export function ServicePage({ content }: { content: ServiceContent }) {
                 href="#assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                Take the AI Risk Assessment
+                Take the AI Program Assessment
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Who it is for</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{serviceFrame[content.slug].audience}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Problems it addresses</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{serviceFrame[content.slug].problems}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Your participation</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{serviceFrame[content.slug].participation}</p>
+            <h2 className="mt-6 font-display text-xl font-semibold text-foreground">What happens next</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              A founder reviews your inquiry and follows up to discuss fit. If we proceed, scope and deliverables are
+              agreed in a written statement of work before work begins.
+            </p>
           </div>
         </div>
       </section>
@@ -83,7 +129,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
                 What you get
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Practical outcomes.
+                Typical deliverables.
               </h2>
               <ul className="mt-8 space-y-4">
                 {content.outcomes.map((outcome) => (
@@ -208,7 +254,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
           </div>
 
           <div className="mt-12">
-            <ContactForm />
+            <ContactForm context={content.title} />
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
