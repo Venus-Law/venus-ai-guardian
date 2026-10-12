@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { contactFormSchema } from "./contact-schema";
+import { contactFormSchema, inquiryAreaLabel } from "./contact-schema";
 
 const WINDOW_MINUTES = 10;
 const MAX_PER_WINDOW = 3;
@@ -35,10 +35,10 @@ export const submitInquiry = createServerFn({ method: "POST" })
         name: data.name,
         email: data.email,
         company: data.company || null,
-        practice_area: data.practiceArea,
-        ai_competency: data.aiCompetency,
-        role: data.role,
-        timeline: data.timeline || null,
+        practice_area: inquiryAreaLabel(data),
+        inquiry_type: data.inquiryType,
+        source_page: data.sourcePage || null,
+        inquiry_context: data.context || null,
         message: data.message,
       })
       .select("id")
@@ -55,9 +55,9 @@ export const submitInquiry = createServerFn({ method: "POST" })
       name: data.name,
       email: data.email,
       company: data.company || "",
-      serviceArea: data.practiceArea,
-      aiCompetency: data.aiCompetency,
-      legalAdviceInterest: `${data.role}${data.timeline ? ` · ${data.timeline}` : ""}`,
+      serviceArea: inquiryAreaLabel(data),
+      aiCompetency: "",
+      legalAdviceInterest: data.sourcePage ? `Submitted from ${data.sourcePage}` : "",
       message: data.message,
     };
 

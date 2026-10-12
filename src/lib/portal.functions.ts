@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { contactFormSchema } from "./contact-schema";
+import { contactFormSchema, inquiryAreaLabel } from "./contact-schema";
 import type { RiskAnswers, RiskScore } from "./risk-assessment";
 
 export const reviewStatuses = ["pending", "in_review", "expert_review_completed"] as const;
@@ -97,10 +97,10 @@ export const submitPortalInquiry = createServerFn({ method: "POST" })
       name: data.name,
       email: data.email,
       company: data.company || null,
-      practice_area: data.practiceArea,
-      ai_competency: data.aiCompetency,
-      role: data.role,
-      timeline: data.timeline || null,
+      practice_area: inquiryAreaLabel(data),
+        inquiry_type: data.inquiryType,
+        source_page: data.sourcePage || null,
+        inquiry_context: data.context || null,
       message: data.message,
       submitted_by: context.userId,
       review_status: "pending",
