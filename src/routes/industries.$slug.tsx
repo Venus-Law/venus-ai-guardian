@@ -50,39 +50,6 @@ function IndustryNotFound() {
           See all industries
         </Link>
       </div>
-      <section className="border-t border-border bg-secondary/50 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-foreground">Typical deliverables</h2>
-            <ul className="mt-4 space-y-2 text-muted-foreground">
-              {industry.deliverables.map((d) => (
-                <li key={d} className="border-l-2 border-gold pl-3">{d}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-display text-xl font-semibold text-foreground">Your participation</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.participation}</p>
-          </div>
-          <div>
-            <h2 className="font-display text-xl font-semibold text-foreground">What happens next</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.nextSteps}</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="bg-primary py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-display text-3xl font-semibold text-primary-foreground">Talk With a Founder</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-primary-foreground/80">
-            Tell us what you are working on. A founder will review your inquiry and follow up to discuss fit and next steps.
-          </p>
-          <div className="mt-10">
-            <ContactForm context={industry.name} />
-          </div>
-        </div>
-      </section>
-
       <Footer />
     </div>
   );
@@ -176,6 +143,39 @@ function IndustryPage() {
             <Link to="/venus-shield" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
               Explore Venus Shield <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-secondary/50 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Typical deliverables</h2>
+            <ul className="mt-4 space-y-2 text-muted-foreground">
+              {industry.deliverables.map((d) => (
+                <li key={d} className="border-l-2 border-gold pl-3">{d}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">Your participation</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.participation}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold text-foreground">What happens next</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{industry.nextSteps}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-primary py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center font-display text-3xl font-semibold text-primary-foreground">Talk With a Founder</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-primary-foreground/80">
+            Tell us what you are working on. A founder will review your inquiry and follow up to discuss fit and next steps.
+          </p>
+          <div className="mt-10">
+            <ContactForm context={industry.name} />
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, linkOptions, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
@@ -14,9 +14,9 @@ const serviceLinks = [
 
 const industryLinks = [
   { label: "All industries", to: "/industries" as const },
-  { label: "Financial Services", to: "/industries/financial-services" as const },
-  { label: "Healthcare", to: "/industries/healthcare" as const },
-  { label: "Legal Services", to: "/industries/legal-services" as const },
+  { label: "Financial Services", to: "/industries/financial-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "financial-services" } }) },
+  { label: "Healthcare", to: "/industries/healthcare" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "healthcare" } }) },
+  { label: "Legal Services", to: "/industries/legal-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "legal-services" } }) },
 ];
 
 const howLinks = [
