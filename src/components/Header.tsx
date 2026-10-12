@@ -13,10 +13,10 @@ const serviceLinks = [
 ];
 
 const industryLinks = [
-  { label: "All industries", to: "/industries" as const },
-  { label: "Financial Services", to: "/industries/financial-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "financial-services" } }) },
-  { label: "Healthcare", to: "/industries/healthcare" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "healthcare" } }) },
-  { label: "Legal Services", to: "/industries/legal-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "legal-services" } }) },
+  { label: "All industries", desc: "How we support regulated organizations", to: "/industries" as const },
+  { label: "Financial Services", desc: "AI governance, vendor oversight, and controlled automation for banks, lenders, and insurers", to: "/industries/financial-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "financial-services" } }) },
+  { label: "Healthcare", desc: "Responsible AI around sensitive health data, clinical and non-clinical workflows", to: "/industries/healthcare" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "healthcare" } }) },
+  { label: "Legal Services", desc: "AI adoption, drafting workflows, and legal ops automation for firms and legal departments", to: "/industries/legal-services" as const, opts: linkOptions({ to: "/industries/$slug", params: { slug: "legal-services" } }) },
 ];
 
 const howLinks = [
@@ -38,7 +38,7 @@ const resourceLinks = [
 
 const navGroups = [
   { label: "Services", links: serviceLinks },
-  { label: "Industries", links: industryLinks },
+  { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
   { label: "About", links: aboutLinks },
   { label: "Resources", links: resourceLinks },
@@ -93,7 +93,7 @@ export function Header() {
                 {group.label}
                 <ChevronDown className="h-4 w-4" />
               </button>
-              <div className="invisible absolute left-0 top-full z-50 min-w-56 rounded-md border border-border bg-background py-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className={`invisible absolute left-0 top-full z-50 min-w-56 rounded-md border border-border bg-background py-2 opacity-0 ${group.links.some((l) => "desc" in l) ? "w-80" : ""} shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`}>
                 {group.links.map((link) => (
                   <Link
                     key={link.to}
@@ -106,6 +106,11 @@ export function Header() {
                     }`}
                   >
                     {link.label}
+                    {"desc" in link && (
+                      <span className="mt-0.5 block text-xs font-normal leading-snug text-muted-foreground">
+                        {link.desc}
+                      </span>
+                    )}
                   </Link>
                 ))}
               </div>
