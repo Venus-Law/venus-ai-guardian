@@ -14,7 +14,7 @@ export const Route = createFileRoute("/team")({
       {
         name: "description",
         content:
-          "Meet the Venus AI founders: Micah Thorner, Co-Founder — AI, technology, privacy and governance, and Philip Obermeyer Jr., Co-Founder & Chief Business Officer.",
+"Meet the Venus AI founders: Micah Thorner, Co-Founder, CEO & CTO — AI, technology, privacy and governance, and Philip Obermeyer Jr., Co-Founder, COO & CBO.",
       },
       { property: "og:title", content: "Leadership | Venus AI" },
       {
@@ -46,7 +46,7 @@ type Founder = {
 const founders: Founder[] = [
   {
     name: "Micah Thorner",
-    title: "Co-Founder",
+    title: "Co-Founder, CEO & CTO",
     subtitle: "AI, Technology, Privacy & Governance",
     email: "micah@venusaipros.com",
     photo: micahHeadshot.url,
@@ -67,7 +67,7 @@ const founders: Founder[] = [
       "Ingenico ePayments",
     ],
     bio: [
-      "Micah Thorner is Co-Founder of Venus AI and an internationally experienced technology, privacy, and regulatory attorney whose career has been built at the intersection of artificial intelligence, emerging technology, data, product development, and global regulation.",
+      "Micah Thorner is Co-Founder, CEO, and CTO of Venus AI and an internationally experienced technology, privacy, and regulatory attorney whose career has been built at the intersection of artificial intelligence, emerging technology, data, product development, and global regulation.",
       "Over more than 15 years, Micah has advised leading technology companies and executive teams on complex issues involving rapidly evolving digital products, artificial intelligence, privacy, governance, and regulation.",
       "Her in-house leadership experience includes serving as Associate General Counsel and Privacy & Product Counsel for the Roku platform and as Senior Privacy Counsel at Adobe, where she worked across global privacy, product development, data governance, regulated industries, and emerging technology.",
       "Micah has also worked directly with the legal teams at Meta and TikTok on artificial intelligence, emerging technologies, and related tools. This experience gives her a unique perspective on how some of the world\u2019s largest technology platforms approach innovation, AI governance, product development, regulatory risk, and responsible technology adoption at scale.",
@@ -79,7 +79,7 @@ const founders: Founder[] = [
   },
   {
     name: "Philip Obermeyer Jr.",
-    title: "Co-Founder & Chief Business Officer",
+    title: "Co-Founder, COO & CBO",
     email: "philip@venusaipros.com",
     photo: philipHeadshot.url,
     summary:
