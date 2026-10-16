@@ -24,3 +24,6 @@
 - [x] Sharpen homepage journey, founder-led differentiation, proof architecture, and CTA consistency
 - [x] Refine services, tools, Connect, Insights, pricing, and public AI-tool privacy messaging
 - [x] Complete SEO, sitemap, mobile, link, and end-to-end conversion verification
+
+## Site QA fixes (Oct 16)
+- [x] Industry pages: removed duplicated deliverables block and second contact form (Financial Services, Healthcare, Legal Services)
