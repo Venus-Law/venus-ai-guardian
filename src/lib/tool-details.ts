@@ -17,7 +17,7 @@ export const toolDetails: ToolDetail[] = [
     slug: toolSlug("AI Contract Negotiation Playbook"),
     overview: [
       "A structured negotiation reference that turns your approved contract positions into a phase-by-phase plan the whole team can follow. It sets out preferred language, fallback positions, and the point at which a term becomes a genuine escalation rather than a preference.",
-      "Attorneys use it to prepare for a specific negotiation; business teams use it to understand which asks are realistic before the call. Every position is drafted by counsel and reviewed before it is added.",
+      "Attorneys use it to prepare for a specific negotiation; business teams use it to understand which asks are realistic before the call. Positions are general reference material and should be confirmed with your own counsel before use.",
     ],
     inputs: [
       { title: "Deal profile", description: "Counterparty, contract type, value band, and whether you are on your paper or theirs." },
@@ -98,7 +98,7 @@ export const toolDetails: ToolDetail[] = [
       },
       {
         title: "Reviewer summary",
-        description: "What was cleared automatically and what needs attorney sign-off.",
+        description: "What was cleared automatically and what needs review by your legal team.",
         example: "9 items cleared, 2 escalated (comparative claim, third-party logo use).",
       },
     ],
