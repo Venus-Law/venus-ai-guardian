@@ -14,6 +14,8 @@ import {
   type ContactFormInput,
   type ContactFormValues,
   type InquiryType,
+  industryOptions,
+  interestOptions,
 } from "@/lib/contact-schema";
 import { submitInquiry } from "@/lib/contact.functions";
 import { submitPortalInquiry } from "@/lib/portal.functions";
@@ -36,6 +38,14 @@ const copy: Record<InquiryType, { org: string; message: string; hint: string; bu
     button: "Discuss Alpha Partnership",
     success:
       "Thank you—your interest has been received. A founder will review it and follow up using the email address you provided. Participation is subject to fit and availability.",
+  },
+  partner: {
+    org: "Firm",
+    message: "Tell us about your practice and clients",
+    hint: "Describe your firm, the clients you serve, and how you'd like to work together. Please leave out confidential client information.",
+    button: "Become a Partner",
+    success:
+      "Thank you—your partnership inquiry has been received. A founder will review it and follow up using the email address you provided.",
   },
 };
 
@@ -72,7 +82,7 @@ export function ContactForm({
     formState: { errors, isSubmitting },
   } = useForm<ContactFormInput, unknown, ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: { inquiryType, name: "", email: "", company: "", message: "", website: "" },
+    defaultValues: { inquiryType, name: "", email: "", company: "", role: "", companySite: "", industry: "", interest: "", message: "", website: "" },
   });
 
   const onSubmit = async (values: ContactFormValues) => {
@@ -157,7 +167,7 @@ export function ContactForm({
 
         <div className="space-y-2">
           <Label htmlFor={id("email")} className="text-primary-foreground/90">
-            Work email <span aria-hidden="true">*</span>
+            Business email <span aria-hidden="true">*</span>
           </Label>
           <Input
             id={id("email")}
@@ -178,6 +188,47 @@ export function ContactForm({
           </Label>
           <Input id={id("company")} autoComplete="organization" className={fieldClass} {...register("company")} />
           {err("company")}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor={id("role")} className="text-primary-foreground/90">
+            Role / title <span className="text-primary-foreground/60">(optional)</span>
+          </Label>
+          <Input id={id("role")} autoComplete="organization-title" className={fieldClass} {...register("role")} />
+          {err("role")}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor={id("companySite")} className="text-primary-foreground/90">
+            Company website <span className="text-primary-foreground/60">(optional)</span>
+          </Label>
+          <Input id={id("companySite")} type="url" inputMode="url" placeholder="https://" className={fieldClass} {...register("companySite")} />
+          {err("companySite")}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor={id("industry")} className="text-primary-foreground/90">
+            Industry <span className="text-primary-foreground/60">(optional)</span>
+          </Label>
+          <select id={id("industry")} className={"h-10 w-full rounded-md border px-3 text-sm " + fieldClass} {...register("industry")}>
+            <option value="" className="text-foreground">Select…</option>
+            {industryOptions.map((o) => (
+              <option key={o} value={o} className="text-foreground">{o}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor={id("interest")} className="text-primary-foreground/90">
+            {inquiryType === "partner" ? "Partnership interest" : "Service interest"}{" "}
+            <span className="text-primary-foreground/60">(optional)</span>
+          </Label>
+          <select id={id("interest")} className={"h-10 w-full rounded-md border px-3 text-sm " + fieldClass} {...register("interest")}>
+            <option value="" className="text-foreground">Select…</option>
+            {interestOptions[inquiryType].map((o) => (
+              <option key={o} value={o} className="text-foreground">{o}</option>
+            ))}
+          </select>
         </div>
 
         <div className="space-y-2 sm:col-span-2">
@@ -209,7 +260,7 @@ export function ContactForm({
       <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-primary-foreground/70 sm:max-w-md">
           Please do not submit confidential, privileged, or sensitive information. Submitting this form
-          does not create a consulting engagement or attorney-client relationship. See our{" "}
+          does not create a consulting engagement. See our{" "}
           <Link to="/privacy" className="underline underline-offset-2 hover:text-primary-foreground">
             Privacy Policy
           </Link>
