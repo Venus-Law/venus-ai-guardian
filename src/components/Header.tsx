@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, linkOptions, useLocation, type LinkOptions } from "@tanstack/react-router";
+import { Link, linkOptions, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
@@ -36,8 +36,13 @@ const resourceLinks = [
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
-type NavLinkItem = { label: string; to: string; desc?: string; opts?: LinkOptions };
-type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: string };
+type NavLinkItem =
+  | (typeof serviceLinks)[number]
+  | (typeof industryLinks)[number]
+  | (typeof howLinks)[number]
+  | (typeof aboutLinks)[number]
+  | (typeof resourceLinks)[number];
+type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: "/partners" };
 
 const navGroups: NavGroup[] = [
   { label: "Services", links: serviceLinks },
@@ -82,7 +87,7 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {navGroups.map((group) => {
-            if ("to" in group && group.to) {
+            if ("to" in group) {
               const active = isLinkActive(pathname, group.to);
               return (
                 <Link
