@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, linkOptions, useLocation } from "@tanstack/react-router";
+import { Link, linkOptions, useLocation, type LinkOptions } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
 
@@ -36,7 +36,7 @@ const resourceLinks = [
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
-type NavLinkItem = { label: string; to: string; desc?: string; opts?: unknown };
+type NavLinkItem = { label: string; to: string; desc?: string; opts?: LinkOptions };
 
 const navGroups: Array<{ label: string; links?: NavLinkItem[]; to?: string }> = [
   { label: "Services", links: serviceLinks },
