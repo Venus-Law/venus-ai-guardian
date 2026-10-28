@@ -81,6 +81,24 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {navGroups.map((group) => {
+            if ("to" in group && group.to) {
+              const active = isLinkActive(pathname, group.to);
+              return (
+                <Link
+                  key={group.label}
+                  to={group.to}
+                  aria-current={active ? "page" : undefined}
+                  className={`border-b-2 py-2 text-sm font-medium transition-colors hover:text-primary-foreground ${
+                    active
+                      ? "border-primary-foreground text-primary-foreground"
+                      : "border-transparent text-primary-foreground/80"
+                  }`}
+                >
+                  {group.label}
+                </Link>
+              );
+            }
+            const group = group as { label: string; links: NavLinkItem[] };
             const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
             return (
             <div key={group.label} className="group relative">
