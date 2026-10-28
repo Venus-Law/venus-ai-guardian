@@ -37,8 +37,9 @@ const resourceLinks = [
 ];
 
 type NavLinkItem = { label: string; to: string; desc?: string; opts?: LinkOptions };
+type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: string };
 
-const navGroups: Array<{ label: string; links?: NavLinkItem[]; to?: string }> = [
+const navGroups: NavGroup[] = [
   { label: "Services", links: serviceLinks },
   { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
@@ -98,7 +99,6 @@ export function Header() {
                 </Link>
               );
             }
-            const group = group as { label: string; links: NavLinkItem[] };
             const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
             return (
             <div key={group.label} className="group relative">
