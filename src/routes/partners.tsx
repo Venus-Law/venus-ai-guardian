@@ -9,13 +9,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/partners")({
   head: () => ({
     meta: [
-      { title: "Partner Program | Venus AI" },
+      { title: "Fractional CISO & MSP AI Governance Partnerships | Venus AI" },
       {
         name: "description",
         content:
-          "For MSPs, IT and security providers, and consultancies serving healthcare and financial services clients: bring AI governance, AI vendor risk assessment support, and implementation to your clients with Venus AI behind the work.",
+          "For fractional CISOs, cybersecurity consultants, MSPs, and healthcare technology advisors: add AI governance assessments, policy development, and vendor oversight to your services while you keep the client relationship.",
       },
-      { property: "og:title", content: "Partner Program | Venus AI" },
+      { property: "og:title", content: "Fractional CISO & MSP AI Governance Partnerships | Venus AI" },
       {
         property: "og:description",
         content:
@@ -35,20 +35,34 @@ export const Route = createFileRoute("/partners")({
 
 const partnerProfiles = [
   {
+    icon: ShieldCheck,
+    title: "Fractional CISOs and cybersecurity consultants",
+    body: "Your clients now expect answers about AI risk alongside security. We provide specialist AI governance support within an agreed scope while you stay the primary advisor.",
+  },
+  {
     icon: Users,
     title: "Managed service providers",
     body: "Your clients are adopting AI tools faster than policy can keep up. We build the governance layer — inventory, policies, review gates — that sits alongside the systems you already manage.",
   },
   {
-    icon: ShieldCheck,
-    title: "IT and security firms",
-    body: "AI governance and security questionnaires are landing on your clients' desks. We produce the auditable answers and the program behind them, so security conversations and AI adoption stop colliding.",
+    icon: Handshake,
+    title: "Healthcare technology advisors",
+    body: "Providers and health-tech vendors are adopting AI under close scrutiny. We help your clients inventory AI use, set oversight, and prepare for vendor and security reviews.",
   },
   {
-    icon: Handshake,
+    icon: Users,
     title: "Consultancies and advisors",
     body: "When an engagement reaches AI strategy, implementation, or governance work outside your practice, we deliver that piece under your relationship — scoped in writing, with clear boundaries.",
   },
+];
+
+const benefits = [
+  "Expand service offerings into AI governance",
+  "Support healthcare and regulated clients",
+  "Offer defined AI readiness engagements",
+  "Access ongoing governance advisory support",
+  "Explore referral and white-label partnership structures",
+  "Identify opportunities for future Venus Shield pilots",
 ];
 
 const howItWorks = [
@@ -70,13 +84,25 @@ function PartnersPage() {
               Partner Program
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              Deliver AI governance to your clients — with a specialist behind the work.
+              Expand Your AI Governance Capabilities Without Building a New Practice
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              You know your clients. We know AI governance, implementation, and risk in regulated
-              industries. Together, your clients get answers they can act on without your firm
-              needing to build an AI practice.
+              Partner with Venus AI to deliver AI governance assessments, policy development, vendor
+              oversight, and ongoing governance services to your existing clients.
             </p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-primary-foreground/70">
+              Our partner-led model lets fractional CISOs, cybersecurity and advisory professionals
+              remain the primary client relationship owner while Venus provides specialized AI
+              governance support within an agreed scope.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-primary hover:bg-gold/90">
+                Become a Partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10">
+                Schedule a Partnership Discussion
+              </a>
+            </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
               <span>Healthcare · Financial Services · Legal Services</span>
               <span aria-hidden="true">·</span>
@@ -114,6 +140,22 @@ function PartnersPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
+            Key benefits for partners
+          </h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map((b) => (
+              <li key={b} className="flex items-start gap-3 rounded-lg border border-border bg-card p-5 text-sm leading-relaxed text-foreground/90">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -177,14 +219,14 @@ function PartnersPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-              Start the conversation
+              Schedule a Partnership Discussion
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
               Tell us about your firm and the clients you serve. A founder will respond personally.
             </p>
           </div>
           <div className="mt-12">
-            <ContactForm />
+            <ContactForm inquiryType="partner" context="Partner Program" />
           </div>
         </div>
       </section>
