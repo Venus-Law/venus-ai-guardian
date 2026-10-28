@@ -22,7 +22,6 @@ const industryLinks = [
 const howLinks = [
   { label: "Illustrative engagements", to: "/matters" as const },
   { label: "Engagement Models", to: "/fees" as const },
-  { label: "Partner Program", to: "/partners" as const },
 ];
 
 const aboutLinks = [{ label: "Our Team", to: "/team" as const }];
@@ -37,10 +36,13 @@ const resourceLinks = [
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
-const navGroups = [
+type NavLinkItem = { label: string; to: string; desc?: string; opts?: unknown };
+
+const navGroups: Array<{ label: string; links?: NavLinkItem[]; to?: string }> = [
   { label: "Services", links: serviceLinks },
   { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
+  { label: "Partners", to: "/partners" },
   { label: "About", links: aboutLinks },
   { label: "Resources", links: resourceLinks },
 ];
