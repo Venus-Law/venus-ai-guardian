@@ -20,7 +20,7 @@ export const featuredOffers = [
     price: "$2,500",
     unit: "per month",
     summary:
-      "Ongoing governance support after the sprint — a fractional AI governance and risk function — so your answers stay accurate as your AI use changes.",
+      "Ongoing governance support after the sprint — a fractional AI CISO-style function for governance and risk — so your answers stay accurate as your AI use changes.",
     includes: [
       "Agent and AI tool inventory kept current",
       "Policy updates as tools and rules change",
