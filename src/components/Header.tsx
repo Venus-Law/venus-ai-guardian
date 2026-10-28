@@ -22,6 +22,7 @@ const industryLinks = [
 const howLinks = [
   { label: "Illustrative engagements", to: "/matters" as const },
   { label: "Engagement Models", to: "/fees" as const },
+  { label: "Partner Program", to: "/partners" as const },
 ];
 
 const aboutLinks = [{ label: "Our Team", to: "/team" as const }];
