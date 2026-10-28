@@ -96,7 +96,7 @@ function PartnersPage() {
               governance support within an agreed scope.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-primary hover:bg-gold/90">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">
                 Become a Partner <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a href="#contact" className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10">
