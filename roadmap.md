@@ -33,5 +33,6 @@
 - [x] Partner program page (/partners) for MSPs, IT/security firms, and consultancies — no internal terms published; footer link added
 - [x] public/llms.txt for AI answer engines (services, industries, offers, Shield status, founders)
 - [x] High-intent keyword tuning: "AI vendor risk assessment", "AI agent inventory", "healthcare AI governance", "fractional AI CISO" across homepage meta, governance service, healthcare industry, offers section
-- [ ] Google Search Console: connect, verify venusaipros.com, submit sitemap — blocked on user approving the connect card
-- [ ] Publish so all of the above reach venusaipros.com — awaiting user
+- [x] Publish so all of the above reach venusaipros.com — publish requested Oct 28
+- [ ] Email DNS: three records still not added at Squarespace — no email sends until fixed
+- [ ] Brief's technical review: full link check, keyboard/contrast, video captions, speed measurements, tool privacy notices, permission testing
