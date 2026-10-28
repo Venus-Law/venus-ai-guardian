@@ -178,6 +178,60 @@ function Index() {
         </div>
       </section>
 
+      {/* Two ways we help */}
+      <section id="two-ways" className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Two ways we help businesses</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Consulting you can engage today. A governance platform in development.
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <article className="flex flex-col rounded-xl border border-border bg-card p-8 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Available now</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">AI Consulting &amp; Governance</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                We help organizations implement AI, improve workflows, establish governance frameworks, and manage the
+                operational risks associated with AI adoption.
+              </p>
+              <ul className="mt-6 flex-1 space-y-2 text-sm text-foreground/90">
+                {[
+                  "AI strategy and implementation",
+                  "Healthcare AI governance",
+                  "Fractional CISO partnerships",
+                  "AI Deal-Readiness assessments",
+                  "Vendor and technology risk assessments",
+                  "Ongoing governance advisory",
+                ].map((i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="flex flex-col rounded-xl border border-gold/40 bg-card p-8 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold">Prototype · recruiting alpha partners</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">Venus Shield — AI Agent Governance</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Venus Shield is our emerging technology platform designed to evaluate AI-agent actions before execution,
+                enforce defined policies, and support human oversight.
+              </p>
+              <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">
+                Venus Shield is currently in prototype development and recruiting qualified alpha and design partners.
+              </p>
+              <Link to="/venus-shield" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                Explore Venus Shield <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* 1. Who we help */}
       <section id="who-we-help" className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -395,6 +449,29 @@ function Index() {
       </section>
 
       {/* 7. Consultation form */}
+      {/* Three ways to start */}
+      <section id="start" className="border-t border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Start a conversation</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Three ways to work with Venus AI</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { t: "Schedule a Consultation", d: "For businesses seeking AI implementation, strategy, and governance services.", to: "/", hash: "contact" },
+              { t: "Become a Partner", d: "For fractional CISOs, cybersecurity firms, MSPs, and strategic channel partners.", to: "/partners", hash: "contact" },
+              { t: "Explore Venus Shield", d: "For companies interested in agent governance, controlled pilots, and alpha partnerships.", to: "/venus-shield", hash: "alpha" },
+            ].map((p) => (
+              <Link key={p.t} to={p.to} hash={p.hash} className="group flex flex-col rounded-xl border border-border bg-card p-7 shadow-sm transition-colors hover:border-gold/40">
+                <h3 className="font-display text-xl font-semibold text-card-foreground">{p.t}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{p.d}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  {p.t} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="scroll-mt-20 bg-primary py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">

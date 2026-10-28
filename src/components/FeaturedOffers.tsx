@@ -1,32 +1,37 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
+/** Proposed packages — edit price, scope and CTA here; shown on the homepage and Engagement Models page. */
 export const featuredOffers = [
   {
     name: "AI Deal-Readiness Sprint",
     price: "$4,500",
     unit: "fixed fee · 3 weeks",
     summary:
-      "For organizations facing AI governance and security questionnaires from customers, partners, or auditors.",
+      "A focused three-week engagement to evaluate AI governance readiness and prepare documentation for vendor, customer, and security reviews.",
     includes: [
-      "Inventory of the AI tools and agents in use",
-      "Questionnaire responses drafted with your team",
-      "Core AI governance policies and controls documented",
-      "A complete, auditable response package",
+      "AI use-case and workflow inventory",
+      "Governance gap assessment",
+      "AI risk prioritization",
+      "Policy and oversight recommendations",
+      "Actionable remediation roadmap",
+      "Readiness documentation package",
     ],
+    cta: "Discuss a Readiness Sprint",
   },
   {
-    name: "AI Governance Retainer",
-    price: "$2,500",
+    name: "Ongoing AI Governance Advisory",
+    price: "Starting at $2,500",
     unit: "per month",
     summary:
-      "Ongoing governance support after the sprint — a fractional AI CISO-style function for governance and risk — so your answers stay accurate as your AI use changes.",
+      "Ongoing advisory supporting governance inventories, policy updates, vendor oversight, and responsible AI adoption — a fractional AI governance function for your team.",
     includes: [
-      "Agent and AI tool inventory kept current",
+      "AI and agent inventory kept current",
       "Policy updates as tools and rules change",
-      "Support with new questionnaires and reviews",
+      "Vendor oversight and support with new reviews",
       "Predictable monthly cost",
     ],
+    cta: "Explore Ongoing Governance",
   },
 ] as const;
 
@@ -44,7 +49,7 @@ export function FeaturedOffers({ className = "" }: { className?: string }) {
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Healthcare and financial services teams are increasingly asked to complete an AI vendor
             risk assessment or security questionnaire before a contract is signed. We help you
-            produce a complete, auditable answer — and keep it current.
+            prepare well-documented answers — and keep them current.
           </p>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -67,14 +72,14 @@ export function FeaturedOffers({ className = "" }: { className?: string }) {
                 to="/" hash="contact"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
-                Talk With a Founder
+                {offer.cta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </article>
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-sm text-muted-foreground">
-          Final scope and terms are confirmed in a written statement of work. Work outside the sprint scope is quoted separately.
+          Final scope and terms are confirmed in a written statement of work. Work outside the agreed scope is quoted separately. Engagements support readiness; they do not guarantee certification, regulatory compliance, or questionnaire outcomes.
         </p>
       </div>
     </section>
