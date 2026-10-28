@@ -40,7 +40,7 @@ Philosophy: "AI is becoming more autonomous. Control has to evolve with it."
 
 - Engagement models: https://venusaipros.com/fees
 - Illustrative engagements: https://venusaipros.com/matters
-- Partner program (for MSPs, IT and security providers, and consultancies): https://venusaipros.com/partners
+- Partner program (for fractional CISOs, cybersecurity consultants, MSPs, and healthcare technology advisors): https://venusaipros.com/partners
 - AI Program Assessment: https://venusaipros.com/risk-assessment
 - Insights: https://venusaipros.com/insights
 - Privacy policy: https://venusaipros.com/privacy

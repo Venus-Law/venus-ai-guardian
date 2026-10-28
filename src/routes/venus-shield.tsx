@@ -8,7 +8,7 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const title = "AI Agent Governance & Runtime Controls | Venus Shield";
 const description =
-  "Venus Shield is preparing to enter alpha testing as an AI governance and control layer designed to evaluate permissions, risk, context, and human approval before autonomous AI actions occur.";
+  "Venus Shield is a prototype AI agent governance and authorization layer, designed to apply policy and human-in-the-loop oversight before AI agents act — including in healthcare workflows. Recruiting alpha partners.";
 
 export const Route = createFileRoute("/venus-shield")({
   head: () => ({
