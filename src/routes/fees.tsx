@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { FeaturedOffers } from "@/components/FeaturedOffers";
 import {
   Accordion,
   AccordionContent,
@@ -82,6 +83,8 @@ function FeesPage() {
           </div>
         </div>
       </section>
+
+      <FeaturedOffers className="border-b border-border" />
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

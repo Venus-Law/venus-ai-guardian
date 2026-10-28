@@ -3,6 +3,7 @@ import { ArrowRight, Building2, Compass, Gauge, HeartPulse, Scale, Shield, Wrenc
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { FeaturedOffers } from "@/components/FeaturedOffers";
 import { matters } from "@/lib/matters";
 import heroVideo from "@/assets/hero-brand-video.mp4.asset.json";
 import shareImage from "@/assets/og-share.jpg.asset.json";
@@ -262,6 +263,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <FeaturedOffers />
 
       {/* 4. How engagements work */}
       <section id="engagements" className="border-y border-border bg-secondary/50 py-20 sm:py-28">

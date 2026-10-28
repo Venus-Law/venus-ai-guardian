@@ -63,7 +63,7 @@ export function FeaturedOffers({ className = "" }: { className?: string }) {
                 ))}
               </ul>
               <Link
-                to="/connect"
+                to="/" hash="contact"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
                 Talk With a Founder
