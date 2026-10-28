@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { contactFormSchema, inquiryAreaLabel } from "./contact-schema";
+import { composeInquiryMessage, contactFormSchema, inquiryAreaLabel } from "./contact-schema";
 
 const WINDOW_MINUTES = 10;
 const MAX_PER_WINDOW = 3;
@@ -39,7 +39,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
         inquiry_type: data.inquiryType,
         source_page: data.sourcePage || null,
         inquiry_context: data.context || null,
-        message: data.message,
+        message: composeInquiryMessage(data),
       })
       .select("id")
       .single();
@@ -58,7 +58,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
       serviceArea: inquiryAreaLabel(data),
       aiCompetency: "",
       legalAdviceInterest: data.sourcePage ? `Submitted from ${data.sourcePage}` : "",
-      message: data.message,
+      message: composeInquiryMessage(data),
     };
 
     try {

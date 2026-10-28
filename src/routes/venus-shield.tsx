@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound } from "lucide-react";
+import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound, XCircle } from "lucide-react";
 
 import { ContactForm } from "@/components/ContactForm";
 import { Header } from "@/components/Header";
@@ -8,7 +8,7 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const title = "AI Agent Governance & Runtime Controls | Venus Shield";
 const description =
-  "Venus Shield is preparing to enter alpha testing as an AI governance and control layer designed to evaluate permissions, risk, context, and human approval before autonomous AI actions occur.";
+  "Venus Shield is a prototype AI agent governance and authorization layer, designed to apply policy and human-in-the-loop oversight before AI agents act — including in healthcare workflows. Recruiting alpha partners.";
 
 export const Route = createFileRoute("/venus-shield")({
   head: () => ({
@@ -236,6 +236,67 @@ function VenusShieldPage() {
             Dollar amount is only one signal. The point is that each organization sets its own controls, permissions,
             risk thresholds, and escalation paths.
           </p>
+        </div>
+      </section>
+
+      <section id="healthcare" className="border-t border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Healthcare example</p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            AI Agents Are Beginning to Take Real Actions in Healthcare
+          </h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              Healthcare AI agents increasingly interact with electronic health records, patient scheduling, insurance
+              verification, billing, and administrative systems.
+            </p>
+            <p>
+              Venus Shield is being developed to help organizations define which actions agents may perform
+              automatically, which actions should be blocked, and which require human approval.
+            </p>
+          </div>
+          <div className="mt-12 rounded-xl border border-border bg-card p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Illustrative workflow — not a production healthcare integration
+            </p>
+            <div className="mt-6 flex flex-col items-stretch gap-4 md:flex-row">
+              <div className="flex-1 rounded-lg border border-border bg-secondary/50 p-5">
+                <p className="font-display text-sm font-semibold text-foreground">1. Proposed action</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  An AI agent attempts to modify a patient appointment or update an EHR record.
+                </p>
+              </div>
+              <Arrow />
+              <div className="flex-1 rounded-lg border border-gold/50 bg-secondary/50 p-5">
+                <p className="font-display text-sm font-semibold text-foreground">2. Policy evaluation</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  The action is evaluated against configured organizational policies before execution.
+                </p>
+              </div>
+              <Arrow />
+              <div className="flex-1 space-y-3">
+                <div className="rounded-lg border border-border p-3 text-sm">
+                  <p className="inline-flex items-center gap-2 font-semibold text-primary"><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> ALLOW</p>
+                  <p className="mt-1 text-muted-foreground">Meets the applicable authorization policy.</p>
+                </div>
+                <div className="rounded-lg border border-border p-3 text-sm">
+                  <p className="inline-flex items-center gap-2 font-semibold text-destructive"><XCircle className="h-4 w-4" aria-hidden="true" /> BLOCK</p>
+                  <p className="mt-1 text-muted-foreground">Violates a configured policy.</p>
+                </div>
+                <div className="rounded-lg border border-border p-3 text-sm">
+                  <p className="inline-flex items-center gap-2 font-semibold text-foreground"><UserCheck className="h-4 w-4 text-gold" aria-hidden="true" /> HUMAN REVIEW</p>
+                  <p className="mt-1 text-muted-foreground">Requires approval before proceeding.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Venus Shield is an early-stage prototype in development. Production availability, healthcare integrations,
+            and compliance capabilities are not yet independently validated.
+          </p>
+          <a href="#alpha" className="mt-8 inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">
+            Apply for an Alpha Pilot <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </section>
 
