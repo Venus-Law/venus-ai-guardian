@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AI strategy, implementation, and governance for mid-market organizations in financial services, healthcare, and legal services.",
+          "AI strategy, implementation, and governance for healthcare, financial services, and legal services — including AI vendor risk assessments and AI agent inventories.",
       },
       { property: "og:title", content: "Practical AI, Accountable Implementation | Venus AI" },
       {

@@ -73,6 +73,11 @@ export function Footer() {
                   Engagement Models
                 </Link>
               </li>
+              <li>
+                <Link to="/partners" className="hover:text-foreground">
+                  Partner Program
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -24,6 +24,7 @@ import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as MarketingReviewRouteImport } from './routes/marketing-review'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NeedsAssessmentRouteImport } from './routes/needs-assessment'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PolicyGeneratorRouteImport } from './routes/policy-generator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PromptingSuiteRouteImport } from './routes/prompting-suite'
@@ -145,6 +146,11 @@ const McpRoute = McpRouteImport.update({
 const NeedsAssessmentRoute = NeedsAssessmentRouteImport.update({
   id: '/needs-assessment',
   path: '/needs-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PolicyGeneratorRoute = PolicyGeneratorRouteImport.update({
@@ -413,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
+  '/partners': typeof PartnersRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/prompting-suite': typeof PromptingSuiteRoute
@@ -477,6 +484,7 @@ export interface FileRoutesByTo {
   '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
+  '/partners': typeof PartnersRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/prompting-suite': typeof PromptingSuiteRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/marketing-review': typeof MarketingReviewRoute
   '/mcp': typeof McpRoute
   '/needs-assessment': typeof NeedsAssessmentRoute
+  '/partners': typeof PartnersRoute
   '/policy-generator': typeof PolicyGeneratorRoute
   '/privacy': typeof PrivacyRoute
   '/prompting-suite': typeof PromptingSuiteRoute
@@ -609,6 +618,7 @@ export interface FileRouteTypes {
     | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
+    | '/partners'
     | '/policy-generator'
     | '/privacy'
     | '/prompting-suite'
@@ -673,6 +683,7 @@ export interface FileRouteTypes {
     | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
+    | '/partners'
     | '/policy-generator'
     | '/privacy'
     | '/prompting-suite'
@@ -738,6 +749,7 @@ export interface FileRouteTypes {
     | '/marketing-review'
     | '/mcp'
     | '/needs-assessment'
+    | '/partners'
     | '/policy-generator'
     | '/privacy'
     | '/prompting-suite'
@@ -804,6 +816,7 @@ export interface RootRouteChildren {
   MarketingReviewRoute: typeof MarketingReviewRoute
   McpRoute: typeof McpRoute
   NeedsAssessmentRoute: typeof NeedsAssessmentRoute
+  PartnersRoute: typeof PartnersRoute
   PolicyGeneratorRoute: typeof PolicyGeneratorRoute
   PrivacyRoute: typeof PrivacyRoute
   PromptingSuiteRoute: typeof PromptingSuiteRoute
@@ -948,6 +961,13 @@ declare module '@tanstack/react-router' {
       path: '/needs-assessment'
       fullPath: '/needs-assessment'
       preLoaderRoute: typeof NeedsAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/policy-generator': {
@@ -1337,6 +1357,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingReviewRoute: MarketingReviewRoute,
   McpRoute: McpRoute,
   NeedsAssessmentRoute: NeedsAssessmentRoute,
+  PartnersRoute: PartnersRoute,
   PolicyGeneratorRoute: PolicyGeneratorRoute,
   PrivacyRoute: PrivacyRoute,
   PromptingSuiteRoute: PromptingSuiteRoute,

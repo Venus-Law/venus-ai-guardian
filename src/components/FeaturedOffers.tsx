@@ -20,7 +20,7 @@ export const featuredOffers = [
     price: "$2,500",
     unit: "per month",
     summary:
-      "Ongoing governance support after the sprint, so your answers stay accurate as your AI use changes.",
+      "Ongoing governance support after the sprint — a fractional AI CISO-style function for governance and risk — so your answers stay accurate as your AI use changes.",
     includes: [
       "Agent and AI tool inventory kept current",
       "Policy updates as tools and rules change",
@@ -42,8 +42,9 @@ export function FeaturedOffers({ className = "" }: { className?: string }) {
             Answer the AI questionnaire. Keep the deal moving.
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Healthcare and financial services teams are increasingly asked to prove how they govern AI
-            before a contract is signed. We help you produce a complete, auditable answer — and keep it current.
+            Healthcare and financial services teams are increasingly asked to complete an AI vendor
+            risk assessment or security questionnaire before a contract is signed. We help you
+            produce a complete, auditable answer — and keep it current.
           </p>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">

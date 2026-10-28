@@ -27,3 +27,11 @@
 
 ## Site QA fixes (Oct 16)
 - [x] Industry pages: removed duplicated deliverables block and second contact form (Financial Services, Healthcare, Legal Services)
+
+## Strategy brief execution (Oct 28)
+- [x] Featured offers (AI Deal-Readiness Sprint $4,500 fixed, AI Governance Retainer $2,500/mo) on homepage and Engagement Models page
+- [x] Partner program page (/partners) for MSPs, IT/security firms, and consultancies — no internal terms published; footer link added
+- [x] public/llms.txt for AI answer engines (services, industries, offers, Shield status, founders)
+- [x] High-intent keyword tuning: "AI vendor risk assessment", "AI agent inventory", "healthcare AI governance", "fractional AI CISO" across homepage meta, governance service, healthcare industry, offers section
+- [ ] Google Search Console: connect, verify venusaipros.com, submit sitemap — blocked on user approving the connect card
+- [ ] Publish so all of the above reach venusaipros.com — awaiting user
