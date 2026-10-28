@@ -22,7 +22,6 @@ const industryLinks = [
 const howLinks = [
   { label: "Illustrative engagements", to: "/matters" as const },
   { label: "Engagement Models", to: "/fees" as const },
-  { label: "Partner Program", to: "/partners" as const },
 ];
 
 const aboutLinks = [{ label: "Our Team", to: "/team" as const }];
@@ -37,10 +36,19 @@ const resourceLinks = [
   { label: "Knowledge Assistant", to: "/knowledge" as const },
 ];
 
-const navGroups = [
+type NavLinkItem =
+  | (typeof serviceLinks)[number]
+  | (typeof industryLinks)[number]
+  | (typeof howLinks)[number]
+  | (typeof aboutLinks)[number]
+  | (typeof resourceLinks)[number];
+type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: "/partners" };
+
+const navGroups: NavGroup[] = [
   { label: "Services", links: serviceLinks },
   { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
+  { label: "Partners", to: "/partners" },
   { label: "About", links: aboutLinks },
   { label: "Resources", links: resourceLinks },
 ];
@@ -79,6 +87,23 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {navGroups.map((group) => {
+            if ("to" in group) {
+              const active = isLinkActive(pathname, group.to);
+              return (
+                <Link
+                  key={group.label}
+                  to={group.to}
+                  aria-current={active ? "page" : undefined}
+                  className={`border-b-2 py-2 text-sm font-medium transition-colors hover:text-primary-foreground ${
+                    active
+                      ? "border-primary-foreground text-primary-foreground"
+                      : "border-transparent text-primary-foreground/80"
+                  }`}
+                >
+                  {group.label}
+                </Link>
+              );
+            }
             const groupActive = group.links.some((link) => isLinkActive(pathname, link.to));
             return (
             <div key={group.label} className="group relative">
@@ -148,30 +173,50 @@ export function Header() {
       {mobileOpen && (
         <div className="border-t border-white/10 bg-primary px-4 py-6 lg:hidden">
           <nav className="flex flex-col gap-6">
-            {navGroups.map((group) => (
-              <div key={group.label}>
-                <p className="font-display text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">
-                  {group.label}
-                </p>
-                <div className="mt-3 flex flex-col gap-3">
-                  {group.links.map((link) => (
-                    <Link
-                      key={link.to}
-                      {...("opts" in link ? link.opts : { to: link.to })}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
-                      className={`text-base font-medium transition-colors hover:text-primary-foreground ${
-                        isLinkActive(pathname, link.to)
-                          ? "text-primary-foreground underline decoration-2 underline-offset-4"
-                          : "text-primary-foreground/80"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+            {navGroups.map((group) => {
+              if ("to" in group) {
+                const active = isLinkActive(pathname, group.to);
+                return (
+                  <Link
+                    key={group.label}
+                    to={group.to}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`text-base font-medium transition-colors hover:text-primary-foreground ${
+                      active
+                        ? "text-primary-foreground underline decoration-2 underline-offset-4"
+                        : "text-primary-foreground"
+                    }`}
+                  >
+                    {group.label}
+                  </Link>
+                );
+              }
+              return (
+                <div key={group.label}>
+                  <p className="font-display text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">
+                    {group.label}
+                  </p>
+                  <div className="mt-3 flex flex-col gap-3">
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.to}
+                        {...("opts" in link ? link.opts : { to: link.to })}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
+                        className={`text-base font-medium transition-colors hover:text-primary-foreground ${
+                          isLinkActive(pathname, link.to)
+                            ? "text-primary-foreground underline decoration-2 underline-offset-4"
+                            : "text-primary-foreground/80"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
             <Link
               to="/search"
               search={{ q: "" }}
