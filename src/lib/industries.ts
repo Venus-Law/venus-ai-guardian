@@ -71,7 +71,7 @@ export const industries: Industry[] = [
     metaDescription:
       "AI strategy, implementation, and governance for healthcare organizations: sensitive health information, vendor review, workforce AI use, human oversight, and auditability.",
     intro:
-      "Healthcare organizations see real value in AI and carry real obligations around patient data and patient safety. We help teams build AI governance programs aligned with their regulatory and operational requirements, and implement AI where it clearly belongs.",
+      "Healthcare organizations see real value in AI and carry real obligations around patient data and patient safety. We help teams build healthcare AI governance programs aligned with their regulatory and operational requirements, and implement AI where it clearly belongs.",
     context: [
       "Most healthcare AI risk does not come from a single model. It comes from dozens of tools adopted by different teams, with different data, and no shared view of who approved what.",
       "Clinical and non-clinical uses carry very different stakes. Good governance treats them differently, so scheduling and documentation tools can move quickly while anything touching care gets appropriate review.",
