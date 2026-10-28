@@ -46,9 +46,9 @@ type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: "
 
 const navGroups: NavGroup[] = [
   { label: "Services", links: serviceLinks },
+  { label: "Partners", to: "/partners" },
   { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
-  { label: "Partners", to: "/partners" },
   { label: "About", links: aboutLinks },
   { label: "Resources", links: resourceLinks },
 ];
