@@ -42,4 +42,6 @@
 - [x] Disavow file for spam backlinks saved to Files
 - [x] Publish
 - [x] Google Search Console: venusaipros.com verified, sitemap submitted
-- [ ] Share Philip's Search Console connection with the project owner so Lovable checks can read it (waits on user)
+- [x] Link the shared Google Search Console client to this project
+- [ ] Add the gateway callback as an authorized redirect URI on the Google OAuth client (waits on user, Google Cloud console)
+- [ ] Automatic SEO checks still need a standard Search Console connection shared with the project owner (waits on user)
