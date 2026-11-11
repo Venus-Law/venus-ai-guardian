@@ -9,13 +9,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/needs-assessment")({
   head: () => ({
     meta: [
-      { title: "AI Program Needs Assessment | Venus AI" },
+      { title: "AI Readiness Assessment | Venus AI" },
       {
         name: "description",
         content:
-           "A guided assessment that benchmarks organizational AI maturity across adoption, governance, risk, training, and measurement.",
+           "A free AI readiness assessment that benchmarks your organization's AI maturity across adoption, governance, risk, training, and measurement.",
       },
-      { property: "og:title", content: "AI Program Needs Assessment | Venus AI" },
+      { property: "og:title", content: "AI Readiness Assessment | Venus AI" },
       {
         property: "og:description",
         content:

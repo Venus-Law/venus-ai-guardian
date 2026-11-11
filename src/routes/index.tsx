@@ -11,13 +11,13 @@ import shareImage from "@/assets/og-share.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Practical AI, Accountable Implementation | Venus AI" },
+      { title: "Venus AI | AI Governance Consulting for Regulated Industries" },
       {
         name: "description",
         content:
-          "Healthcare AI consulting and AI governance consulting for regulated businesses: AI readiness assessments, AI risk management, responsible AI implementation, and fractional CISO partnerships.",
+          "Venus AI provides AI governance consulting, AI strategy, and AI implementation for mid-market financial services, healthcare, and legal organizations — including AI readiness assessments and AI vendor risk assessments.",
       },
-      { property: "og:title", content: "Practical AI, Accountable Implementation | Venus AI" },
+      { property: "og:title", content: "Venus AI | AI Governance Consulting for Regulated Industries" },
       {
         property: "og:description",
         content:
