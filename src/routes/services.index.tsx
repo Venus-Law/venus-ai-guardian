@@ -9,13 +9,13 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Services | Venus AI" },
+      { title: "AI Consulting Services: Strategy, Implementation & Governance | Venus AI" },
       {
         name: "description",
         content:
-           "AI strategy, implementation, governance, and intelligent systems that move organizations from experimentation to measurable execution.",
+           "Venus AI consulting services: AI strategy consulting, AI implementation, and AI governance consulting for regulated financial services, healthcare, and legal organizations.",
       },
-      { property: "og:title", content: "Services | Venus AI" },
+      { property: "og:title", content: "AI Consulting Services: Strategy, Implementation & Governance | Venus AI" },
       {
         property: "og:description",
         content:

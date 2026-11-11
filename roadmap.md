@@ -36,3 +36,9 @@
 - [x] Publish so all of the above reach venusaipros.com — publish requested Oct 28
 - [ ] Email DNS: three records still not added at Squarespace — no email sends until fixed
 - [ ] Brief's technical review: full link check, keyboard/contrast, video captions, speed measurements, tool privacy notices, permission testing
+
+## Semrush SEO pass (Nov 2026)
+- [x] Retarget page titles/descriptions to Semrush-backed phrases (brand, AI governance consulting, AI readiness/vendor risk assessment)
+- [x] Disavow file for spam backlinks saved to Files
+- [ ] Publish (waits on user)
+- [ ] Google Search Console connect + verify (waits on user approval) — needed to upload disavow and submit sitemap

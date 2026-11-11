@@ -23,13 +23,13 @@ import { ToolPrivacyNotice } from "@/components/ToolPrivacyNotice";
 export const Route = createFileRoute("/vendor-assessment")({
   head: () => ({
     meta: [
-      { title: "Vendor AI Assessment | Venus AI" },
+      { title: "AI Vendor Risk Assessment | Venus AI" },
       {
         name: "description",
         content:
-          "A guided vendor AI assessment that scores an AI vendor across six risk dimensions and returns a structured scorecard, top priority, and contract requirements before approval.",
+          "A guided AI vendor risk assessment that scores an AI vendor across six risk dimensions and returns a structured scorecard, top priority, and contract requirements before approval.",
       },
-      { property: "og:title", content: "Vendor AI Assessment | Venus AI" },
+      { property: "og:title", content: "AI Vendor Risk Assessment | Venus AI" },
       {
         property: "og:description",
         content:
