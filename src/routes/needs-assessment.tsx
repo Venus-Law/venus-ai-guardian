@@ -13,7 +13,7 @@ export const Route = createFileRoute("/needs-assessment")({
       {
         name: "description",
         content:
-           "A free AI readiness assessment that benchmarks your organization's AI maturity across adoption, governance, risk, training, and measurement.",
+           "A guided AI readiness assessment that benchmarks your organization's AI maturity across adoption, governance, risk, training, and measurement.",
       },
       { property: "og:title", content: "AI Readiness Assessment | Venus AI" },
       {
