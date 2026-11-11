@@ -40,5 +40,6 @@
 ## Semrush SEO pass (Nov 2026)
 - [x] Retarget page titles/descriptions to Semrush-backed phrases (brand, AI governance consulting, AI readiness/vendor risk assessment)
 - [x] Disavow file for spam backlinks saved to Files
-- [ ] Publish (waits on user)
-- [ ] Google Search Console connect + verify (waits on user approval) — needed to upload disavow and submit sitemap
+- [x] Publish
+- [x] Google Search Console: venusaipros.com verified, sitemap submitted
+- [ ] Share Philip's Search Console connection with the project owner so Lovable checks can read it (waits on user)
