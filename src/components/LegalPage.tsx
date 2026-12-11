@@ -71,7 +71,7 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: LegalPag
               <a href="mailto:info@venusaipros.com" className="text-foreground underline underline-offset-4">
                 info@venusaipros.com
               </a>{" "}
-              or +1 (224) 830-3120, Silicon Valley, CA.
+              or +1 (408) 418-8015, Silicon Valley, CA.
             </p>
           </div>
         </div>

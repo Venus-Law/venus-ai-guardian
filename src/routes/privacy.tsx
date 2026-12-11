@@ -155,7 +155,7 @@ function PrivacyPage() {
         {
           heading: "16. Contact us",
           paragraphs: [
-            "Questions, requests, or complaints about this policy can be sent to Venus AI at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions, requests, or complaints about this policy can be sent to Venus AI at info@venusaipros.com or +1 (408) 418-8015, Silicon Valley, CA.",
           ],
         },
       ]}

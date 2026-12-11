@@ -221,8 +221,8 @@ export function PracticeAreaPage({ content }: { content: PracticeAreaContent }) 
             <a href="mailto:info@venusaipros.com" className="hover:text-primary-foreground">
               info@venusaipros.com
             </a>
-            <a href="tel:+12248303120" className="hover:text-primary-foreground">
-              +1 (224) 830-3120
+            <a href="tel:+14084188015" className="hover:text-primary-foreground">
+              +1 (408) 418-8015
             </a>
           </div>
         </div>

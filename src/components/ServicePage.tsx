@@ -59,7 +59,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
         </div>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary-foreground">{CONTACT_EMAIL}</a>
-          <a href="tel:+12248303120" className="hover:text-primary-foreground">+1 (224) 830-3120</a>
+          <a href="tel:+14084188015" className="hover:text-primary-foreground">+1 (408) 418-8015</a>
         </div>
       </div>
     </section>

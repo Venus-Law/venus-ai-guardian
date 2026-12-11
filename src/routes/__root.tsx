@@ -146,7 +146,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description:
              "AI governance, strategy, implementation, and autonomous-agent controls for highly regulated industries.",
           url: "https://venusaipros.com",
-          telephone: "+1-224-830-3120",
+          telephone: "+1-408-418-8015",
           email: "info@venusaipros.com",
           image: "https://venusaipros.com/favicon.png",
           address: {

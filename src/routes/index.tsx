@@ -472,8 +472,8 @@ function Index() {
           </div>
 
           <div className="mt-8 flex justify-center text-sm text-primary-foreground/70">
-            <a href="tel:+12248303120" className="hover:text-primary-foreground">
-              Or call +1 (224) 830-3120
+            <a href="tel:+14084188015" className="hover:text-primary-foreground">
+              Or call +1 (408) 418-8015
             </a>
           </div>
         </div>

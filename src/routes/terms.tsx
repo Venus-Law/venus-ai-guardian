@@ -157,7 +157,7 @@ function TermsPage() {
         {
           heading: "18. Contact us",
           paragraphs: [
-            "Questions about these terms can be sent to Venus AI at info@venusaipros.com or +1 (224) 830-3120, Silicon Valley, CA.",
+            "Questions about these terms can be sent to Venus AI at info@venusaipros.com or +1 (408) 418-8015, Silicon Valley, CA.",
           ],
         },
       ]}
