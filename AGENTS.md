@@ -11,3 +11,6 @@
 - Consulting and Venus Shield alpha inquiries share `contact_inquiries`, separated by `inquiry_type` (`consulting` | `shield_alpha`); the form auto-captures `source_page` and page `inquiry_context`. Why: one delivery pipeline, separable leads.
 
 - Match all SEO and discovery URLs to the verified hosting primary domain; redirects and canonical signals must agree. Why: conflicting hostnames split search signals.
+
+- Fonts are self-hosted: `@font-face` in `src/styles.css` points at CDN assets under `src/assets/fonts/`; never add a third-party font stylesheet. Why: a cross-origin stylesheet blocks first paint.
+- The home hero paints a high-priority `<img>` first and mounts the background video only after window load. Why: the video must not compete with first paint/LCP.

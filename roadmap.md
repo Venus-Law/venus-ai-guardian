@@ -67,3 +67,10 @@
 - [x] Align canonical, Open Graph, structured data, sitemap, robots, and AI discovery addresses with the primary domain
 - [x] Verify all 27 sitemap pages, robots.txt, and the address regression test in preview
 - [ ] Publish the correction to the live site (requires owner publication)
+
+## Home page loading speed (Dec 11, 2026)
+- [x] Improve LCP on `/` (p75 5.4 s from 236 real-visitor readings): fonts self-hosted (no third-party stylesheet before first paint), hero still image loads first at high priority, background video starts after page load
+- [ ] Publish, then re-read real-visitor LCP/FCP for `/` after a few days of traffic (waits on publish and new visits)
+
+## Google Search Console (Dec 11, 2026)
+- [x] venusaipros.com verified for Micah's account, added as a property, sitemap submitted

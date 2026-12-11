@@ -1,4 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import headingFont from "@/assets/fonts/space-grotesk-latin.woff2.asset.json";
+import bodyFont from "@/assets/fonts/dm-sans-latin.woff2.asset.json";
 import {
   Outlet,
   Link,
@@ -159,17 +161,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href:
-          "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400..700&display=swap",
-      },
+      { rel: "preload", as: "font", type: "font/woff2", href: headingFont.url, crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: bodyFont.url, crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),

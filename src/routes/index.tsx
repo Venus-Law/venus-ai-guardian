@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, Compass, Gauge, HeartPulse, Scale, Shield, Wrench } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -122,6 +123,20 @@ const sampleDeliverables = [
 ] as const;
 
 function Index() {
+  // The background video starts only after the page has finished loading, so it
+  // never competes with the first paint; the still image shows until then.
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.readyState === "complete") {
+      setVideoReady(true);
+      return;
+    }
+    const start = () => setVideoReady(true);
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -129,17 +144,26 @@ function Index() {
       {/* Hero */}
       <section className="relative flex min-h-[calc(100svh-2rem)] items-center overflow-hidden bg-primary">
         <div className="absolute inset-0">
-          <video
-            className="h-full w-full object-cover motion-reduce:hidden"
-            src={heroVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={shareImage.url}
-            aria-hidden="true"
+          <img
+            src={shareImage.url}
+            alt=""
+            fetchPriority="high"
+            width={1200}
+            height={630}
+            className="absolute inset-0 size-full object-cover"
           />
+          {videoReady && (
+            <video
+              className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+              src={heroVideo.url}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={shareImage.url}
+              aria-hidden="true"
+            />
+          )}
           <div className="absolute inset-0 bg-primary/80" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-primary/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40" />
