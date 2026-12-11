@@ -25,10 +25,10 @@ export const Route = createFileRoute("/matters/$slug")({
         { property: "og:title", content: matter.metaTitle },
         { property: "og:description", content: matter.metaDescription },
         { property: "og:type", content: "article" },
-       { property: "og:url", content: `https://venusaipros.com/matters/${matter.slug}` },
+       { property: "og:url", content: `https://www.venusaipros.com/matters/${matter.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-     links: [{ rel: "canonical", href: `https://venusaipros.com/matters/${matter.slug}` }],
+     links: [{ rel: "canonical", href: `https://www.venusaipros.com/matters/${matter.slug}` }],
       scripts: [breadcrumbScript([{ name: "Representative Matters", path: "/matters" }, { name: matter.title, path: `/matters/${matter.slug}` }])],
     };
   },

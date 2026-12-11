@@ -36,10 +36,10 @@ export const Route = createFileRoute("/vendor-assessment")({
           "Score an AI vendor across data, IP, liability, performance, compliance, and governance — get a risk scorecard, top priority, and contract requirements.",
       },
       { property: "og:type", content: "website" },
-       { property: "og:url", content: "https://venusaipros.com/vendor-assessment" },
+       { property: "og:url", content: "https://www.venusaipros.com/vendor-assessment" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-     links: [{ rel: "canonical", href: "https://venusaipros.com/vendor-assessment" }],
+     links: [{ rel: "canonical", href: "https://www.venusaipros.com/vendor-assessment" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },

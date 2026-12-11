@@ -1,4 +1,4 @@
-export const SITE_URL = "https://venusaipros.com";
+export const SITE_URL = "https://www.venusaipros.com";
 
 export type Crumb = { name: string; path: string };
 

@@ -40,10 +40,10 @@ export const Route = createFileRoute("/fees")({
           "Three primary engagement models — projects, advisory retainers, and transformation programs — plus additional structures for specific situations.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://venusaipros.com/fees" },
+      { property: "og:url", content: "https://www.venusaipros.com/fees" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://venusaipros.com/fees" }],
+    links: [{ rel: "canonical", href: "https://www.venusaipros.com/fees" }],
     scripts: [
       breadcrumbScript([{ name: "Engagement Models", path: "/fees" }]),
       { type: "application/ld+json", children: JSON.stringify(faqSchema) },

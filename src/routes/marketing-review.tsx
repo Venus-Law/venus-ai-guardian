@@ -31,10 +31,10 @@ export const Route = createFileRoute("/marketing-review")({
           "Screen marketing content for claims substantiation, disclosure, privacy, and channel compliance risk.",
       },
       { property: "og:type", content: "website" },
-       { property: "og:url", content: "https://venusaipros.com/marketing-review" },
+       { property: "og:url", content: "https://www.venusaipros.com/marketing-review" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-     links: [{ rel: "canonical", href: "https://venusaipros.com/marketing-review" }],
+     links: [{ rel: "canonical", href: "https://www.venusaipros.com/marketing-review" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },

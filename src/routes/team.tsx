@@ -22,10 +22,10 @@ export const Route = createFileRoute("/team")({
           "Meet Micah Thorner, Venus AI Co-Founder, CEO & CTO, and explore her AI strategy, governance, privacy, and technology experience.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://venusaipros.com/team" },
+      { property: "og:url", content: "https://www.venusaipros.com/team" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://venusaipros.com/team" }],
+    links: [{ rel: "canonical", href: "https://www.venusaipros.com/team" }],
   }),
   component: TeamPage,
 });

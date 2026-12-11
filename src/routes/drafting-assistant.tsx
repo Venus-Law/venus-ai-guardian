@@ -57,10 +57,10 @@ export const Route = createFileRoute("/drafting-assistant")({
            "Capture the intake brief, choose a baseline, assemble clause positions, and get a risk-flagged first draft for qualified review.",
       },
       { property: "og:type", content: "website" },
-       { property: "og:url", content: "https://venusaipros.com/drafting-assistant" },
+       { property: "og:url", content: "https://www.venusaipros.com/drafting-assistant" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-     links: [{ rel: "canonical", href: "https://venusaipros.com/drafting-assistant" }],
+     links: [{ rel: "canonical", href: "https://www.venusaipros.com/drafting-assistant" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/tools" },

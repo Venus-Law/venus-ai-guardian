@@ -16,7 +16,7 @@ export const Route = createFileRoute("/industries/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Not found | Venus AI" }, { name: "robots", content: "noindex" }] };
     const { industry } = loaderData;
-    const url = `https://venusaipros.com/industries/${params.slug}`;
+    const url = `https://www.venusaipros.com/industries/${params.slug}`;
     return {
       meta: [
         { title: industry.metaTitle },
