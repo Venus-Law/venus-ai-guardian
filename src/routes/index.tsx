@@ -164,7 +164,7 @@ function Index() {
                 hash="contact"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Talk With a Founder
+                Talk with a Founder
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
