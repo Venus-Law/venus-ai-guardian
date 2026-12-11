@@ -9,7 +9,7 @@ const serviceLinks = [
   { label: "AI Implementation", to: "/services/implementation" as const },
   { label: "AI Governance", to: "/services/governance" as const },
   { label: "AI Tools & Solutions", to: "/services/tools" as const },
-  { label: "Venus Shield (Pre-alpha)", to: "/venus-shield" as const },
+  { label: "Venus Shield (pilot testing open for applications)", to: "/venus-shield" as const },
 ];
 
 const industryLinks = [
