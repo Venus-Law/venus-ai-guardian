@@ -45,7 +45,7 @@ type Founder = {
 const founders: Founder[] = [
   {
     name: "Micah Thorner",
-    title: "Co-Founder, CEO & CTO",
+    title: "FOUNDER & CEO",
     subtitle: "AI, Technology, Privacy & Governance",
     email: "micah@venusaipros.com",
     photo: micahHeadshot.url,
