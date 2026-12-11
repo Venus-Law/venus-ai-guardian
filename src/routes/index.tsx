@@ -416,13 +416,11 @@ function Index() {
               Founder-led from first conversation to delivery.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              Micah Thorner brings more than 15 years across AI, technology, privacy, and governance, including
-              in-house roles at Roku and Adobe. Philip Obermeyer Jr. leads commercial strategy, partnerships, and
-              growth. Their prior employers are listed to describe experience; they are not Venus AI clients.
+              Micah Thorner brings more than 18 years' experience across AI, technology, privacy, and governance, including in-house, intergovernmental, and law firm roles.
             </p>
           </div>
           <Link to="/team" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            Meet the founders
+            Meet the founder
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
 
