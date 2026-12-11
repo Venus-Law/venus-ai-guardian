@@ -184,6 +184,8 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Second Search Console owner: head() keeps only one meta per name, so this one is rendered directly. */}
+        <meta name="google-site-verification" content="EdjWBO8Mt6rHecFurxbgxJ8W3o7OYHTGIbqkfHtP-r4" />
       </head>
       <body>
         {children}
