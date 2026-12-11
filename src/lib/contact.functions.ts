@@ -62,7 +62,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
     };
 
     try {
-      await sendTemplateEmail("inquiry-notification", "philip@venusaipros.com", {
+      await sendTemplateEmail("inquiry-notification", "micah@venusaipros.com", {
         templateData,
         idempotencyKey: `inquiry-notification-${inquiryId}`,
         replyTo: data.email,
@@ -75,7 +75,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
       await sendTemplateEmail("inquiry-confirmation", data.email, {
         templateData,
         idempotencyKey: `inquiry-confirmation-${inquiryId}`,
-        replyTo: "philip@venusaipros.com",
+        replyTo: "micah@venusaipros.com",
       });
     } catch (emailError) {
       console.error("[contact] failed to send inquiry confirmation", emailError);

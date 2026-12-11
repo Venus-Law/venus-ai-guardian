@@ -58,6 +58,6 @@
 - [x] Inspect sender status and existing inquiry email triggers
 - [x] Correct confirmation branding and remove unsupported response-time wording
 - [ ] Restore and verify notify.venusaipros.com (expired project setup; no sender domain registered in workspace, requires owner setup and DNS action)
-- [ ] Align notification recipient and confirmation reply address (waits on owner's chosen notification address)
-- [ ] Submit a real test inquiry, confirm saved row and both send events, then delete only that test row (waits on verified sender and approved test email address)
+- [x] Align notification recipient and confirmation reply address to micah@venusaipros.com
+- [ ] Submit a real test inquiry using approved test recipient micah@venusaipros.com, confirm saved row and both send events, then delete only that test row (waits on verified sender)
 - [ ] Check portal inquiry email coverage after recipient is confirmed (portal currently saves inquiries without sending emails)
