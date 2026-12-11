@@ -23,15 +23,14 @@ const Email = ({ name, serviceArea, message }: Props) => (
     <Preview>We received your inquiry — Venus AI</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={eyebrow}>Venus AI and Data Protection Legal Consultants</Text>
+        <Text style={eyebrow}>Venus AI</Text>
         <Heading style={heading}>Thank you for reaching out</Heading>
         <Text style={body}>
           {name ? `Hi ${name},` : 'Hello,'}
         </Text>
         <Text style={body}>
-          We received your inquiry{serviceArea ? ` about ${serviceArea}` : ''} and a member of our
-          team will follow up shortly. If your matter is time-sensitive, you can reach us directly
-          at info@venusaipros.com or +1 (224) 830-3120.
+          We received your inquiry{serviceArea ? ` about ${serviceArea}` : ''}.
+          Thank you for contacting Venus AI.
         </Text>
         {message ? (
           <>
@@ -42,8 +41,7 @@ const Email = ({ name, serviceArea, message }: Props) => (
         ) : null}
         <Hr style={hr} />
         <Text style={fine}>
-          This message is for general information only and does not constitute legal advice or
-          create a professional engagement.
+          Submitting an inquiry does not create a consulting engagement.
         </Text>
       </Container>
     </Body>

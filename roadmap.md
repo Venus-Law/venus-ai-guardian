@@ -53,3 +53,11 @@
 - [x] Link the shared Google Search Console client to this project
 - [ ] Add the gateway callback as an authorized redirect URI on the Google OAuth client (waits on user, Google Cloud console)
 - [ ] Automatic SEO checks still need a standard Search Console connection shared with the project owner (waits on user)
+
+## Inquiry email verification and tests (Dec 11, 2026)
+- [x] Inspect sender status and existing inquiry email triggers
+- [x] Correct confirmation branding and remove unsupported response-time wording
+- [ ] Restore and verify notify.venusaipros.com (expired project setup; no sender domain registered in workspace, requires owner setup and DNS action)
+- [ ] Align notification recipient and confirmation reply address (waits on owner's chosen notification address)
+- [ ] Submit a real test inquiry, confirm saved row and both send events, then delete only that test row (waits on verified sender and approved test email address)
+- [ ] Check portal inquiry email coverage after recipient is confirmed (portal currently saves inquiries without sending emails)
