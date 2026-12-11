@@ -4,7 +4,6 @@ import { ArrowRight, Mail, UserRound, Plus, Minus } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import philipHeadshot from "@/assets/philip-obermeyer.jpg.asset.json";
 import micahHeadshot from "@/assets/micah-thorner.jpg.asset.json";
 
 export const Route = createFileRoute("/team")({
@@ -14,13 +13,13 @@ export const Route = createFileRoute("/team")({
       {
         name: "description",
         content:
-"Meet the Venus AI founders: Micah Thorner, Co-Founder, CEO & CTO — AI, technology, privacy and governance, and Philip Obermeyer Jr., Co-Founder, COO & CBO.",
+"Meet Micah Thorner, Venus AI Co-Founder, CEO & CTO, with experience in AI, technology, privacy, and governance.",
       },
       { property: "og:title", content: "Leadership | Venus AI" },
       {
         property: "og:description",
         content:
-          "The people behind Venus AI: AI strategy, governance, privacy, and technology leadership paired with commercial and go-to-market experience.",
+          "Meet Micah Thorner, Venus AI Co-Founder, CEO & CTO, and explore her AI strategy, governance, privacy, and technology experience.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://venusaipros.com/team" },
@@ -77,29 +76,7 @@ const founders: Founder[] = [
       "Micah earned her J.D. from Georgetown University Law Center and holds the CIPP/E privacy credential.",
     ],
   },
-  {
-    name: "Philip Obermeyer Jr.",
-    title: "Co-Founder, COO & CBO",
-    email: "philip@venusaipros.com",
-    photo: philipHeadshot.url,
-    summary:
-      "Business builder and commercial leader responsible for Venus AI\u2019s growth, partnerships, market expansion, and go-to-market execution, with a track record spanning technology scaling and operational leadership.",
-    focus: [
-      "Commercial strategy and revenue growth",
-      "Strategic partnerships and alliances",
-      "Market expansion and go-to-market execution",
-      "Brand development and commercial infrastructure",
-    ],
-    bio: [
-      "Philip Obermeyer Jr. is Co-Founder, Chief Operating Officer, and Chief Business Officer of Venus AI, where he leads the company\u2019s commercial strategy, revenue growth, strategic partnerships, market expansion, brand development, go-to-market execution, and day-to-day operations.",
-      "Philip is a business builder with a track record of operating in fast-moving, high-pressure environments and turning relationships, strategy, and execution into growth. At Venus AI, he is responsible for building the commercial engine around the company\u2019s technology\u2014identifying new markets, developing strategic alliances, creating revenue opportunities, and positioning Venus AI as a long-term partner to founders, executives, investors, and technology companies.",
-      "Before co-founding Venus AI, Philip held senior sales and growth leadership roles at Luxrally Travel, where he helped scale the company during a period of rapid growth. His work included expanding the organization\u2019s sales network, developing high-value partnerships, strengthening market relationships, and helping drive the business from an emerging company into a larger commercial operation.",
-      "His leadership experience began long before the technology world. Philip spent more than a decade in emergency medical services and held command-level leadership roles, giving him firsthand experience managing teams, coordinating operations, making decisions under pressure, and leading in environments where accountability matters.",
-      "That combination of commercial growth experience and operational leadership shapes how Philip approaches business today. He is equally comfortable in a boardroom, inside a startup ecosystem, or sitting across the table from a founder working through the next stage of a company\u2019s growth.",
-      "Philip\u2019s approach is relationship-driven but results-focused. He believes the strongest partnerships are built by understanding where a business is going, finding where interests genuinely align, and creating opportunities that deliver value for both sides.",
-      "As Chief Operating Officer and Chief Business Officer, Philip is helping turn Venus AI\u2019s technical capabilities into a scalable business\u2014building the partnerships, market presence, revenue strategy, operations, and commercial infrastructure required for the company\u2019s next stage of growth.",
-    ],
-  },
+
 ];
 
 function FounderCard({ person }: { person: Founder }) {
