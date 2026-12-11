@@ -5,6 +5,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  redirect,
   useRouter,
   HeadContent,
   Scripts,
@@ -83,6 +84,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Links pasted into posts sometimes pick up a closing bracket (e.g. "/venus-shield)").
+  // No page address ends with one, so send those visitors to the intended page.
+  beforeLoad: ({ location }) => {
+    const cleaned = location.pathname.replace(/(?:\)|%29)+$/i, "");
+    if (cleaned !== location.pathname) {
+      throw redirect({ href: (cleaned || "/") + location.searchStr + (location.hash ? `#${location.hash}` : ""), statusCode: 301 });
+    }
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
