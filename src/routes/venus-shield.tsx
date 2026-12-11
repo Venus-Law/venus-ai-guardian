@@ -295,7 +295,7 @@ function VenusShieldPage() {
             and compliance capabilities are not yet independently validated.
           </p>
           <a href="#alpha" className="mt-8 inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">
-            Apply for an Alpha Pilot <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Apply to join our Pilot Program <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
