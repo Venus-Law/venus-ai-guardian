@@ -14,3 +14,4 @@
 
 - Fonts are self-hosted: `@font-face` in `src/styles.css` points at CDN assets under `src/assets/fonts/`; never add a third-party font stylesheet. Why: a cross-origin stylesheet blocks first paint.
 - The home hero paints a high-priority `<img>` first and mounts the background video only after window load. Why: the video must not compete with first paint/LCP.
+- Keep governance-specific inquiry placement and calls to action scoped by service slug in the shared service page; other services retain their journey. Why: conversion changes must not reroute unrelated services.

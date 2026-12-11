@@ -1,5 +1,10 @@
 # Roadmap
 
+## AI Governance inquiry journey (Dec 11, 2026)
+- [x] Clarify buyer triggers, concrete deliverables, founder-led next steps, and Sprint links
+- [x] Place the governance inquiry ahead of the self-assessment and other services
+- [x] Verify desktop/mobile layout, Sprint navigation, and a saved test inquiry; remove only the test record
+
 - [x] Publish site so AI Program Assessment wizard is live on venusaiconsulting.com
 - [x] Run a real assessment through the wizard as a visitor (live site)
 - [x] Confirm the submission appears in admin risk-assessment list and Service Areas page

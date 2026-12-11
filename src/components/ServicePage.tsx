@@ -3,7 +3,8 @@ import { ArrowRight, Check } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ContactForm } from "@/components/ContactForm";
+import { ContactForm, CONTACT_EMAIL } from "@/components/ContactForm";
+import { Button } from "@/components/ui/button";
 import { AiProgramAssessment } from "@/components/AiProgramAssessment";
 import {
   Accordion,
@@ -28,8 +29,8 @@ const serviceFrame: Record<ServiceContent["slug"], { audience: string; problems:
     participation: "A workflow owner, the people who do the work today, and IT or security input for integration and access.",
   },
   governance: {
-    audience: "Risk, compliance, privacy, legal, and technology leaders responsible for how AI is approved and overseen.",
-    problems: "Policies disconnected from practice, no AI inventory, unclear vendor oversight, and undefined human review.",
+    audience: "Risk, compliance, privacy, legal, and technology leaders at mid-market financial services, healthcare, and legal organizations.",
+    problems: "A customer asks for AI governance evidence. Teams adopt tools without shared approval rules. Vendor reviews stall because ownership and documentation are unclear.",
     participation: "A governance owner and input from risk, privacy, security, and business teams at defined checkpoints.",
   },
   tools: {
@@ -41,6 +42,28 @@ const serviceFrame: Record<ServiceContent["slug"], { audience: string; problems:
 
 export function ServicePage({ content }: { content: ServiceContent }) {
   const others = servicePages.filter((page) => page.slug !== content.slug);
+  const isGovernance = content.slug === "governance";
+  const inquirySection = (
+    <section id="inquiry" className="scroll-mt-24 bg-primary py-24 sm:py-28">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
+            {content.ctaHeadline}
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
+            {content.ctaBody}
+          </p>
+        </div>
+        <div className="mt-12">
+          <ContactForm context={content.title} />
+        </div>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary-foreground">{CONTACT_EMAIL}</a>
+          <a href="tel:+12248303120" className="hover:text-primary-foreground">+1 (224) 830-3120</a>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -57,19 +80,26 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{content.intro}</p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Button asChild className="h-auto whitespace-normal bg-gold px-6 py-3 text-base font-semibold text-gold-foreground hover:bg-gold/90">
               <a
                 href="#inquiry"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Talk With a Founder
+                {isGovernance ? "Discuss your governance challenge" : "Talk With a Founder"}
                 <ArrowRight className="h-4 w-4" />
               </a>
+              </Button>
+              {isGovernance ? (
+                <Button asChild variant="outline" className="h-auto whitespace-normal border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+                  <Link to="/fees" hash="offers">Explore the Readiness Sprint</Link>
+                </Button>
+              ) : (
               <a
                 href="#assessment"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
                 Take the AI Program Assessment
               </a>
+              )}
             </div>
             {content.slug === "governance" && (
               <p className="mt-8 border-l-2 border-gold pl-4 text-base leading-relaxed text-primary-foreground/80">
@@ -210,6 +240,8 @@ export function ServicePage({ content }: { content: ServiceContent }) {
         </div>
       </section>
 
+      {isGovernance && inquirySection}
+
       <section id="assessment" className="border-t border-border py-24 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
@@ -257,31 +289,7 @@ export function ServicePage({ content }: { content: ServiceContent }) {
         </div>
       </section>
 
-      <section id="inquiry" className="bg-primary py-24 sm:py-28">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-              {content.ctaHeadline}
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              {content.ctaBody}
-            </p>
-          </div>
-
-          <div className="mt-12">
-            <ContactForm context={content.title} />
-          </div>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-primary-foreground/70 sm:flex-row sm:gap-8">
-            <a href="mailto:info@venusaipros.com" className="hover:text-primary-foreground">
-              info@venusaipros.com
-            </a>
-            <a href="tel:+12248303120" className="hover:text-primary-foreground">
-              +1 (224) 830-3120
-            </a>
-          </div>
-        </div>
-      </section>
+      {!isGovernance && inquirySection}
 
       <Footer />
     </div>

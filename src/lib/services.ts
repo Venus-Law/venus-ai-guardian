@@ -182,10 +182,10 @@ export const servicePages: ServiceContent[] = [
     title: "AI Governance",
     headline: "AI governance consulting for financial services, healthcare, and legal teams.",
     intro:
-      "Know who decides, who reviews, and who is accountable. Responsible AI programs built to a workable scale: AI agent inventory, risk classification, policy, vendor and model oversight, AI vendor risk assessment support, privacy, and regulatory readiness.",
+      "Turn scattered AI use into clear ownership, practical review steps, and documentation your customers can evaluate. We help mid-market teams inventory AI systems, prioritize risks, and put workable policies and vendor oversight in place.",
     metaTitle: "AI Governance Consulting & AI Vendor Risk Assessment | Venus AI",
     metaDescription:
-      "AI governance program design: AI agent inventory, risk classification, policy, model and vendor oversight, AI vendor risk assessment support, privacy alignment, and board-ready reporting.",
+      "Founder-led AI governance consulting for financial services, healthcare, and legal teams. Explore AI inventory, vendor risk assessment, and the Readiness Sprint.",
     services: [
       {
         title: "Program design",
@@ -218,11 +218,11 @@ export const servicePages: ServiceContent[] = [
       },
     ],
     outcomes: [
-      "A written, current inventory of every AI system in use",
-      "Approval paths that protect the business without stalling it",
-      "Policies staff can follow without asking what they mean",
-      "Evidence you can hand a customer or auditor on request",
-      "Early warning when a system drifts outside its approved use",
+      "An inventory of identified AI systems, their owners, data use, and risk levels",
+      "Documented approval paths and human-review checkpoints",
+      "Practical acceptable-use, privacy, and oversight policies",
+      "Readiness documentation for customer, vendor, and security reviews",
+      "A prioritized remediation roadmap with owners and next steps",
     ],
     process: [
       { title: "Assess", description: "We score your current program across governance, data, vendors, and people." },
@@ -231,6 +231,21 @@ export const servicePages: ServiceContent[] = [
       { title: "Operate", description: "Recurring reviews so the program stays true as systems change." },
     ],
     faqs: [
+      {
+        question: "Is this a fit for our team?",
+        answer:
+          "We focus on mid-market financial services, healthcare, and legal organizations. This is a useful starting point when AI use is expanding without clear ownership, a customer is asking governance questions, or vendor reviews are holding up a decision. You do not need a mature AI program to start a conversation.",
+      },
+      {
+        question: "Can you help with an AI questionnaire or vendor review?",
+        answer:
+          "Yes. The AI Deal-Readiness Sprint focuses on governance readiness and documentation for vendor, customer, and security reviews. It includes an inventory, gap assessment, risk prioritization, policy and oversight recommendations, a remediation roadmap, and a readiness documentation package. The published scope and price are on our Engagement Models page. It supports readiness, not a guarantee of questionnaire approval, certification, or compliance.",
+      },
+      {
+        question: "What happens after I send an inquiry?",
+        answer:
+          "Our founder reviews your challenge and follows up to discuss fit, priorities, and whether a fixed-scope Sprint or ongoing advisory is appropriate. Scope, deliverables, and terms are agreed in a written statement of work before work begins. Sending an inquiry does not create a consulting engagement.",
+      },
       {
         question: "We are small — is governance overkill?",
         answer:
@@ -247,8 +262,8 @@ export const servicePages: ServiceContent[] = [
           "No. Venus AI provides strategic, operational, technology, and governance consulting. Where an engagement requires formal legal advice or representation, that work is provided separately by qualified legal counsel.",
       },
     ],
-    ctaHeadline: "Find out where your program stands.",
-    ctaBody: "Start with the AI Program Assessment, or talk to us about a governance program sized to your business.",
+    ctaHeadline: "Discuss your AI governance challenge.",
+    ctaBody: "Work directly with our founder. Tell us what prompted your inquiry, which AI tools or workflows are involved, and any customer review or decision deadline. We’ll discuss fit and a practical starting scope. Please keep details non-confidential.",
   },
   {
     slug: "tools",
