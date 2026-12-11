@@ -18,12 +18,12 @@ export const Route = createFileRoute("/venus-shield")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.venusaipros.com/venus-shield" },
+      { property: "og:url", content: "https://venusaipros.com/venus-shield" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: "https://www.venusaipros.com/venus-shield" }],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/venus-shield" }],
     scripts: [
       breadcrumbScript([{ name: "Venus Shield", path: "/venus-shield" }]),
       {
@@ -35,8 +35,8 @@ export const Route = createFileRoute("/venus-shield")({
           applicationCategory: "BusinessApplication",
           description:
             "An AI agent governance and control layer preparing to enter alpha testing, designed to evaluate risk, permissions, context, and organizational policy before autonomous AI actions are executed.",
-          url: "https://www.venusaipros.com/venus-shield",
-          publisher: { "@id": "https://www.venusaipros.com/#organization" },
+          url: "https://venusaipros.com/venus-shield",
+          publisher: { "@id": "https://venusaipros.com/#organization" },
         }),
       },
     ],

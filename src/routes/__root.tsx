@@ -103,15 +103,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "@id": "https://www.venusaipros.com/#website",
+          "@id": "https://venusaipros.com/#website",
           name: "Venus AI",
-          url: "https://www.venusaipros.com",
-          publisher: { "@id": "https://www.venusaipros.com/#organization" },
+          url: "https://venusaipros.com",
+          publisher: { "@id": "https://venusaipros.com/#organization" },
           potentialAction: {
             "@type": "SearchAction",
             target: {
               "@type": "EntryPoint",
-              urlTemplate: "https://www.venusaipros.com/search?q={search_term_string}",
+              urlTemplate: "https://venusaipros.com/search?q={search_term_string}",
             },
             "query-input": "required name=search_term_string",
           },
@@ -122,15 +122,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
            "@type": "Organization",
-          "@id": "https://www.venusaipros.com/#organization",
+          "@id": "https://venusaipros.com/#organization",
           name: "Venus AI LLC",
           alternateName: "Venus AI",
           description:
              "AI governance, strategy, implementation, and autonomous-agent controls for highly regulated industries.",
-          url: "https://www.venusaipros.com",
+          url: "https://venusaipros.com",
           telephone: "+1-224-830-3120",
           email: "info@venusaipros.com",
-          image: "https://www.venusaipros.com/favicon.png",
+          image: "https://venusaipros.com/favicon.png",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Silicon Valley",

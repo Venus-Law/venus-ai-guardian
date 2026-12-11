@@ -9,3 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Consulting and Venus Shield alpha inquiries share `contact_inquiries`, separated by `inquiry_type` (`consulting` | `shield_alpha`); the form auto-captures `source_page` and page `inquiry_context`. Why: one delivery pipeline, separable leads.
+
+- Match all SEO and discovery URLs to the verified hosting primary domain; redirects and canonical signals must agree. Why: conflicting hostnames split search signals.

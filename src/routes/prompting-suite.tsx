@@ -35,10 +35,10 @@ export const Route = createFileRoute("/prompting-suite")({
            "Interactive tools for analysis, risk scoring, business development, and drafting, plus practical prompt patterns.",
       },
       { property: "og:type", content: "website" },
-       { property: "og:url", content: "https://www.venusaipros.com/prompting-suite" },
+       { property: "og:url", content: "https://venusaipros.com/prompting-suite" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-     links: [{ rel: "canonical", href: "https://www.venusaipros.com/prompting-suite" }],
+     links: [{ rel: "canonical", href: "https://venusaipros.com/prompting-suite" }],
     scripts: [
       breadcrumbScript([
         { name: "AI Tools", path: "/ai-tools" },

@@ -28,10 +28,10 @@ export const Route = createFileRoute("/tools/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: section.summary },
         { property: "og:type", content: "article" },
-         { property: "og:url", content: `https://www.venusaipros.com/tools/${section.slug}` },
+         { property: "og:url", content: `https://venusaipros.com/tools/${section.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-       links: [{ rel: "canonical", href: `https://www.venusaipros.com/tools/${section.slug}` }],
+       links: [{ rel: "canonical", href: `https://venusaipros.com/tools/${section.slug}` }],
       scripts: [breadcrumbScript([{ name: "AI Tools", path: "/ai-tools" }, { name: "Tool Directory", path: "/tools" }, { name: section.name, path: `/tools/${section.slug}` }])],
     };
   },

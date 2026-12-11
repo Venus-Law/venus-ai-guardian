@@ -22,10 +22,10 @@ export const Route = createFileRoute("/partners")({
           "Deliver AI governance and implementation to your clients with Venus AI behind the work. You keep the client relationship; we bring the AI practice.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.venusaipros.com/partners" },
+      { property: "og:url", content: "https://venusaipros.com/partners" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.venusaipros.com/partners" }],
+    links: [{ rel: "canonical", href: "https://venusaipros.com/partners" }],
     scripts: [
       breadcrumbScript([{ name: "Partner Program", path: "/partners" }]),
     ],

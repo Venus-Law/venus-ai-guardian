@@ -61,3 +61,9 @@
 - [x] Align notification recipient and confirmation reply address to micah@venusaipros.com
 - [ ] Submit a real test inquiry using approved test recipient micah@venusaipros.com, confirm saved row and both send events, then delete only that test row (waits on verified sender)
 - [ ] Check portal inquiry email coverage after recipient is confirmed (portal currently saves inquiries without sending emails)
+
+## Live address consistency (Dec 11, 2026)
+- [x] Confirm both domains connect and www redirects to the non-www primary domain
+- [x] Align canonical, Open Graph, structured data, sitemap, robots, and AI discovery addresses with the primary domain
+- [x] Verify all 27 sitemap pages, robots.txt, and the address regression test in preview
+- [ ] Publish the correction to the live site (requires owner publication)

@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.venusaipros.com/sitemap.xml
+Sitemap: https://venusaipros.com/sitemap.xml

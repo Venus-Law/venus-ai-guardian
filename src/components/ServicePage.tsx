@@ -281,10 +281,10 @@ export function serviceHead(content: ServiceContent) {
       { property: "og:title", content: content.metaTitle },
       { property: "og:description", content: content.metaDescription },
       { property: "og:type", content: "website" },
-       { property: "og:url", content: `https://www.venusaipros.com/services/${content.slug}` },
+       { property: "og:url", content: `https://venusaipros.com/services/${content.slug}` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-     links: [{ rel: "canonical", href: `https://www.venusaipros.com/services/${content.slug}` }],
+     links: [{ rel: "canonical", href: `https://venusaipros.com/services/${content.slug}` }],
     scripts: [
       breadcrumbScript([
         { name: "Services", path: "/services" },

@@ -8,39 +8,39 @@ Philosophy: "AI is becoming more autonomous. Control has to evolve with it."
 ## Company
 
 - Legal entity: Venus AI LLC
-- Canonical site: https://www.venusaipros.com
-- Contact: https://www.venusaipros.com/ (consultation form)
-- Founders: Micah Thorner (Co-Founder, CEO & CTO), Philip Obermeyer Jr. (Co-Founder, COO & CBO) — https://www.venusaipros.com/team
+- Canonical site: https://venusaipros.com
+- Contact: https://venusaipros.com/ (consultation form)
+- Founders: Micah Thorner (Co-Founder, CEO & CTO), Philip Obermeyer Jr. (Co-Founder, COO & CBO) — https://venusaipros.com/team
 
 ## Services
 
-- AI Strategy: https://www.venusaipros.com/services/strategy — AI roadmaps, use-case prioritization, build-vs-buy decisions.
-- AI Implementation: https://www.venusaipros.com/services/implementation — pilots, workflows, and systems delivered with client teams.
-- AI Governance: https://www.venusaipros.com/services/governance — AI agent inventory, risk classification, policy, AI vendor risk assessment support, vendor and model oversight, privacy alignment, board-ready reporting.
-- AI Tools & Solutions: https://www.venusaipros.com/services/tools — practical tools and workflows built around governance requirements.
+- AI Strategy: https://venusaipros.com/services/strategy — AI roadmaps, use-case prioritization, build-vs-buy decisions.
+- AI Implementation: https://venusaipros.com/services/implementation — pilots, workflows, and systems delivered with client teams.
+- AI Governance: https://venusaipros.com/services/governance — AI agent inventory, risk classification, policy, AI vendor risk assessment support, vendor and model oversight, privacy alignment, board-ready reporting.
+- AI Tools & Solutions: https://venusaipros.com/services/tools — practical tools and workflows built around governance requirements.
 
 ## Industries
 
-- Financial Services: https://www.venusaipros.com/industries/financial-services — AI governance, vendor review, model risk, auditability for banks, insurers, fintech, and investment firms.
-- Healthcare: https://www.venusaipros.com/industries/healthcare — healthcare AI governance, clinical vs non-clinical AI classification, sensitive data handling, vendor review, human oversight.
-- Legal Services: https://www.venusaipros.com/industries/legal-services — AI for law firms and legal departments: contract workflows, vendor procurement, privacy and AI governance operations, knowledge management.
+- Financial Services: https://venusaipros.com/industries/financial-services — AI governance, vendor review, model risk, auditability for banks, insurers, fintech, and investment firms.
+- Healthcare: https://venusaipros.com/industries/healthcare — healthcare AI governance, clinical vs non-clinical AI classification, sensitive data handling, vendor review, human oversight.
+- Legal Services: https://venusaipros.com/industries/legal-services — AI for law firms and legal departments: contract workflows, vendor procurement, privacy and AI governance operations, knowledge management.
 
 ## Commercial offers
 
-- AI Deal-Readiness Sprint — $4,500 fixed fee, 3 weeks: inventory of AI tools and agents, drafted questionnaire responses, documented governance policies, an auditable response package for AI governance and security questionnaires. https://www.venusaipros.com/fees
+- AI Deal-Readiness Sprint — $4,500 fixed fee, 3 weeks: inventory of AI tools and agents, drafted questionnaire responses, documented governance policies, an auditable response package for AI governance and security questionnaires. https://venusaipros.com/fees
 - AI Governance Retainer — $2,500/month: current agent and tool inventory, policy updates, support with new questionnaires and reviews.
 
 ## Venus Shield (pre-alpha)
 
-- https://www.venusaipros.com/venus-shield
+- https://venusaipros.com/venus-shield
 - Status: pre-alpha, preparing for alpha testing. Not generally available; capabilities should not be assumed beyond its stated design intent.
 - Design intent: "Control before action" — checks each autonomous AI agent action against organizational policy and human-approval rules before it executes.
 
 ## More
 
-- Engagement models: https://www.venusaipros.com/fees
-- Illustrative engagements: https://www.venusaipros.com/matters
-- Partner program (for fractional CISOs, cybersecurity consultants, MSPs, and healthcare technology advisors): https://www.venusaipros.com/partners
-- AI Program Assessment: https://www.venusaipros.com/risk-assessment
-- Insights: https://www.venusaipros.com/insights
-- Privacy policy: https://www.venusaipros.com/privacy
+- Engagement models: https://venusaipros.com/fees
+- Illustrative engagements: https://venusaipros.com/matters
+- Partner program (for fractional CISOs, cybersecurity consultants, MSPs, and healthcare technology advisors): https://venusaipros.com/partners
+- AI Program Assessment: https://venusaipros.com/risk-assessment
+- Insights: https://venusaipros.com/insights
+- Privacy policy: https://venusaipros.com/privacy
