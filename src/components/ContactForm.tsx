@@ -20,7 +20,7 @@ import {
 import { submitInquiry } from "@/lib/contact.functions";
 import { submitPortalInquiry } from "@/lib/portal.functions";
 
-export const CONTACT_EMAIL = "info@venusaipros.com";
+export const CONTACT_EMAIL = "micah@venusaipros.com";
 
 const copy: Record<InquiryType, { org: string; message: string; hint: string; button: string; success: string }> = {
   consulting: {

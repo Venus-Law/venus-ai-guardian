@@ -65,7 +65,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/venus-shield" className="hover:text-foreground">
-                  Venus Shield (Pre-alpha)
+                  Venus Shield (pilot testing phase)
                 </Link>
               </li>
               <li>
@@ -129,8 +129,8 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0" />
-                <a href="mailto:info@venusaipros.com" className="hover:text-foreground">
-                  info@venusaipros.com
+                <a href="mailto:micah@venusaipros.com" className="hover:text-foreground">
+                  micah@venusaipros.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
