@@ -199,12 +199,10 @@ function TeamPage() {
               Leadership
             </p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground sm:text-5xl">
-              The people behind Venus AI.
+              Leadership
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Venus AI is led by its founders — one side focused on AI strategy, technology,
-              governance, privacy, and responsible implementation, the other on growth, partnerships,
-              market development, and go-to-market execution.
+              Venus AI is led by its founder, bringing deep expertise across AI strategy, technology, governance, privacy, and responsible implementation to turn complex capabilities into practical business outcomes.
             </p>
           </div>
         </div>
@@ -221,10 +219,10 @@ function TeamPage() {
       <section className="border-t border-border bg-secondary/40 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-            Work with us directly.
+            Work directly with our founder.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Every engagement starts with a conversation with a founder, not an intake queue.
+            Every engagement includes a direct conversation with our founder.
           </p>
           <Link
             to="/"
