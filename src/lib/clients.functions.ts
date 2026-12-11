@@ -26,6 +26,10 @@ export type ClientSuggestion = {
 
 const text = (value: unknown, max = 300) => String(value ?? "").trim().slice(0, max);
 
+// Quote PostgREST filter values and keep ilike metacharacters literal.
+const postgrestPattern = (value: string) =>
+  `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/%/g, "\\%").replace(/_/g, "\\_")}"`;
+
 export const listClients = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -165,21 +169,22 @@ export const getClientActivity = createServerFn({ method: "GET" })
       .single<ClientRow>();
     if (error) throw new Error(error.message);
 
-    const { data: allInquiries } = await context.supabase
-      .from("contact_inquiries")
-      .select("id, name, email, company, practice_area, message, created_at")
-      .order("created_at", { ascending: false })
-      .limit(500);
+    const clientEmail = client.email.trim();
+    const clientCompany = client.company.trim();
+    const inquiryFilters = [
+      clientEmail ? `email.ilike.${postgrestPattern(clientEmail)}` : null,
+      clientCompany ? `company.ilike.${postgrestPattern(clientCompany)}` : null,
+    ].filter((filter): filter is string => Boolean(filter));
 
-    const clientEmail = client.email.toLowerCase();
-    const clientCompany = client.company.toLowerCase();
-    const inquiries = (allInquiries ?? []).filter((row) => {
-      const email = (row.email ?? "").toLowerCase();
-      const company = (row.company ?? "").toLowerCase();
-      return (
-        (clientEmail && email === clientEmail) || (clientCompany && company === clientCompany)
-      );
-    });
+    const { data: inquiries, error: inquiriesError } = inquiryFilters.length
+      ? await context.supabase
+          .from("contact_inquiries")
+          .select("id, name, email, company, practice_area, message, created_at")
+          .or(inquiryFilters.join(","))
+          .order("created_at", { ascending: false })
+          .limit(500)
+      : { data: [], error: null };
+    if (inquiriesError) throw new Error(inquiriesError.message);
 
     const org = client.company || client.name;
     const { data: assessments } = await context.supabase
@@ -193,7 +198,8 @@ export const getClientActivity = createServerFn({ method: "GET" })
       .from("proposals")
       .select("id, title, fee_structure, status, recipient_email, sent_at, created_at, body, scope")
       .eq("client_id", client.id)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(500);
 
     return {
       client,

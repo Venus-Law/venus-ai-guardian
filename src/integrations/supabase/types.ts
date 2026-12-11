@@ -24,6 +24,7 @@ export type Database = {
           status: string
           tool_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -58,6 +59,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string
           created_at?: string
@@ -107,6 +109,7 @@ export type Database = {
           submitted_by: string | null
           timeline: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           ai_competency?: string | null
@@ -159,6 +162,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -186,18 +190,19 @@ export type Database = {
           id: string
           jurisdiction: string
           material_type: string
-          result: Json
+          result: NonNullable<Json>
           risk_level: string
           risk_score: number
           summary: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
           id?: string
           jurisdiction: string
           material_type: string
-          result: Json
+          result: NonNullable<Json>
           risk_level: string
           risk_score: number
           summary: string
@@ -208,7 +213,7 @@ export type Database = {
           id?: string
           jurisdiction?: string
           material_type?: string
-          result?: Json
+          result?: NonNullable<Json>
           risk_level?: string
           risk_score?: number
           summary?: string
@@ -229,6 +234,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           client_id: string
@@ -268,7 +274,7 @@ export type Database = {
       risk_assessments: {
         Row: {
           admin_note: string | null
-          answers: Json
+          answers: NonNullable<Json>
           created_at: string
           id: string
           industry: string
@@ -279,12 +285,13 @@ export type Database = {
           reviewed_at: string | null
           risk_percent: number
           risk_tier: string
-          score: Json
+          score: NonNullable<Json>
           submitted_by: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           id?: string
           industry?: string
@@ -295,12 +302,12 @@ export type Database = {
           reviewed_at?: string | null
           risk_percent?: number
           risk_tier?: string
-          score?: Json
+          score?: NonNullable<Json>
           submitted_by?: string | null
         }
         Update: {
           admin_note?: string | null
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           id?: string
           industry?: string
@@ -311,7 +318,7 @@ export type Database = {
           reviewed_at?: string | null
           risk_percent?: number
           risk_tier?: string
-          score?: Json
+          score?: NonNullable<Json>
           submitted_by?: string | null
         }
         Relationships: []
@@ -323,6 +330,7 @@ export type Database = {
           path: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_type?: string | null
           key: string
@@ -344,6 +352,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

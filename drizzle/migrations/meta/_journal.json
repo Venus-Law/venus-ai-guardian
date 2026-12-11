@@ -71,6 +71,13 @@
       "when": 1791845436319,
       "tag": "0009_inquiry_type_and_source",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796955596057,
+      "tag": "0010_index_newest_first_admin_queues",
+      "breakpoints": true
     }
   ]
 }

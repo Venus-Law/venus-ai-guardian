@@ -59,7 +59,8 @@ function PortalPage() {
   const mine = useQuery({
     queryKey: ["my-submissions"],
     queryFn: () => fetchMine({}),
-    refetchInterval: 30_000,
+    // Keep the visible list live without querying while another portal tab is open.
+    refetchInterval: tab === "submissions" ? 30_000 : false,
   });
 
   const items = mine.data?.items ?? [];
@@ -96,7 +97,10 @@ function PortalPage() {
               key={item.key}
               variant={tab === item.key ? "default" : "outline"}
               size="sm"
-              onClick={() => setTab(item.key)}
+              onClick={() => {
+                setTab(item.key);
+                if (item.key === "submissions") void mine.refetch();
+              }}
             >
               {item.label}
             </Button>

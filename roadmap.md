@@ -37,6 +37,14 @@
 - [ ] Email DNS: three records still not added at Squarespace — no email sends until fixed
 - [ ] Brief's technical review: full link check, keyboard/contrast, video captions, speed measurements, tool privacy notices, permission testing
 
+## Database performance and run-cost pass (Dec 2026)
+- [x] Measure project database/function credit usage and database health
+- [x] Inspect slow queries, indexes, table sizes, scheduled work, and application polling
+- [x] Stop portal polling while submission results are hidden and refresh on return
+- [x] Filter client-history inquiries in the database and bound proposal history reads
+- [x] Index recurring newest-first admin queues and verify query plans
+- [x] Verify admin/client and portal behavior, build health, and remaining savings limits
+
 ## Semrush SEO pass (Nov 2026)
 - [x] Retarget page titles/descriptions to Semrush-backed phrases (brand, AI governance consulting, AI readiness/vendor risk assessment)
 - [x] Disavow file for spam backlinks saved to Files
