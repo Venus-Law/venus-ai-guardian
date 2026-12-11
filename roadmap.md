@@ -39,7 +39,7 @@
 - [x] public/llms.txt for AI answer engines (services, industries, offers, Shield status, founders)
 - [x] High-intent keyword tuning: "AI vendor risk assessment", "AI agent inventory", "healthcare AI governance", "fractional AI CISO" across homepage meta, governance service, healthcare industry, offers section
 - [x] Publish so all of the above reach venusaipros.com — publish requested Oct 28
-- [ ] Email DNS: three records still not added at Squarespace — no email sends until fixed
+- [x] Email DNS: notify.venusaipros.com verified; published consulting inquiry generated owner-alert and confirmation send events on Dec 11
 - [ ] Brief's technical review: full link check, keyboard/contrast, video captions, speed measurements, tool privacy notices, permission testing
 
 ## Database performance and run-cost pass (Dec 2026)
@@ -62,9 +62,10 @@
 ## Inquiry email verification and tests (Dec 11, 2026)
 - [x] Inspect sender status and existing inquiry email triggers
 - [x] Correct confirmation branding and remove unsupported response-time wording
-- [ ] Restore and verify notify.venusaipros.com (expired project setup; no sender domain registered in workspace, requires owner setup and DNS action)
+- [x] Restore and verify notify.venusaipros.com (active sender confirmed Dec 11)
 - [x] Align notification recipient and confirmation reply address to micah@venusaipros.com
-- [ ] Submit a real test inquiry using approved test recipient micah@venusaipros.com, confirm saved row and both send events, then delete only that test row (waits on verified sender)
+- [x] Submit a published consulting inquiry using approved recipient micah@venusaipros.com; confirm saved row and owner-alert/confirmation send events, then remove only the identified test row
+- [ ] Confirm owner-alert inbox arrival (waits on Micah; managed email logs confirm sending, not inbox delivery)
 - [ ] Check portal inquiry email coverage after recipient is confirmed (portal currently saves inquiries without sending emails)
 
 ## Live address consistency (Dec 11, 2026)
