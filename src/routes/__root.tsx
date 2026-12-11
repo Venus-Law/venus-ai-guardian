@@ -96,6 +96,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Venus AI LLC" },
       { name: "google-site-verification", content: "76Lzj1nkYN0xRV6CI1vk4WU227mrOegth7BgalwdAFY" },
       { property: "og:site_name", content: "Venus AI" },
+      // Sitewide fallbacks; every content route overrides these with its own values.
+      { property: "og:title", content: "Venus AI | AI Governance & Implementation for Regulated Industries" },
+      {
+        property: "og:description",
+        content:
+          "AI governance, strategy, implementation, and autonomous-agent controls for highly regulated industries.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
