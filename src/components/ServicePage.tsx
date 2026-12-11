@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/accordion";
 import { servicePages, type ServiceContent } from "@/lib/services";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { featuredOffers } from "@/components/FeaturedOffers";
 
 
 const serviceFrame: Record<ServiceContent["slug"], { audience: string; problems: string; participation: string }> = {
@@ -70,6 +71,20 @@ export function ServicePage({ content }: { content: ServiceContent }) {
                 Take the AI Program Assessment
               </a>
             </div>
+            {content.slug === "governance" && (
+              <p className="mt-8 border-l-2 border-gold pl-4 text-base leading-relaxed text-primary-foreground/80">
+                A fixed-scope starting point: {featuredOffers[0].name} — {featuredOffers[0].price},{" "}
+                {featuredOffers[0].unit}.{" "}
+                <Link
+                  to="/fees"
+                  hash="offers"
+                  className="inline-flex items-center gap-1 font-semibold text-gold underline underline-offset-4 hover:text-gold/90"
+                >
+                  See the Sprint scope and price
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </p>
+            )}
           </div>
         </div>
       </section>

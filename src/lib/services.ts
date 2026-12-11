@@ -180,9 +180,9 @@ export const servicePages: ServiceContent[] = [
     eyebrow: "Capability",
     navLabel: "AI Governance",
     title: "AI Governance",
-    headline: "Know who decides, who reviews, and who is accountable.",
+    headline: "AI governance consulting for financial services, healthcare, and legal teams.",
     intro:
-      "Responsible AI programs built to a workable scale: AI agent inventory, risk classification, policy, vendor and model oversight, AI vendor risk assessment support, privacy, and regulatory readiness.",
+      "Know who decides, who reviews, and who is accountable. Responsible AI programs built to a workable scale: AI agent inventory, risk classification, policy, vendor and model oversight, AI vendor risk assessment support, privacy, and regulatory readiness.",
     metaTitle: "AI Governance Consulting & AI Vendor Risk Assessment | Venus AI",
     metaDescription:
       "AI governance program design: AI agent inventory, risk classification, policy, model and vendor oversight, AI vendor risk assessment support, privacy alignment, and board-ready reporting.",
