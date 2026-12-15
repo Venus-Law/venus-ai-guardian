@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { Link, linkOptions, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import logoMark from "@/assets/venus-flagship-logo.png.asset.json";
@@ -62,7 +62,8 @@ function isLinkActive(pathname: string, to: string) {
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
   const isHome = pathname === "/";
 
   return (
@@ -85,7 +86,31 @@ export function Header() {
           )}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
+        <DesktopNavigation pathname={pathname} />
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-primary-foreground lg:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      <div hidden={!mobileOpen} className="border-t border-white/10 bg-primary px-4 py-6 lg:hidden">
+        <MobileNavigation pathname={pathname} onNavigate={closeMenu} />
+      </div>
+    </header>
+  );
+}
+
+
+// Keep link trees stable: opening the menu only changes the surrounding visibility.
+const DesktopNavigation = memo(function DesktopNavigation({ pathname }: { pathname: string }) {
+  return (
+<nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {navGroups.map((group) => {
             if ("to" in group) {
               const active = isLinkActive(pathname, group.to);
@@ -158,21 +183,18 @@ export function Header() {
             Talk With a Founder
           </Link>
         </nav>
+  );
+});
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((open) => !open)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-primary-foreground lg:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <div className="border-t border-white/10 bg-primary px-4 py-6 lg:hidden">
-          <nav className="flex flex-col gap-6">
+const MobileNavigation = memo(function MobileNavigation({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  return (
+<nav className="flex flex-col gap-6">
             {navGroups.map((group) => {
               if ("to" in group) {
                 const active = isLinkActive(pathname, group.to);
@@ -180,7 +202,7 @@ export function Header() {
                   <Link
                     key={group.label}
                     to={group.to}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
                     className={`text-base font-medium transition-colors hover:text-primary-foreground ${
                       active
@@ -202,7 +224,7 @@ export function Header() {
                       <Link
                         key={link.to}
                         {...("opts" in link ? link.opts : { to: link.to })}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={onNavigate}
                         aria-current={isLinkActive(pathname, link.to) ? "page" : undefined}
                         className={`text-base font-medium transition-colors hover:text-primary-foreground ${
                           isLinkActive(pathname, link.to)
@@ -220,7 +242,7 @@ export function Header() {
             <Link
               to="/search"
               search={{ q: "" }}
-              onClick={() => setMobileOpen(false)}
+              onClick={onNavigate}
               className="flex items-center gap-2 text-base font-medium text-primary-foreground/80"
             >
               <Search className="h-4 w-4" />
@@ -228,7 +250,7 @@ export function Header() {
             </Link>
             <Link
               to="/portal"
-              onClick={() => setMobileOpen(false)}
+              onClick={onNavigate}
               className="text-sm font-medium text-primary-foreground/70"
             >
               Client Portal
@@ -236,14 +258,11 @@ export function Header() {
 
             <Link
               to="/" hash="contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={onNavigate}
               className="mt-2 rounded-md bg-primary-foreground px-4 py-3 text-center text-base font-semibold text-primary"
             >
               Talk With a Founder
             </Link>
           </nav>
-        </div>
-      )}
-    </header>
   );
-}
+});

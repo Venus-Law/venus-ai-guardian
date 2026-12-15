@@ -80,3 +80,9 @@
 
 ## Google Search Console (Dec 11, 2026)
 - [x] venusaipros.com verified for Micah's account, added as a property, sitemap submitted
+
+## Home page interaction speed (Dec 15, 2026)
+- [x] Confirm real-visitor worst-page INP and measure desktop/mobile interactions
+- [x] Remove expensive first-click menu mounting and narrow path-only navigation subscriptions
+- [x] Verify desktop/mobile menu navigation, contact anchor, form validation, pixel-identical starting screenshots, and build health; first mobile open measured 496 ms before / 344 ms after at 4× CPU slowdown
+- [ ] Publish and collect fresh real-visitor INP readings (waits on owner publication and new visits)

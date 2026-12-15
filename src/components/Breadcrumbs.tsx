@@ -84,7 +84,7 @@ function buildTrail(pathname: string): Crumb[] {
 }
 
 export function Breadcrumbs() {
-  const { pathname } = useLocation();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const trail = buildTrail(pathname);
   if (trail.length === 0) return null;
 

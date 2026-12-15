@@ -68,7 +68,7 @@ export function ContactForm({
   const sendPublic = useServerFn(submitInquiry);
   const sendPortal = useServerFn(submitPortalInquiry);
   const send = portal ? sendPortal : sendPublic;
-  const { pathname } = useLocation();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const inFlight = useRef(false);
