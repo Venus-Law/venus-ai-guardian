@@ -56,6 +56,12 @@ export function buildSiteCorpus(): KbChunk[] {
     }
   };
 
+  push(
+    "Product resources",
+    "Venus Shield",
+    "/venus-shield",
+    "Venus Shield is an early-stage AI agent governance prototype preparing for alpha testing, not a production product or a guarantee of regulatory compliance. The resource center provides a prototype walkthrough with 12 core workflows and a healthcare overview reading guide for C-level, security, sales, and legal teams. Topics include identity, permissions, policy evaluation, human approval, and audit trails. Consulting inquiries go to /services/governance separately from Shield pilot interest. Confirm current document availability and engagement terms directly with Venus AI.",
+  );
   for (const page of servicePages) {
     push("Capability", page.title, page.path, flatten(page));
   }

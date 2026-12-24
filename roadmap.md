@@ -86,3 +86,8 @@
 - [x] Remove expensive first-click menu mounting and narrow path-only navigation subscriptions
 - [x] Verify desktop/mobile menu navigation, contact anchor, form validation, pixel-identical starting screenshots, and build health; first mobile open measured 496 ms before / 344 ms after at 4× CPU slowdown
 - [ ] Publish and collect fresh real-visitor INP readings (waits on owner publication and new visits)
+
+## Venus Shield document hub (Dec 24, 2026)
+- [x] Add a top-level Venus Shield tab and role-focused document presentation to the existing page
+- [ ] Link verified documents; healthcare PDF publication waits on owner choice about outdated contacts and offer terms
+- [x] Verify desktop/mobile navigation, prototype PDF download, consulting anchor, search result, and build health

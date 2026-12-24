@@ -20,6 +20,13 @@ export type SearchEntry = {
 
 const staticPages: SearchEntry[] = [
   {
+    title: "Venus Shield",
+    path: "/venus-shield",
+    group: "Pages",
+    summary: "AI agent governance prototype, healthcare customer overview, and demo documents for executive, security, sales, and legal teams.",
+    keywords: "shield documents healthcare prototype walkthrough c-level security sales legal agent controls pilot",
+  },
+  {
     title: "Capabilities Overview",
     path: "/services",
     group: "Pages",

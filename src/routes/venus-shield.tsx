@@ -115,7 +115,7 @@ function VenusShieldPage() {
             </h1>
             <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl">
-              Governance for AI agents before autonomous actions reach the real world.
+              Governance for AI agents before autonomous actions reach the real world. Explore the control model, healthcare use cases, and the questions your leadership team should ask.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <a
@@ -126,12 +126,62 @@ function VenusShieldPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#how-it-works"
+                href="#documents"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                See how it is designed to work
+                Explore Shield documents
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="documents" className="scroll-mt-20 border-b border-border bg-secondary/30 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Venus Shield resource center</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Understand the opportunity. Examine the controls.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">A focused reading guide for executives, security teams, sales leaders, and legal teams evaluating AI agent oversight. Start with your business question, then explore the documents.</p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { role: "C-level", question: "Where should AI have authority?", detail: "Explore ownership, business risk, and the decisions that need human oversight." },
+              { role: "Security", question: "What happens before an agent acts?", detail: "Examine identity, permissions, policy evaluation, escalation, and audit trails." },
+              { role: "Sales", question: "How do we address buyer scrutiny?", detail: "Use the healthcare context to prepare conversations about hospital AI reviews and governance evidence." },
+              { role: "Legal", question: "How do policies become controls?", detail: "Review approval boundaries, accountability, and evidence questions with your legal and compliance teams." },
+            ].map(({ role, question, detail }) => (
+              <article key={role} className="rounded-xl border border-border bg-card p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold">{role}</p>
+                <h3 className="mt-3 font-display text-lg font-semibold text-card-foreground">{question}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article className="flex flex-col rounded-2xl border border-gold/40 bg-card p-7 sm:p-9">
+              <FileText className="h-7 w-7 text-gold" aria-hidden="true" />
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Healthcare customer overview · 2 pages</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">The healthcare business case</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">A concise overview of the proposed control model for EHR, scheduling, insurance verification, and billing workflows. A starting point for leadership and hospital-review conversations.</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: agent ownership, permission boundaries, and human approval before sensitive actions.</p>
+              <div className="mt-6 rounded-lg border border-border bg-secondary/50 p-4 text-sm leading-relaxed text-muted-foreground">An updated document is pending confirmation of contact details and engagement terms. For current information, contact Micah at <a href="mailto:micah@venusaipros.com" className="font-semibold text-primary underline underline-offset-4">micah@venusaipros.com</a>.</div>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-border bg-card p-7 sm:p-9">
+              <ClipboardList className="h-7 w-7 text-gold" aria-hidden="true" />
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Prototype walkthrough · 8 pages</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">See the control model in context</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">Walk through 12 core workflows covering agents, policies, action reviews, risks, integrations, and governance reports.</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: security evaluation, operational oversight, and questions to bring to a design-partner conversation.</p>
+              <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
+                <a href={shieldDemoDocument.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">View prototype walkthrough <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download walkthrough</a>
+              </div>
+            </article>
+          </div>
+          <p className="mt-6 max-w-4xl text-sm leading-relaxed text-muted-foreground">These materials describe an early-stage prototype and illustrative workflows, not validated production integrations or a guarantee of compliance. Availability and engagement terms must be confirmed directly with Venus AI.</p>
+          <div className="mt-10 flex flex-col gap-6 rounded-xl border border-border bg-background p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl"><h3 className="font-display text-xl font-semibold text-foreground">Bring us your AI agent governance question.</h3><p className="mt-2 leading-relaxed text-muted-foreground">Need help now? Explore consulting separately from Shield pilot participation, or discuss whether your workflow is a fit for the pilot.</p></div>
+            <div className="flex shrink-0 flex-col gap-3"><Link to="/services/governance" hash="inquiry" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Discuss consulting needs <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><a href="#alpha" className="inline-flex items-center justify-center rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary">Discuss pilot participation</a></div>
           </div>
         </div>
       </section>

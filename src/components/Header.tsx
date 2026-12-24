@@ -9,7 +9,6 @@ const serviceLinks = [
   { label: "AI Implementation", to: "/services/implementation" as const },
   { label: "AI Governance", to: "/services/governance" as const },
   { label: "AI Tools & Solutions", to: "/services/tools" as const },
-  { label: "Venus Shield (pilot testing open for applications)", to: "/venus-shield" as const },
 ];
 
 const industryLinks = [
@@ -42,10 +41,11 @@ type NavLinkItem =
   | (typeof howLinks)[number]
   | (typeof aboutLinks)[number]
   | (typeof resourceLinks)[number];
-type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: "/partners" };
+type NavGroup = { label: string; links: NavLinkItem[] } | { label: string; to: "/partners" | "/venus-shield" };
 
 const navGroups: NavGroup[] = [
   { label: "Services", links: serviceLinks },
+  { label: "Venus Shield", to: "/venus-shield" },
   { label: "Partners", to: "/partners" },
   { label: "Regulated Industries", links: industryLinks },
   { label: "How We Help", links: howLinks },
@@ -110,7 +110,7 @@ export function Header() {
 // Keep link trees stable: opening the menu only changes the surrounding visibility.
 const DesktopNavigation = memo(function DesktopNavigation({ pathname }: { pathname: string }) {
   return (
-<nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
+<nav aria-label="Main" className="hidden items-center gap-3 xl:gap-5 lg:flex">
           {navGroups.map((group) => {
             if ("to" in group) {
               const active = isLinkActive(pathname, group.to);
