@@ -89,5 +89,5 @@
 
 ## Venus Shield document hub (Dec 24, 2026)
 - [x] Add a top-level Venus Shield tab and role-focused document presentation to the existing page
-- [ ] Link verified documents; healthcare PDF publication waits on owner choice about outdated contacts and offer terms
+- [ ] Link the healthcare overview PDF after Micah supplies a corrected copy with current contact details; owner chose to hold the original PDF
 - [x] Verify desktop/mobile navigation, prototype PDF download, consulting anchor, search result, and build health
