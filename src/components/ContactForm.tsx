@@ -35,7 +35,7 @@ const copy: Record<InquiryType, { org: string; message: string; hint: string; bu
     org: "Organization",
     message: "What AI-agent workflow would you like to explore?",
     hint: "Describe the agent workflow at a high level. Please leave out confidential or sensitive information.",
-    button: "Discuss Alpha Partnership",
+    button: "Find out more",
     success:
       "Thank you—your interest has been received. A founder will review it and follow up using the email address you provided. Participation is subject to fit and availability.",
   },

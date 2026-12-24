@@ -122,7 +122,7 @@ function VenusShieldPage() {
                 href="#alpha"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
-                Discuss Alpha Partnership
+                Find out more
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
