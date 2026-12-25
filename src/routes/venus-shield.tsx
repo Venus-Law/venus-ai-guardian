@@ -166,15 +166,16 @@ function VenusShieldPage() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: agent ownership, permission boundaries, and human approval before sensitive actions.</p>
               <div className="mt-6 rounded-lg border border-border bg-secondary/50 p-4 text-sm leading-relaxed text-muted-foreground">An updated document is pending confirmation of contact details and engagement terms. For current information, contact Micah at <a href="mailto:micah@venusaipros.com" className="font-semibold text-primary underline underline-offset-4">micah@venusaipros.com</a>.</div>
             </article>
-            <article className="flex flex-col rounded-2xl border border-border bg-card p-7 sm:p-9">
+            <article id="demo-overview" className="scroll-mt-20 flex flex-col rounded-2xl border border-border bg-card p-7 sm:p-9">
               <ClipboardList className="h-7 w-7 text-gold" aria-hidden="true" />
-              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Prototype walkthrough · 8 pages</p>
-              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">See the control model in context</h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">Walk through 12 core workflows covering agents, policies, action reviews, risks, integrations, and governance reports.</p>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Demo · PDF · 8 pages</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">See the Venus Shield demo, step by step.</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">Explore 12 core workflows, from registering AI agents and maintaining policies to reviewing actions, risks, integrations, audit trails, analytics, and governance reports.</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: security evaluation, operational oversight, and questions to bring to a design-partner conversation.</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Screens show the current prototype and illustrative demo scenarios.</p>
               <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
-                <a href={shieldDemoDocument.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">View prototype walkthrough <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download walkthrough</a>
+                <a href={shieldDemoDocument.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">View demo <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download demo</a>
               </div>
             </article>
           </div>
@@ -250,53 +251,6 @@ function VenusShieldPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section id="demo-overview" className="border-b border-border py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 rounded-2xl border border-border bg-card p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:p-12">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-gold">
-                  <FileText className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Prototype walkthrough · PDF · 8 pages
-                </p>
-              </div>
-              <h2 className="mt-6 max-w-3xl font-display text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl">
-                See the Venus Shield demo, step by step.
-              </h2>
-              <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-                Explore 12 core workflows, from registering AI agents and maintaining policies to reviewing actions,
-                risks, integrations, audit trails, analytics, and governance reports.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Screens show the current prototype and illustrative demo scenarios.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href={shieldDemoDocument.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
-              >
-                View demo overview
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={shieldDemoDocument.url}
-                download="Venus-Shield-Demo-Overview.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-6 py-3.5 text-base font-semibold text-foreground transition-colors hover:bg-secondary"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download PDF
-                <span className="text-xs font-normal text-muted-foreground">(6.2 MB)</span>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
