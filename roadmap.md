@@ -91,3 +91,7 @@
 - [x] Add a top-level Venus Shield tab and role-focused document presentation to the existing page
 - [ ] Link the healthcare overview PDF after Micah supplies a corrected copy with current contact details; owner chose to hold the original PDF
 - [x] Verify desktop/mobile navigation, prototype PDF download, consulting anchor, search result, and build health
+
+## Venus Shield pilot wording (Dec 25, 2026)
+- [x] Replace public alpha wording across pages, inquiry labels, metadata, and discovery summaries; preserve existing inquiry handling and links
+- [x] Verify updated desktop/mobile pages, demo PDF loading, inquiry navigation and pilot option, and build health

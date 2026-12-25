@@ -1,6 +1,6 @@
 # Venus AI
 
-> Venus AI is a consulting firm that helps organizations in highly regulated industries — healthcare, financial services, and legal services — adopt and scale AI without losing control. Services cover AI strategy, AI implementation, AI governance, AI risk management, and AI agent controls. Venus Shield (pre-alpha) is a purpose-built product designed to apply governance policy and human-approval rules before autonomous AI actions execute.
+> Venus AI is a consulting firm that helps organizations in highly regulated industries — healthcare, financial services, and legal services — adopt and scale AI without losing control. Services cover AI strategy, AI implementation, AI governance, AI risk management, and AI agent controls. Venus Shield (prototype preparing for pilot testing) is a purpose-built product designed to apply governance policy and human-approval rules before autonomous AI actions execute.
 
 Core message: "Use more AI. Lose less control."
 Philosophy: "AI is becoming more autonomous. Control has to evolve with it."
@@ -30,10 +30,10 @@ Philosophy: "AI is becoming more autonomous. Control has to evolve with it."
 - AI Deal-Readiness Sprint — $4,500 fixed fee, 3 weeks: inventory of AI tools and agents, drafted questionnaire responses, documented governance policies, an auditable response package for AI governance and security questionnaires. https://venusaipros.com/fees
 - AI Governance Retainer — $2,500/month: current agent and tool inventory, policy updates, support with new questionnaires and reviews.
 
-## Venus Shield (pre-alpha)
+## Venus Shield (prototype preparing for pilot testing)
 
 - https://venusaipros.com/venus-shield
-- Status: pre-alpha, preparing for alpha testing. Not generally available; capabilities should not be assumed beyond its stated design intent.
+- Status: prototype preparing for pilot testing. Not generally available; capabilities should not be assumed beyond its stated design intent.
 - Design intent: "Control before action" — checks each autonomous AI agent action against organizational policy and human-approval rules before it executes.
 
 ## More

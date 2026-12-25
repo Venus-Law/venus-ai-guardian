@@ -39,7 +39,7 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 /** Area label stored with the inquiry: page context if known, otherwise the inquiry type. */
 export function inquiryAreaLabel(values: Pick<ContactFormValues, "inquiryType" | "context">) {
-  if (values.inquiryType === "shield_alpha") return "Venus Shield Alpha Partnership";
+  if (values.inquiryType === "shield_alpha") return "Venus Shield Pilot Program";
   if (values.inquiryType === "partner") return "Partner Program";
   return values.context?.trim() || "Consulting inquiry";
 }
@@ -56,7 +56,7 @@ export const interestOptions: Record<InquiryType, readonly string[]> = {
     "Not sure yet",
   ],
   partner: ["Referral partnership", "White-label partnership", "Co-delivery on client engagements", "Not sure yet"],
-  shield_alpha: ["Alpha pilot", "Design partnership", "General interest"],
+  shield_alpha: ["Pilot testing", "Design partnership", "General interest"],
 };
 
 /** Prepends the structured qualification fields so they travel with the message everywhere it is shown. */

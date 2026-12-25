@@ -190,7 +190,7 @@ function PartnersPage() {
                   "AI governance program design: agent inventory, risk classification, policy, oversight",
                   "AI vendor risk assessment support and questionnaire responses",
                   "AI implementation for prioritized workflows, delivered with client teams",
-                  "Venus Shield (pre-alpha) as an emerging control layer for autonomous AI agents",
+                  "Venus Shield (prototype preparing for pilot testing) as an emerging control layer for autonomous AI agents",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

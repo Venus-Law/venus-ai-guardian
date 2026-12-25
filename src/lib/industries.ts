@@ -49,7 +49,7 @@ export const industries: Industry[] = [
       { title: "Accountability", description: "Named owners for every AI system and a clear escalation path when something goes wrong." },
     ],
     shieldAngle:
-      "Transaction-heavy workflows are one of the clearest cases for action-level controls. Venus Shield, preparing to enter alpha testing, is designed to evaluate an agent's requested action against permissions, policy, and risk before it executes.",
+      "Transaction-heavy workflows are one of the clearest cases for action-level controls. Venus Shield, preparing for pilot testing, is designed to evaluate an agent's requested action against permissions, policy, and risk before it executes.",
     audience:
       "Mid-market banks, credit unions, lenders, wealth, payments, and insurance organizations, and the operations, risk, compliance, and technology leaders inside them.",
     deliverables: [
@@ -88,7 +88,7 @@ export const industries: Industry[] = [
       { title: "Auditability", description: "Documentation and logs that show how AI was used and who reviewed it." },
     ],
     shieldAngle:
-      "As agents begin to message patients, update records, or trigger workflows, organizations need control at the moment of action. Venus Shield, preparing to enter alpha testing, is designed to apply organizational policy and human-approval rules before those actions execute.",
+      "As agents begin to message patients, update records, or trigger workflows, organizations need control at the moment of action. Venus Shield, preparing for pilot testing, is designed to apply organizational policy and human-approval rules before those actions execute.",
     audience:
       "Mid-market providers, payers, and health-technology organizations, and the operations, privacy, compliance, clinical, and technology leaders inside them.",
     deliverables: [
@@ -127,7 +127,7 @@ export const industries: Industry[] = [
       { title: "Qualified human review", description: "Defined review points so AI output is checked by an appropriately qualified person before it is relied on." },
     ],
     shieldAngle:
-      "As legal teams experiment with AI agents for intake, document handling, or matter updates, organizations will need controls at the moment of action. Venus Shield is in pre-alpha and preparing for alpha testing; it is designed to check an agent's requested action against permissions and policy before it executes.",
+      "As legal teams experiment with AI agents for intake, document handling, or matter updates, organizations will need controls at the moment of action. Venus Shield is a prototype preparing for pilot testing; it is designed to check an agent's requested action against permissions and policy before it executes.",
     audience:
       "Law firms, in-house legal departments, and legal operations teams at mid-market organizations, including general counsel, legal operations leaders, knowledge managers, and privacy leads.",
     deliverables: [

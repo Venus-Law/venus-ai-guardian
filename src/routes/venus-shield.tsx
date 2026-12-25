@@ -9,7 +9,7 @@ import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 const title = "AI Agent Governance & Runtime Controls | Venus Shield";
 const description =
-  "Venus Shield is a prototype AI agent governance and authorization layer, designed to apply policy and human-in-the-loop oversight before AI agents act — including in healthcare workflows. Recruiting alpha partners.";
+  "Venus Shield is a prototype AI agent governance and authorization layer, designed to apply policy and human-in-the-loop oversight before AI agents act — including in healthcare workflows. Recruiting pilot testing partners.";
 
 export const Route = createFileRoute("/venus-shield")({
   head: () => ({
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/venus-shield")({
           name: "Venus Shield",
           applicationCategory: "BusinessApplication",
           description:
-            "An AI agent governance and control layer preparing to enter alpha testing, designed to evaluate risk, permissions, context, and organizational policy before autonomous AI actions are executed.",
+            "An AI agent governance and control layer preparing for pilot testing, designed to evaluate risk, permissions, context, and organizational policy before autonomous AI actions are executed.",
           url: "https://venusaipros.com/venus-shield",
           publisher: { "@id": "https://venusaipros.com/#organization" },
         }),
@@ -66,7 +66,7 @@ const decisions = [
   { icon: ClipboardList, label: "Log for review" },
 ];
 
-const alphaFocus = [
+const pilotFocus = [
   "AI agent permissions",
   "Action-level risk evaluation",
   "Human approval workflows",
@@ -105,7 +105,7 @@ function VenusShieldPage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-              Pre-alpha — preparing for alpha testing
+              Prototype — preparing for pilot testing
             </span>
             <p className="mt-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
               Venus Shield
@@ -129,7 +129,7 @@ function VenusShieldPage() {
                 href="#documents"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                Explore Shield documents
+                See the demo
               </a>
             </div>
           </div>
@@ -227,7 +227,7 @@ function VenusShieldPage() {
             A decision point between the agent and the system.
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-            A simplified view of the control model we are validating in alpha. The architecture will evolve with
+            A simplified view of the control model we are validating through pilot testing. The architecture will evolve with
             what we learn from real workflows.
           </p>
 
@@ -431,12 +431,12 @@ function VenusShieldPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold">Limited alpha</p>
+              <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold">Pilot testing</p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-                Venus Shield Alpha Program
+                Venus Shield Pilot Program
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-primary-foreground/85">
-                Venus Shield is in pre-alpha and preparing for alpha testing. The alpha phase will focus on validating the Shield
+                Venus Shield is a prototype preparing for pilot testing. The pilot phase will focus on validating the Shield
                 control model in real-world AI agent environments.
               </p>
               <p className="mt-4 leading-relaxed text-primary-foreground/80">
@@ -451,7 +451,7 @@ function VenusShieldPage() {
             <div>
               <h3 className="font-display text-lg font-semibold text-primary-foreground">Areas of focus may include</h3>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {alphaFocus.map((item) => (
+                {pilotFocus.map((item) => (
                   <li key={item} className="flex items-start gap-3 border-l-2 border-gold pl-4 text-primary-foreground/90">
                     {item}
                   </li>
@@ -460,7 +460,7 @@ function VenusShieldPage() {
             </div>
           </div>
           <div className="mx-auto mt-16 max-w-3xl">
-            <h3 className="text-center font-display text-2xl font-semibold text-primary-foreground">Discuss Alpha Partnership</h3>
+            <h3 className="text-center font-display text-2xl font-semibold text-primary-foreground">Find out more</h3>
             <div className="mt-8">
               <ContactForm inquiryType="shield_alpha" context="Venus Shield" />
             </div>

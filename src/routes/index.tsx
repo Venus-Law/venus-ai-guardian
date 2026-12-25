@@ -200,14 +200,14 @@ function Index() {
               </Link>
             </article>
             <article className="flex flex-col rounded-xl border border-gold/40 bg-card p-8 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold">Prototype · recruiting alpha partners</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold">Prototype · recruiting pilot testing partners</p>
               <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">Venus Shield — AI Agent Governance</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Venus Shield is our emerging technology platform designed to evaluate AI-agent actions before execution,
                 enforce defined policies, and support human oversight.
               </p>
               <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">
-                Venus Shield is currently in prototype development and recruiting qualified alpha and design partners.
+                Venus Shield is currently in prototype development and recruiting qualified pilot testing and design partners.
               </p>
               <Link to="/venus-shield" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                 Explore Venus Shield <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -441,7 +441,7 @@ function Index() {
             {[
               { t: "Schedule a Consultation", d: "For businesses seeking AI implementation, strategy, and governance services.", to: "/", hash: "contact" },
               { t: "Become a Partner", d: "For fractional CISOs, cybersecurity firms, MSPs, and strategic channel partners.", to: "/partners", hash: "contact" },
-              { t: "Explore Venus Shield", d: "For companies interested in agent governance, controlled pilots, and alpha partnerships.", to: "/venus-shield", hash: "alpha" },
+              { t: "Explore Venus Shield", d: "For companies interested in agent governance, controlled pilots, and pilot testing partnerships.", to: "/venus-shield", hash: "alpha" },
             ].map((p) => (
               <Link key={p.t} to={p.to} hash={p.hash} className="group flex flex-col rounded-xl border border-border bg-card p-7 shadow-sm transition-colors hover:border-gold/40">
                 <h3 className="font-display text-xl font-semibold text-card-foreground">{p.t}</h3>
