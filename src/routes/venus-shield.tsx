@@ -174,8 +174,8 @@ function VenusShieldPage() {
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: security evaluation, operational oversight, and questions to bring to a design-partner conversation.</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Screens show the current prototype and illustrative demo scenarios.</p>
               <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
-                <a href={shieldDemoDocument.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">View demo <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download demo</a>
+                <a href={shieldDemoDocument.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground hover:bg-gold/90">View demo PDF <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download demo PDF</a>
               </div>
             </article>
           </div>
