@@ -5,6 +5,7 @@ import { ArrowRight, Mail, Plus, Minus } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import micahHeadshot from "@/assets/micah-thorner.jpg.asset.json";
+import yogeshHeadshot from "@/assets/yogesh-bhandari-headshot.png.asset.json";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -82,6 +83,7 @@ const founders: Founder[] = [
   {
     name: "Yogesh Bhandari",
     title: "Co-Founder and CTO",
+    photo: yogeshHeadshot.url,
     subtitle: "Engineering Leadership, Cloud Architecture & Applied AI",
     website: "https://yogeshbhandari.com/about/",
     summary:
