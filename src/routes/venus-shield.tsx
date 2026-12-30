@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound, XCircle, Download, FileText } from "lucide-react";
+import { ArrowRight, Bot, CheckCircle2, ClipboardList, Ban, ShieldCheck, UserCheck, AlertTriangle, KeyRound, XCircle, Download, FileText, Play } from "lucide-react";
 
+import shieldDemoPoster from "@/assets/venus-shield-demo-video-poster.webp.asset.json";
 import shieldDemoDocument from "@/assets/venus-shield-demo-overview.pdf.asset.json";
 import { ContactForm } from "@/components/ContactForm";
 import { Header } from "@/components/Header";
@@ -95,6 +97,53 @@ function Arrow() {
   return <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 rotate-90 self-center text-gold md:rotate-0" />;
 }
 
+const DEMO_VIDEO_ID = "MMwbJ2i0_OA";
+
+// The player loads only after a click, so the page stays fast and nothing
+// is requested from YouTube until the visitor chooses to watch.
+function DemoVideo() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div>
+      <div className="relative aspect-video overflow-hidden rounded-lg border border-gold/40 bg-black shadow-2xl">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0`}
+            title="Venus Shield demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label="Play the Venus Shield demo video"
+            className="group absolute inset-0 size-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            <img
+              src={shieldDemoPoster.url}
+              alt=""
+              width={640}
+              height={360}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <span className="absolute inset-0 bg-primary/30 transition-colors group-hover:bg-primary/10" aria-hidden="true" />
+            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-gold-foreground shadow-lg transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
+              <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
+            </span>
+          </button>
+        )}
+      </div>
+      <p className="mt-3 text-sm text-primary-foreground/70">
+        Watch the Venus Shield demo. Screens show the current prototype with fictional data.
+      </p>
+    </div>
+  );
+}
+
 function VenusShieldPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -102,6 +151,7 @@ function VenusShieldPage() {
 
       <section className="bg-primary pt-16">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
+          <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-14">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -110,7 +160,7 @@ function VenusShieldPage() {
             <p className="mt-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
               Venus Shield
             </p>
-            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-primary-foreground sm:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-primary-foreground sm:text-6xl md:text-5xl lg:text-6xl">
               Control Before Action
             </h1>
             <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
@@ -132,6 +182,8 @@ function VenusShieldPage() {
                 See the demo
               </a>
             </div>
+          </div>
+          <DemoVideo />
           </div>
         </div>
       </section>
