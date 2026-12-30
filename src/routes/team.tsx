@@ -247,6 +247,9 @@ function TeamPage() {
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+          {founders.map((person) => (
+            <FounderCard key={person.name} person={person} />
+          ))}
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-6 text-center font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Learn more about our Founders in this short video
@@ -263,9 +266,6 @@ function TeamPage() {
               />
             </div>
           </div>
-          {founders.map((person) => (
-            <FounderCard key={person.name} person={person} />
-          ))}
         </div>
       </section>
 
