@@ -110,8 +110,8 @@ function FounderCard({ person }: { person: Founder }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="grid gap-8 rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-12">
-      <div>
+    <article className="grid gap-8 rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:gap-12 lg:p-10">
+      <div className="min-w-0">
         <div className="flex aspect-square w-full max-w-[260px] items-center justify-center overflow-hidden rounded-xl bg-secondary">
           {person.photo ? (
             <img
@@ -129,10 +129,10 @@ function FounderCard({ person }: { person: Founder }) {
         {person.email && (
           <a
             href={`mailto:${person.email}`}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="mt-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {person.email}
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="break-all">{person.email}</span>
           </a>
         )}
         {person.website && (
@@ -143,7 +143,7 @@ function FounderCard({ person }: { person: Founder }) {
         )}
       </div>
 
-      <div>
+      <div className="min-w-0">
         <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
           {person.name}
         </h2>
@@ -230,7 +230,7 @@ function TeamPage() {
       <Header />
 
       <section className="bg-primary pt-16">
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/70">
               Leadership
@@ -245,12 +245,12 @@ function TeamPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:space-y-12 sm:px-6 lg:px-8">
           {founders.map((person) => (
             <FounderCard key={person.name} person={person} />
           ))}
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-4xl border-t border-border pt-10 sm:pt-12">
             <h2 className="mb-6 text-center font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Learn more about our Founders in this short video
             </h2>
