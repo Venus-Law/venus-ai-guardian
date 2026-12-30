@@ -107,3 +107,7 @@
 ## Venus Shield pilot wording (Dec 25, 2026)
 - [x] Replace public alpha wording across pages, inquiry labels, metadata, and discovery summaries; preserve existing inquiry handling and links
 - [x] Verify updated desktop/mobile pages, demo PDF loading, inquiry navigation and pilot option, and build health
+
+## 2026 Wrapped LinkedIn carousel (Dec 30, 2026)
+- [x] Design and deliver slides: Shield, assessment, tools, partner program and offers, co-founders
+- [x] Add the owner-supplied Founders 2.0 Award for Entrepreneurial Excellence slide
