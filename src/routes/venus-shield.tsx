@@ -220,7 +220,7 @@ function VenusShieldPage() {
               <p className="mt-4 leading-relaxed text-muted-foreground">A concise overview of the proposed control model for EHR, scheduling, insurance verification, and billing workflows. A starting point for leadership and hospital-review conversations.</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: agent ownership, permission boundaries, and human approval before sensitive actions.</p>
               <div className="mt-auto flex pt-7">
-                <a href={shieldExecutiveBrief.url} download="Venus-Shield-Healthcare-Executive-Brief.pdf" className="inline-flex max-w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-center text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Download the Venus Shield for Healthcare Executive Brief</span></a>
+                <a href={shieldExecutiveBrief.url} download="Venus-Shield-Healthcare-Executive-Brief.pdf" className="inline-flex max-w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-center text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Download Executive Briefing</span></a>
               </div>
             </article>
             <article id="demo-overview" className="scroll-mt-20 flex flex-col rounded-2xl border border-border bg-card p-7 sm:p-9">
