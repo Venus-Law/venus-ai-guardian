@@ -227,8 +227,8 @@ function VenusShieldPage() {
               <p className="mt-4 leading-relaxed text-muted-foreground">Explore 12 core workflows, from registering AI agents and maintaining policies to reviewing actions, risks, integrations, audit trails, analytics, and governance reports.</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: security evaluation, operational oversight, and questions to bring to a design-partner conversation.</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Screens show the current prototype and illustrative demo scenarios.</p>
-              <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
-                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download a Shield Overview</a>
+              <div className="mt-auto flex pt-7">
+                <a href={shieldDemoDocument.url} download="Venus-Shield-Demo-Overview.pdf" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4" aria-hidden="true" />Download a Shield Overview</a>
               </div>
             </article>
           </div>
