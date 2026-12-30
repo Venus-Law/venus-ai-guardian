@@ -85,7 +85,7 @@ const founders: Founder[] = [
     title: "Co-Founder and CTO",
     photo: yogeshHeadshot.url,
     subtitle: "Engineering Leadership, Cloud Architecture & Applied AI",
-    website: "https://yogeshbhandari.com/about/",
+    email: "yogesh@venusaipros.com",
     summary:
       "Engineering leader and systems architect with experience building technology teams, modernizing cloud platforms, and designing AI systems. Yogesh combines hands-on software engineering with technical leadership across infrastructure, distributed systems, and reliable delivery.",
     experience: ["CloudCheers", "Gamemano", "Veda Studios", "AITC International", "Numeric Mind"],
