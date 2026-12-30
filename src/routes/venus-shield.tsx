@@ -167,10 +167,10 @@ function VenusShieldPage() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl">
               Governance for AI agents before autonomous actions reach the real world. Explore the control model, healthcare use cases, and the questions your leadership team should ask.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-8 inline-grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
               <a
                 href="#alpha"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3.5 text-base font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent bg-gold whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
               >
                 Find out more
                 <ArrowRight className="h-4 w-4" />
@@ -179,7 +179,7 @@ function VenusShieldPage() {
                 href="https://venus-shield.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
                 Create a Venus Shield Account
               </a>
