@@ -218,7 +218,9 @@ function VenusShieldPage() {
               <h3 className="mt-3 font-display text-2xl font-semibold text-card-foreground">The healthcare business case</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">A concise overview of the proposed control model for EHR, scheduling, insurance verification, and billing workflows. A starting point for leadership and hospital-review conversations.</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Read for: agent ownership, permission boundaries, and human approval before sensitive actions.</p>
-              <div className="mt-6 rounded-lg border border-border bg-secondary/50 p-4 text-sm leading-relaxed text-muted-foreground">Download the Venus Shield for Healthcare Executive Brief</div>
+              <div className="mt-auto flex pt-7">
+                <a href="https://docs.google.com/document/d/1FT18QIdrXjbkkpoTV-AD5tCBRW4SEAQK/export?format=docx&authuser=1&acrobatPromotionSource=gdocs_chrome-convert_to_pdf" target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-center text-sm font-semibold text-foreground hover:bg-secondary"><Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Download the Venus Shield for Healthcare Executive Brief</span></a>
+              </div>
             </article>
             <article id="demo-overview" className="scroll-mt-20 flex flex-col rounded-2xl border border-border bg-card p-7 sm:p-9">
               <ClipboardList className="h-7 w-7 text-gold" aria-hidden="true" />
