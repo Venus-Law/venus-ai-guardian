@@ -150,8 +150,8 @@ function VenusShieldPage() {
       <Header />
 
       <section className="bg-primary pt-16">
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
-          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -160,14 +160,14 @@ function VenusShieldPage() {
             <p className="mt-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
               Venus Shield
             </p>
-            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-primary-foreground sm:text-6xl md:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-primary-foreground sm:text-5xl xl:text-6xl">
               Control Before Action
             </h1>
             <span className="mt-6 block h-px w-24 bg-gold" aria-hidden="true" />
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/85 sm:text-xl lg:text-lg xl:text-xl">
               Governance for AI agents before autonomous actions reach the real world. Explore the control model, healthcare use cases, and the questions your leadership team should ask.
             </p>
-            <div className="mt-8 inline-grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+            <div className="mt-8 grid gap-3 sm:inline-grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <a
                 href="#alpha"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-transparent bg-gold whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold/90"
