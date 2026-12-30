@@ -176,10 +176,12 @@ function VenusShieldPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#documents"
+                href="https://venus-shield.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/5 px-6 py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
-                See the demo
+                Sign up to see it yourself
               </a>
             </div>
           </div>
