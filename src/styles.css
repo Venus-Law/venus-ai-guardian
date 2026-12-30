@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Home-only: keep off-screen sections in HTML while prioritizing the first paint. */
+@utility home-deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+
 /*
  * Self-hosted fonts (URLs mirror src/assets/fonts/*.asset.json). Served from
  * the site's own origin so first paint does not wait on a third-party stylesheet.

@@ -164,7 +164,7 @@ function Index() {
       </section>
 
       {/* Two ways we help */}
-      <section id="two-ways" className="py-20 sm:py-28">
+      <section id="two-ways" className="home-deferred-section py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Two ways we help businesses</p>
@@ -303,10 +303,10 @@ function Index() {
         </div>
       </section>
 
-      <FeaturedOffers />
+      <FeaturedOffers className="home-deferred-section" />
 
       {/* 4. How engagements work */}
-      <section id="engagements" className="border-y border-border bg-secondary/50 py-20 sm:py-28">
+      <section id="engagements" className="home-deferred-section border-y border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
             <div>
@@ -341,7 +341,7 @@ function Index() {
       </section>
 
       {/* 5. Evidence and illustrative deliverables */}
-      <section id="evidence" className="py-20 sm:py-28">
+      <section id="evidence" className="home-deferred-section py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
@@ -393,7 +393,7 @@ function Index() {
       </section>
 
       {/* 6. Founder experience */}
-      <section id="founders" className="border-y border-border bg-secondary/50 py-20 sm:py-28">
+      <section id="founders" className="home-deferred-section border-y border-border bg-secondary/50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">Founder experience</p>
@@ -433,7 +433,7 @@ function Index() {
 
       {/* 7. Consultation form */}
       {/* Three ways to start */}
-      <section id="start" className="border-t border-border py-20 sm:py-28">
+      <section id="start" className="home-deferred-section border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-display text-sm font-semibold uppercase tracking-wider text-gold">Start a conversation</p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Three ways to work with Venus AI</h2>

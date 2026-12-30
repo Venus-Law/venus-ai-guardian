@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import heroVideo from "@/assets/hero-brand-video.mp4.asset.json";
-import shareImage from "@/assets/og-share.jpg.asset.json";
+import heroImage from "@/assets/home-hero.webp.asset.json";
 
 export function HeroBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -69,7 +69,7 @@ export function HeroBackground() {
   return (
     <div ref={containerRef} className="absolute inset-0">
       <img
-        src={shareImage.url}
+        src={heroImage.url}
         alt=""
         fetchPriority="high"
         width={1200}
@@ -85,7 +85,7 @@ export function HeroBackground() {
           loop
           playsInline
           preload="metadata"
-          poster={shareImage.url}
+          poster={heroImage.url}
           aria-hidden="true"
         />
       )}

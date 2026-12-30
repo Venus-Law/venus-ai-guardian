@@ -1,5 +1,11 @@
 # Roadmap
 
+## Home page LCP (Dec 30, 2026)
+- [x] Confirm worst-page LCP: home page p75 3,820 ms from 413 readings
+- [x] Reduce the hero image transfer and defer off-screen section rendering without changing content
+- [x] Compare desktop/mobile cold loads and check navigation, inquiry access, and build health; three-run median LCP improved 3,200→3,040 ms desktop and 3,120→3,016 ms mobile under 4× CPU / throttled network (preview measurements, not field results)
+- [ ] Publish and collect fresh real-visitor LCP readings (waits on publication and new visits)
+
 ## Leadership update (Dec 30, 2026)
 - [x] Update Micah to Co-Founder and CEO and expand her biography from established background
 - [x] Draft Yogesh's Co-Founder and CTO profile from his public professional sources
