@@ -247,6 +247,22 @@ function TeamPage() {
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="mb-6 text-center font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              Learn more about our Founders in this short video
+            </h2>
+            <div className="aspect-video overflow-hidden rounded-xl border border-border bg-primary shadow-sm">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ebxqq8qn2i8?rel=0"
+                title="Meet the Venus AI co-founders"
+                className="h-full w-full border-0"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
           {founders.map((person) => (
             <FounderCard key={person.name} person={person} />
           ))}

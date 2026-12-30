@@ -1,5 +1,9 @@
 # Roadmap
 
+## Co-founders video (Dec 30, 2026)
+- [x] Add the supplied YouTube video above the leadership biographies with the exact requested tagline
+- [x] Check desktop/tablet/mobile presentation, YouTube play control, and build health
+
 ## Home page LCP (Dec 30, 2026)
 - [x] Confirm worst-page LCP: home page p75 3,820 ms from 413 readings
 - [x] Reduce the hero image transfer and defer off-screen section rendering without changing content
