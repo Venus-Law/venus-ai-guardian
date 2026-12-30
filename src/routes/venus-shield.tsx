@@ -151,7 +151,7 @@ function VenusShieldPage() {
 
       <section className="bg-primary pt-16">
         <div className="mx-auto max-w-7xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
-          <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-14">
+          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
