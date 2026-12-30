@@ -81,12 +81,12 @@ const staticPages: SearchEntry[] = [
     keywords: "knowledge base q&a assistant search citations retrieval",
   },
   {
-    title: "Our Team",
+    title: "Leadership",
     path: "/team",
     group: "Pages",
     summary:
-      "Meet the Venus AI founders: Micah Thorner (Co-Founder, CEO & CTO) and Philip C. Obermeyer Jr. (Co-Founder, COO & CBO).",
-    keywords: "team bios founders micah thorner philip obermeyer ceo cto coo chief business officer about",
+      "Meet Venus AI co-founders Micah Thorner (Co-Founder and CEO) and Yogesh Bhandari (Co-Founder and CTO), with expertise in AI governance, privacy, engineering, and cloud architecture.",
+    keywords: "team leadership bios founders micah thorner yogesh bhandari ceo cto engineering cloud architecture privacy governance about",
   },
   {
     title: "How We Help",

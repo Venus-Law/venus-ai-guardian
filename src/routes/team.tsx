@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, UserRound, Plus, Minus } from "lucide-react";
+import { ArrowRight, Mail, Plus, Minus } from "lucide-react";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -13,13 +13,13 @@ export const Route = createFileRoute("/team")({
       {
         name: "description",
         content:
-"Meet Micah Thorner, Venus AI Co-Founder, CEO & CTO, with experience in AI, technology, privacy, and governance.",
+          "Meet Venus AI co-founders Micah Thorner, CEO, and Yogesh Bhandari, CTO, bringing together AI governance, privacy, engineering leadership, and cloud architecture.",
       },
       { property: "og:title", content: "Leadership | Venus AI" },
       {
         property: "og:description",
         content:
-          "Meet Micah Thorner, Venus AI Co-Founder, CEO & CTO, and explore her AI strategy, governance, privacy, and technology experience.",
+          "Meet Micah Thorner, Co-Founder and CEO, and Yogesh Bhandari, Co-Founder and CTO: complementary leadership across responsible AI strategy and technical implementation.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://venusaipros.com/team" },
@@ -34,7 +34,8 @@ type Founder = {
   name: string;
   title: string;
   subtitle?: string;
-  email: string;
+  email?: string;
+  website?: string;
   photo?: string;
   summary: string;
   bio: string[];
@@ -45,12 +46,12 @@ type Founder = {
 const founders: Founder[] = [
   {
     name: "Micah Thorner",
-    title: "FOUNDER & CEO",
+    title: "Co-Founder and CEO",
     subtitle: "AI, Technology, Privacy & Governance",
     email: "micah@venusaipros.com",
     photo: micahHeadshot.url,
     summary:
-      "Technology, privacy, and AI leader with 15+ years of experience spanning Roku, Adobe, work with the legal teams at Meta and TikTok, international technology companies, and global regulatory environments.",
+      "Technology, privacy, and AI leader with more than 18 years of experience across in-house, intergovernmental, and law firm roles. Micah brings executive leadership and practical governance experience to help organizations connect AI strategy, responsible implementation, and business priorities.",
     focus: [
       "AI strategy and governance",
       "Privacy and data protection",
@@ -66,17 +67,41 @@ const founders: Founder[] = [
       "Ingenico ePayments",
     ],
     bio: [
-      "Micah Thorner is Co-Founder, CEO, and CTO of Venus AI and an internationally experienced technology, privacy, and regulatory attorney whose career has been built at the intersection of artificial intelligence, emerging technology, data, product development, and global regulation.",
-      "Over more than 15 years, Micah has advised leading technology companies and executive teams on complex issues involving rapidly evolving digital products, artificial intelligence, privacy, governance, and regulation.",
+      "Micah Thorner is Co-Founder and CEO of Venus AI. Her career brings together technology leadership, privacy, product development, and global regulation, with a focus on helping organizations translate complex requirements into practical decisions about artificial intelligence and emerging technology.",
+      "Over more than 18 years, Micah has advised technology companies and executive teams on rapidly evolving digital products, privacy, governance, and regulation. She brings experience across corporate, intergovernmental, and law firm settings to the challenges leadership teams face when adopting AI.",
       "Her in-house leadership experience includes serving as Associate General Counsel and Privacy & Product Counsel for the Roku platform and as Senior Privacy Counsel at Adobe, where she worked across global privacy, product development, data governance, regulated industries, and emerging technology.",
       "Micah has also worked directly with the legal teams at Meta and TikTok on artificial intelligence, emerging technologies, and related tools. This experience gives her a unique perspective on how some of the world\u2019s largest technology platforms approach innovation, AI governance, product development, regulatory risk, and responsible technology adoption at scale.",
       "Earlier in her career, Micah practiced privacy, e-commerce, and technology law at DLA Piper, served as a legal adviser to the Secretary General of the Hague Conference on Private International Law, and later became General Counsel and Vice President of Legal and Compliance for Ingenico ePayments, overseeing complex legal, regulatory, compliance, and data matters across an international technology and payments business.",
       "At Venus AI, Micah brings together Big Tech experience, international regulatory expertise, executive legal leadership, and hands-on work with emerging AI technologies.",
       "She works with organizations to move beyond theoretical discussions about artificial intelligence and into responsible implementation \u2014 helping leadership teams develop AI strategy, governance frameworks, privacy programs, product approaches, risk-management systems, and practical structures that allow businesses to innovate with confidence.",
+      "Her consulting approach connects executive priorities with the work of product, technology, security, and compliance teams. She helps organizations clarify where AI can create value, identify the decisions that require oversight, and build governance into implementation rather than treating it as a separate exercise.",
+      "As CEO, Micah brings that perspective to Venus AI's strategy and client engagements, working alongside technical leadership to align AI adoption with business objectives, privacy expectations, and accountable decision-making.",
       "Micah earned her J.D. from Georgetown University Law Center and holds the CIPP/E privacy credential.",
     ],
   },
-
+  {
+    name: "Yogesh Bhandari",
+    title: "Co-Founder and CTO",
+    subtitle: "Engineering Leadership, Cloud Architecture & Applied AI",
+    website: "https://yogeshbhandari.com/about/",
+    summary:
+      "Engineering leader and systems architect with experience building technology teams, modernizing cloud platforms, and designing AI systems. Yogesh combines hands-on software engineering with technical leadership across infrastructure, distributed systems, and reliable delivery.",
+    experience: ["CloudCheers", "Gamemano", "Veda Studios", "AITC International", "Numeric Mind"],
+    focus: [
+      "Applied AI and retrieval systems",
+      "Cloud architecture and reliability",
+      "Engineering leadership and delivery",
+      "Secure systems and automation",
+    ],
+    bio: [
+      "Yogesh Bhandari is Co-Founder and CTO of Venus AI. His professional background spans engineering leadership, cloud infrastructure, distributed backends, and applied AI architecture, combining technical strategy with hands-on development.",
+      "He co-founded CloudCheers, where his work includes advising growing companies on AI architecture, cloud infrastructure, cost optimization, and system reliability. His approach emphasizes matching technical decisions to business priorities and the capacity of the team that will operate the systems.",
+      "Previously, Yogesh served as CTO at Gamemano and Veda Studios, leading engineering teams and platform development. His experience includes modernizing backend architectures, establishing automated delivery practices, and building the engineering standards that support growing organizations.",
+      "At AITC International, he led an enterprise technology division as Chief Operations Officer. Earlier, as Python Team Lead at Numeric Mind, he worked on clinical research data and analytics platforms, gaining experience with engineering in a regulated research environment.",
+      "His technical focus includes retrieval-augmented generation, AI tool-calling boundaries, model deployment, and inference cost management. He also works across cloud platforms, container orchestration, infrastructure automation, database optimization, and event-driven systems.",
+      "At Venus AI, Yogesh brings this engineering perspective to the CTO role, complementing Micah's strategy, privacy, and governance background with a focus on practical architecture, dependable implementation, and technical oversight.",
+    ],
+  },
 ];
 
 function FounderCard({ person }: { person: Founder }) {
@@ -94,16 +119,26 @@ function FounderCard({ person }: { person: Founder }) {
               loading="lazy"
             />
           ) : (
-            <UserRound aria-hidden="true" className="h-20 w-20 text-muted-foreground/50" />
+            <span aria-hidden="true" className="font-display text-6xl font-semibold tracking-tight text-primary">
+              {person.name.split(" ").map((part) => part.charAt(0)).join("")}
+            </span>
           )}
         </div>
-        <a
-          href={`mailto:${person.email}`}
-          className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-        >
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          {person.email}
-        </a>
+        {person.email && (
+          <a
+            href={`mailto:${person.email}`}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            {person.email}
+          </a>
+        )}
+        {person.website && (
+          <a href={person.website} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            Professional background
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
       </div>
 
       <div>
@@ -202,7 +237,7 @@ function TeamPage() {
               Leadership
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-              Venus AI is led by its founder, bringing deep expertise across AI strategy, technology, governance, privacy, and responsible implementation to turn complex capabilities into practical business outcomes.
+              Venus AI is led by co-founders Micah Thorner and Yogesh Bhandari, bringing complementary expertise across AI strategy, governance, privacy, engineering, and cloud architecture to turn complex capabilities into practical business outcomes.
             </p>
           </div>
         </div>
@@ -219,10 +254,10 @@ function TeamPage() {
       <section className="border-t border-border bg-secondary/40 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-            Work directly with our founder.
+            Work directly with our co-founders.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Every engagement includes a direct conversation with our founder.
+            Start a conversation with our co-founders about your AI strategy, governance, and implementation needs.
           </p>
           <Link
             to="/"

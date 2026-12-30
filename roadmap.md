@@ -1,5 +1,11 @@
 # Roadmap
 
+## Leadership update (Dec 30, 2026)
+- [x] Update Micah to Co-Founder and CEO and expand her biography from established background
+- [x] Draft Yogesh's Co-Founder and CTO profile from his public professional sources
+- [x] Confirm researched Yogesh profile identity (confirmed by Micah)
+- [x] Verify leadership page, search, Knowledge Assistant corpus, and build health
+
 ## AI Governance inquiry journey (Dec 11, 2026)
 - [x] Clarify buyer triggers, concrete deliverables, founder-led next steps, and Sprint links
 - [x] Place the governance inquiry ahead of the self-assessment and other services

@@ -62,6 +62,12 @@ export function buildSiteCorpus(): KbChunk[] {
     "/venus-shield",
     "Venus Shield is an early-stage AI agent governance prototype preparing for pilot testing, not a production product or a guarantee of regulatory compliance. The resource center provides a prototype walkthrough with 12 core workflows and a healthcare overview reading guide for C-level, security, sales, and legal teams. Topics include identity, permissions, policy evaluation, human approval, and audit trails. Consulting inquiries go to /services/governance separately from Shield pilot interest. Confirm current document availability and engagement terms directly with Venus AI.",
   );
+  push(
+    "Leadership",
+    "Venus AI co-founders",
+    "/team",
+    "Micah Thorner is Co-Founder and CEO of Venus AI, with more than 18 years of experience across technology, privacy, governance, in-house, intergovernmental, and law firm roles. Her background includes Roku, Adobe, work with the legal teams at Meta and TikTok, DLA Piper, the Hague Conference on Private International Law, and Ingenico ePayments. Yogesh Bhandari is Co-Founder and CTO, with a background in engineering leadership, cloud architecture, distributed systems, and applied AI. His professional experience includes CloudCheers, Gamemano, Veda Studios, AITC International, and Numeric Mind. Together they bring complementary strategy, governance, privacy, and technical implementation perspectives to Venus AI consulting.",
+  );
   for (const page of servicePages) {
     push("Capability", page.title, page.path, flatten(page));
   }
